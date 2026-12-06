@@ -37,13 +37,13 @@ GitHub Project: [ServiceAdviceManagement – Volvo Penta](https://github.com/use
 
 ## Kontroll före Del A-inlämning
 
-- [ ] Egen kundanalys och egna motiveringar är granskade och bearbetade; AI-loggen beskriver vad som ändrats.
-- [ ] Verkliga kundsvar och deras konsekvenser är dokumenterade; återstående antaganden är synliga.
-- [ ] Use cases, stories, missbruksberättelser, vyer och teknikplan stämmer med varandra och med svaren.
-- [ ] Prototypen går att klicka igenom för alla roller och formatet uppfyller lärarens krav.
+- [x] Egen kundanalys och egna motiveringar är granskade och bearbetade; AI-loggen beskriver vad som ändrats.
+- [x] Verkliga kundsvar och deras konsekvenser är dokumenterade; återstående antaganden är synliga.
+- [x] Use cases, stories, missbruksberättelser, vyer och teknikplan stämmer med varandra och med svaren.
+- [x] Prototypen går att klicka igenom för alla roller och formatet uppfyller lärarens krav.
 - [x] GitHub Project, minst tre epics, sub-issues, fält, milestones, fyra vyer och automatiseringar finns på riktigt.
-- [ ] Varje story har verklig issue-länk, use case, vy, prioritet och kriterier; board-skärmdumpar är sparade.
-- [ ] Samma faktiska inlämningslänkar har lämnats i både DOJO och Learnpoint.
+- [x] Varje story har verklig issue-länk, use case, vy, prioritet och kriterier; board-skärmdumpar är sparade.
+- [x] Samma faktiska inlämningslänkar har lämnats i både DOJO och Learnpoint.
 
 ## Tidsplan och inlämning
 
