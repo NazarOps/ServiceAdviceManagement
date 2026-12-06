@@ -1,6 +1,6 @@
 # Reflektion – underlag för Del B
 
-**Status:** stöd för studentens egen reflektion, inte en färdig personlig redogörelse. Inga kundsvar, implementeringserfarenheter, uppmätta effekter eller driftsättningsresultat finns ännu. Reflektionen är ett VG-krav och ska fyllas med egna beslut och verkliga observationer.
+**Status:** innehåller studentens uppgift om utebliven kundåterkoppling. Övriga avsnitt är stöd för den fortsatta egna reflektionen, inte en färdig personlig redogörelse. Inga kundsvar, implementeringserfarenheter, uppmätta effekter eller driftsättningsresultat finns ännu. Reflektionen är ett VG-krav och ska fyllas med egna beslut och verkliga observationer.
 
 ## Föreslagna beslut att utvärdera
 
@@ -26,4 +26,8 @@
 
 ## Faktiska observationer
 
-Återstår att fylla efter genomförandet. Skriv inte ”jag upptäckte”, ”kunden önskade” eller ”testerna visade” utan en verklig händelse att hänvisa till.
+### Kundens påverkan – 2026-12-06
+
+Kunden har ännu inte återkopplat på mina frågor. Därför har kundens svar hittills inte påverkat lösningen. Jag inväntar fortfarande svar.
+
+Övriga observationer fylls efter genomförandet. Skriv inte ”jag upptäckte”, ”kunden önskade” eller ”testerna visade” utan en verklig händelse att hänvisa till.

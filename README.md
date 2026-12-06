@@ -8,7 +8,7 @@ Repo: [NazarOps/ServiceAdviceManagement](https://github.com/NazarOps/ServiceAdvi
 
 ## Status och underlag
 
-Dokumentationsutkast för Del A, daterat **2026-12-02**. Ingen applikation, databas, CI eller driftsättning är implementerad. Kundsvar saknas i det tillgängliga underlaget. Antaganden ska bekräftas med Nemanja och dokumenten granskas av studenten innan inlämning; kundanalysen och frågorna ska vara studentens egna.
+Dokumentationsutkast för Del A. README-länkar och leveransstatus uppdaterade **2026-12-06**. HTML-prototyp och fyra boardbilder finns i mappen. Ingen applikation, databas, CI eller driftsättning är implementerad. Kundsvar saknas i det tillgängliga underlaget. Antaganden ska bekräftas med Nemanja och dokumenten granskas av studenten innan inlämning; kundanalysen och frågorna ska vara studentens egna.
 
 Underlag:
 
@@ -23,15 +23,17 @@ Underlag:
 | 2 | [Befintliga kundfrågor, svar och ändringslogg](docs/02-kundfrågor.md) |
 | 3 | [Use case-diagram och användningsfall](docs/03-use-cases.md) |
 | 4 | [User stories, acceptanskriterier och missbruksberättelser](docs/04-user-stories.md) |
-| 5 | [Design och wireframes](docs/05-design/README.md) · [Klickbar Markdown-prototyp](docs/05-design/prototyp.md) |
+| 5 | [Design och wireframes](docs/05-design/README.md) · [Klickbar HTML-prototyp](docs/05-design/ServiceAdviceManagement-prototype.html) |
 | 6 | [Teknisk plan, API, behörigheter och mätvärden](docs/06-teknisk-plan.md) |
 | 7 | [GitHub Project: plan och krav](docs/07-github-project.md) · [Board-underlag](docs/board/README.md) |
 | Övrigt | [AI-logg](docs/AI-log.md) · [Säkerhet](docs/säkerhet.md) · [Reflektionsunderlag](docs/reflektion.md) |
 | Arbetsregler | [Bidrag](CONTRIBUTING.md) · [Agentinstruktioner](AGENTS.md) |
 
-GitHub Project: [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12). [Alla issues](https://github.com/NazarOps/ServiceAdviceManagement/issues) omfattar tre epics, tolv stories, fem missbruksberättelser, sexton uppgifter/avgränsningar och ett ärende om den externa driftstörningen. Fält, iterationer, fyra vyer och inbyggda automatiseringar är upprättade. Skärmdumpar ska tas vid respektive inlämning. Prototypen är en navigerbar Markdown-skiss med fasta exempel; kontrollera med läraren om formatet räcker eller överför den till Figma. Publicerad app och demovideo: **återstår i Del B**.
+GitHub Project: [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12). [Alla issues](https://github.com/NazarOps/ServiceAdviceManagement/issues) omfattar tre epics, tolv stories, fem missbruksberättelser, sexton uppgifter/avgränsningar och ett ärende om den externa driftstörningen. Fält, iterationer, fyra vyer och inbyggda automatiseringar är upprättade. [Board-underlaget](docs/board/README.md) länkar till bilder av Board, Epics, Roadmap och Must samt beskriver kvarstående kontroll av Epics-bilden. Publicerad app och demovideo: **återstår i Del B**.
 
-**Driftobservation 2026-12-02:** GitHub rapporterar en [incident som berör Issues och Projects](https://www.githubstatus.com/incidents/121bhnw0ptrb). Issue-kopplingar och fält finns sparade, men boardets sammanlagda listning visar ännu inga kort. Återkontroll av synlighet och statusautomatisering följs i [BUG-1, issue #37](https://github.com/NazarOps/ServiceAdviceManagement/issues/37).
+**Öppna prototypen:** ladda ner [HTML-filen](docs/05-design/ServiceAdviceManagement-prototype.html) och öppna den i en webbläsare med internetanslutning. Den använder diagrams.net-visaren och simulerar skärmbyten för alla tre roller. [Designens README](docs/05-design/README.md#klickbar-prototyp) beskriver flöden och hur prototypens sidnummer motsvarar dokumentens vy-id:n. Den tidigare [Markdown-skissen](docs/05-design/prototyp.md) finns kvar som textunderlag.
+
+**Boardstatus 2026-12-06:** de sparade skärmdumparna visar nu ärenden i projektet. Den tidigare observationen om tom listning gäller därför inte det dokumenterade nuläget. Automatisk statusflytt är fortfarande inte verifierad; uppföljningen finns i [BUG-1, issue #37](https://github.com/NazarOps/ServiceAdviceManagement/issues/37).
 
 ## Kontroll före Del A-inlämning
 

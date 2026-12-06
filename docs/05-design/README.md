@@ -1,37 +1,43 @@
 # 05 – Design och prototyp
 
-**Status:** lågupplösta wireframes och en navigerbar Markdown-prototyp. Förslagen bygger på [A1–A7](../01-företaget.md#bekräftat-och-preliminärt). De är inte ett godkänt kundgränssnitt eller en fungerande applikation.
+**Status 2026-12-06:** visuella wireframes och en klickbar HTML-prototyp med nio grundvyer samt två extra tillstånd för teknikern. Förslagen bygger på [A1–A7](../01-företaget.md#bekräftat-och-preliminärt). De är inte ett godkänt kundgränssnitt eller en fungerande applikation. [Till dokumentationsindex](../../README.md).
 
 ## Klickbar prototyp
 
-[Öppna prototypen från V1](prototyp.md#v1--inloggning). Den använder interna länkar mellan fasta tillstånd, utan inloggning, lagring eller API. Följ länkarna i renderad Markdown, exempelvis på GitHub efter att filerna publicerats. Alla uppgifter är påhittade.
+[Hämta den klickbara HTML-prototypen](ServiceAdviceManagement-prototype.html). Ladda ner filen och öppna den i en webbläsare med internetanslutning; visaren hämtas från diagrams.net. Börja på **V01 Inloggning** och välj ett demoflöde. Knapparna länkar mellan fasta skärmtillstånd utan verklig inloggning, lagring eller API. Alla verksamhetsuppgifter är påhittade.
 
-Uppgiften efterfrågar Figma eller liknande. Den här Markdown-skissen ger ett klickbart flödesunderlag, men **formatet behöver stämmas av med läraren**. Om en visuellt interaktiv prototyp krävs, återskapa vyerna i exempelvis Figma och lägg den faktiska delningslänken både här och i rotens README. Ingen Figma-länk eller publicering påstås finnas.
+Den tidigare [Markdown-skissen](prototyp.md#v1--inloggning) finns kvar som textunderlag och mål för befintliga storylänkar. HTML-prototypen är det visuella flödesunderlaget. Källans sidlänkar har kontrollerats, men klickflödena har inte verifierats i webbläsare i denna dokumentationskontroll. Lärarens godkännande av formatet är inte dokumenterat.
 
 | Roll | Klickbart huvudflöde |
 | --- | --- |
-| Analytiker | V1 → V2 → V3 → skickat råd → V8:s vänteläge → V8:s exempel med rapport. |
-| Chef | V1 → V4 → V5 → välj tekniker → tilldelningskvitto. |
-| Tekniker | V1 → V6 → läs eget uppdrag → påbörja → V7 → rapportkvitto → V8. |
+| Analytiker | V01 → V02 Översikt → V03 Skapa serviceråd → V04 Detaljer → Visa exempel på resultat → V09 Resultat. |
+| Chef | V01 → V05 Översikt → V06 Tilldela tekniker → Tilldela → V05. |
+| Tekniker | V01 → V07 Översikt → Påbörja kontroll → V07b Pågående → Återrapportera → V08 → Skicka återrapport → V07c Rapporterat. |
+
+Flödena visar olika tidpunkter i en statisk demoberättelse. Exempelvis återgår chefens tilldelningsknapp till en fast översikt; den ändrar ingen data. Analytikerns resultat visas genom ett separat exempel, inte genom att teknikerns inskickning sparas mellan rollerna.
 
 Rollvalet i prototypen är en navigationshjälp. I applikationen ska servern bestämma rollen från kontot; användaren ska inte kunna välja behörighet i gränssnittet.
 
 ## Vyöversikt och spårning
 
-| Vy | Syfte och åtkomst | Use cases | Stories |
-| --- | --- | --- | --- |
-| V1 | Inloggning för alla roller | UC-1 | US-1.1 |
-| V2 | Analytikerns egna råd och föreslagna mätvärden | UC-3/7 | US-1.3, US-3.3 |
-| V3 | Skapa råd för demomotor; mottagare härleds | UC-2 | US-1.2, US-1.4 |
-| V4 | Chefens inkorg för egen återförsäljare | UC-3 | US-2.1 |
-| V5 | Råddetalj och tilldelning hos egen återförsäljare | UC-3/4 | US-2.1–US-2.3 |
-| V6 | Teknikerns egna uppdrag med detalj och start | UC-3/5 | US-2.4 |
-| V7 | Rapportformulär för tilldelad tekniker | UC-6 | US-3.1 |
-| V8 | Rådets resultat inom användarens datagräns | UC-3/7 | US-1.3, US-3.2, US-3.4 |
+Dokumentens **V1–V8** behålls för spårning från use cases, stories och issues. HTML-prototypen har egna sidnummer enligt tabellen; exempelvis motsvarar dokumentens V4 sidan V05 i HTML-filen.
+
+| Dokumentets vy | Syfte och åtkomst | Sida i HTML-prototypen | Use cases | Stories |
+| --- | --- | --- | --- | --- |
+| V1 | Inloggning för alla roller | V01 Inloggning | UC-1 | US-1.1 |
+| V2 | Analytikerns egna råd och föreslagna mätvärden | V02 Analytiker – Översikt | UC-3/7 | US-1.3, US-3.3 |
+| V3 | Skapa råd för demomotor | V03 Skapa serviceråd | UC-2 | US-1.2, US-1.4 |
+| V4 | Chefens inkorg för egen återförsäljare | V05 Återförsäljarchef – Översikt | UC-3 | US-2.1 |
+| V5 | Råddetalj och tilldelning hos egen återförsäljare | V06 Tilldela tekniker | UC-3/4 | US-2.1–US-2.3 |
+| V6 | Teknikerns egna uppdrag med start och status | V07 Översikt, V07b Pågående, V07c Rapporterat | UC-3/5 | US-2.4 |
+| V7 | Rapportformulär för tilldelad tekniker | V08 Återrapportering | UC-6 | US-3.1 |
+| V8 | Rådets uppföljning och resultat | V04 Servicerådets detaljer, V09 Analytiker – Resultat | UC-3/7 | US-1.3, US-3.2, US-3.4 |
+
+Tabellen visar kopplingen till planerade stories. Mätvärden, prioritet, omtilldelning och utökad historik är tillägg enligt backloggen och har inte egna klickbara tillstånd i HTML-prototypen.
 
 ## Wireframes
 
-Skisserna beskriver innehåll och handlingar. Knappar i kodblock är illustrationer; motsvarande klick finns i [prototypen](prototyp.md).
+De visuella wireframesen finns i [HTML-prototypen](ServiceAdviceManagement-prototype.html). Textskisserna nedan behåller dokumentens V1–V8 och beskriver planerat innehåll och handlingar, inklusive tillägg och feltillstånd. Knappar i kodblock är illustrationer. [Markdown-skissen](prototyp.md) visar ytterligare textexempel.
 
 ### V1 – Inloggning
 
@@ -155,6 +161,8 @@ Utfallen visas för användaren som ”Misstanken bekräftad”, ”Misstanken i
 Återrapporten är skrivskyddad. Om svar saknas visas ”Rapport saknas” tillsammans med aktuell status, utan påhittade resultat.
 
 ## Gemensamma tillstånd och tillgänglighet
+
+Följande är planerade krav för appen i Del B. De är inte genomförda tillgänglighets- eller funktionstester av HTML-prototypen.
 
 - Listor: laddning, tomt resultat och fel med nytt försök. Detaljer: 404 utan läckande uppgifter.
 - Formulär: synliga etiketter, obligatoriska fält, fältfel och bevarad text vid valideringsfel. Skickaknapp spärras medan anrop pågår; servern skyddar ändå mot dubbletter.

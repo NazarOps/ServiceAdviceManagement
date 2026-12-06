@@ -19,9 +19,19 @@ Uppgiften tillåter AI som hjälpmedel men kräver att analysen av kunden och ku
 
 Kurscaset och uppgiftskraven sammanställdes i två fristående Markdown-underlag; dokumentens källhänvisningar uppdaterades. På studentens begäran skapades GitHub Project, 36 planerade issues, tre epic-hierarkier, två milestones och nödvändiga fält/etiketter. Ett separat BUG-1-ärende lades till för det observerade listningsproblemet under GitHubs pågående driftstörning. Verkliga länkar och kriterie-id:n lades in i dokumentationen. Detta är planering och publicering av utkast, inte egen genomförd kundanalys eller implementerad funktionalitet.
 
+## 2026-12-06 – README-länkar och leveransstatus
+
+På studentens begäran uppdaterade Codex de tre README-filerna med länkar till den tillagda HTML-prototypen och de fyra faktiska boardbilderna. Designens README fick öppningsinstruktioner, rollflöden och en kopplingstabell mellan dokumentens V1–V8 och HTML-filens sidnummer. Rotens README beskriver nu den visuella prototypen och att boardbilderna visar ärenden. Boardens README skiljer sparade bilder från fullständig verifiering; Iteration syns ännu inte i den kontrollerade Epics-bilden.
+
+Studenten har i samtalet tillfört och justerat prototypen samt lagt till och ersatt boardbilder efter granskning. Detta dokumenterar de observerade leveranserna, inte en genomförd egen kundanalys. Inga kundsvar eller personliga reflektioner har skapats i detta arbete. Verifiering: 18 Markdown-filer och 174 lokala länkar inklusive rubrikmål kontrollerades utan saknade mål. HTML-prototypens 49 sidlänkar pekar på befintliga mål bland dess 11 sidor. `git diff --check` gav inga fel. Ingen klicktestning i webbläsare genomfördes.
+
+## 2026-12-06 – Studentens uppgift om kundåterkoppling
+
+Studenten uppgav att kunden ännu inte hade återkopplat, att kundsvar därför inte hade påverkat lösningen och att svar fortfarande inväntades. På studentens begäran förde Codex in uppgiften i `docs/reflektion.md` och justerade dokumentets status. AI:s bidrag var språklig bearbetning och införande av studentens egen uppgift; inga kundsvar eller andra personliga erfarenheter lades till.
+
 ## Studentens granskning – återstår
 
-Inga egna efterföljande ändringar från studenten är dokumenterade ännu. Texten är ett AI-assisterat underlag, inte ett intyg på egen genomförd analys. Före inlämning ska studenten:
+Studentens tillförda prototyp och boardbilder beskrivs ovan. Egen bearbetning av kundanalysen och motivering av AI-förslagen återstår att redovisa. Analysutkastet är ett AI-assisterat underlag, inte ett intyg på egen genomförd analys. Före inlämning ska studenten:
 
 - [ ] Kontrollera företagsbeskrivningen och formulera sin egen analys av problemet, användarna och scope.
 - [ ] Bedöma om de föreslagna personas och lösningsreglerna stämmer; ändra eller ta bort sådant som inte kan motiveras.
