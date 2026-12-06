@@ -46,3 +46,11 @@ Kunden är **Nemanja**, inte företaget. Högst tio numrerade frågor får stäl
 | Datum | Fråga | Bekräftat beslut | Ändrade dokument/issues |
 | --- | --- | --- | --- |
 | — | — | Inga kundsvar ännu införda. | — |
+
+## Oklarheter och utebliven kundåterkoppling
+
+Kunden har ännu inte återkopplat på mina 10 frågor. Därför kvarstår oklarheter kring bland annat behörigheter, statusövergångar, rapportinnehåll och prioriteringar.
+
+Planeringen utgår tills vidare från casebeskrivningen och de uttryckliga arbetsantagandena A1–A7. Antagandena är inte bekräftade kundkrav. Några ändringar utifrån kundsvar har därför ännu inte kunnat göras.
+
+Jag inväntar fortfarande svar. När återkoppling kommer behöver jag granska och vid behov uppdatera berörda use cases, stories, prototyp och teknisk plan.
