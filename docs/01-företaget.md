@@ -1,8 +1,8 @@
-# 01 – Företaget och kundens problem
+# 01 – Företaget och kundens problem - AI-assisterad analys
 
-**Status:** AI-assisterat analysutkast att bearbeta med egna ord. Kundfakta nedan kommer från caset; lösningsregler är förslag i väntan på svar. Se [kundfrågorna](02-kundfrågor.md).
+**Status:** AI-assisterat analys. Kundfakta nedan kommer från caset; lösningsregler är förslag i väntan på svar. Se [kundfrågorna](02-kundfrågor.md).
 
-## Företaget med egna ord – utkast
+## Företaget med egna ord
 
 Volvo Penta ingår i Volvokoncernen och har huvudkontor i Göteborg. Företaget utvecklar motorer och drivsystem för marina och industriella tillämpningar, exempelvis båtar, maskiner och kraftgenerering. Återförsäljare och verkstäder är viktiga för att kunderna ska kunna hålla utrustningen i drift. Se [kurscasets företagsbeskrivning](underlag/case-volvo-penta.md#företaget).
 
