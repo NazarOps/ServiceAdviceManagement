@@ -8,7 +8,9 @@ Repo: [NazarOps/ServiceAdviceManagement](https://github.com/NazarOps/ServiceAdvi
 
 ## Status och underlag
 
-Dokumentationsutkast för Del A. README-länkar och leveransstatus uppdaterade **2026-12-06**. HTML-prototyp och fyra boardbilder finns i mappen. Ingen applikation, databas, CI eller driftsättning är implementerad. Kundsvar saknas i det tillgängliga underlaget. Antaganden ska bekräftas med Nemanja och dokumenten granskas av studenten innan inlämning; kundanalysen och frågorna ska vara studentens egna.
+Dokumentation för Del A uppdaterad lokalt **2026-12-07** efter Sams kundsvar och mina fastställda designbeslut. Planerat huvudflöde: Sent → Assigned → InProgress → Reported → Closed; återkallning Sent → Cancelled. Rapporten skiljer kontrollutfall från åtgärdsresultat. Analytikern följer samtliga råd med svarsfrekvens och träffsäkerhet. Ingen applikation, databas, CI eller driftsättning är implementerad. Min slutgranskning, externa issue-/Project-uppdateringar och vissa verksamhetsbeslut återstår.
+
+Fastställda egna preciseringar: Low 30, Medium 14 och High 3 kalenderdagar från Sent till Reported utan återställning vid tilldelning, omtilldelning eller start. Faktisk arbetstid anges manuellt i WorkDurationMinutes; systemtider registreras automatiskt. Mitt svarsmål är 95 %. High inom tre dagar är kundkrav; preciseringarna och målvärdet är mina beslut.
 
 Underlag:
 
@@ -29,21 +31,26 @@ Underlag:
 | Övrigt | [AI-logg](docs/AI-log.md) · [Säkerhet](docs/säkerhet.md) · [Reflektionsunderlag](docs/reflektion.md) |
 | Arbetsregler | [Bidrag](CONTRIBUTING.md) · [Agentinstruktioner](AGENTS.md) |
 
-GitHub Project: [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12). [Alla issues](https://github.com/NazarOps/ServiceAdviceManagement/issues) omfattar tre epics, tolv stories, fem missbruksberättelser, sexton uppgifter/avgränsningar och ett ärende om den externa driftstörningen. Fält, iterationer, fyra vyer och inbyggda automatiseringar är upprättade. [Board-underlaget](docs/board/README.md) länkar till bilder av Board, Epics, Roadmap och Must samt beskriver kvarstående kontroll av Epics-bilden. Publicerad app och demovideo: **återstår i Del B**.
+GitHub Project: [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12). [Alla issues](https://github.com/NazarOps/ServiceAdviceManagement/issues) omfattar tre epics, tolv stories, fem missbruksberättelser, sexton uppgifter/avgränsningar och ett ärende om den externa driftstörningen. Fält, iterationer, fyra vyer och inbyggda automatiseringar är upprättade sedan tidigare; de speglar ännu inte hela den nya lokala backloggen med 23 stories. Se [konkret extern ändringslista](docs/07-github-project.md#externa-ändringar-att-godkänna). [Board-underlaget](docs/board/README.md) länkar till bilder av Board, Epics, Roadmap och Must samt beskriver kvarstående kontroll av Epics-bilden. Publicerad app och demovideo: **återstår i Del B**.
 
-**Öppna prototypen:** ladda ner [HTML-filen](docs/05-design/ServiceAdviceManagement-prototype.html) och öppna den i en webbläsare med internetanslutning. Den använder diagrams.net-visaren och simulerar skärmbyten för alla tre roller. [Designens README](docs/05-design/README.md#klickbar-prototyp) beskriver flöden och hur prototypens sidnummer motsvarar dokumentens vy-id:n. Den tidigare [Markdown-skissen](docs/05-design/prototyp.md) finns kvar som textunderlag.
+**Öppna prototypen:** ladda ner [HTML-filen](docs/05-design/ServiceAdviceManagement-prototype.html) och öppna den i en webbläsare med internetanslutning. Den använder diagrams.net-visaren och simulerar skärmbyten för alla tre roller. [Designens README](docs/05-design/README.md#klickbar-prototyp) beskriver flöden och hur prototypens sidnummer motsvarar dokumentens vy-id:n. Den uppdaterade [Markdown-skissen](docs/05-design/prototyp.md) har klickbara textflöden; originalskissen är bevarad som historiskt underlag.
+
+**Inför kompletteringen den 8 december:** publicering av den aktuella prototypen via en tillgänglig länk och min egen genomklickning av alla tre rollflöden återstår. [Förberedda GitHub Pages-instruktioner](docs/05-design/README.md#publicering-via-github-pages--förberedda-instruktioner) beskriver stegen efter mitt godkännande. Ingen publicerad prototypadress eller personlig genomgång har verifierats i detta arbete.
 
 **Boardstatus 2026-12-06:** de sparade skärmdumparna visar nu ärenden i projektet. Den tidigare observationen om tom listning gäller därför inte det dokumenterade nuläget. Automatisk statusflytt är fortfarande inte verifierad; uppföljningen finns i [BUG-1, issue #37](https://github.com/NazarOps/ServiceAdviceManagement/issues/37).
 
 ## Kontroll före Del A-inlämning
 
-- [x] Egen kundanalys och egna motiveringar är granskade och bearbetade; AI-loggen beskriver vad som ändrats.
-- [x] Verkliga kundsvar och deras konsekvenser är dokumenterade; återstående antaganden är synliga.
-- [x] Use cases, stories, missbruksberättelser, vyer och teknikplan stämmer med varandra och med svaren.
-- [x] Prototypen går att klicka igenom för alla roller och formatet uppfyller lärarens krav.
-- [x] GitHub Project, minst tre epics, sub-issues, fält, milestones, fyra vyer och automatiseringar finns på riktigt.
-- [x] Varje story har verklig issue-länk, use case, vy, prioritet och kriterier; board-skärmdumpar är sparade.
-- [x] Samma faktiska inlämningslänkar har lämnats i både DOJO och Learnpoint.
+- [ ] Jag slutgranskar min analys, mina motiveringar och K-/D-hänvisningarna mot origin/main (5ebf521).
+- [x] Sams tillförda svar är införda ordagrant med datum och skilda från mina designbeslut.
+- [x] Jag har godkänt stories och prioriteringar.
+- [ ] Jag granskar den lokala konsekvenskontrollen, teknikplanen och prototypen.
+- [ ] Prototypformatets godtagbarhet och min egen genomklickning är bekräftade.
+- [ ] Externa ändringar är godkända/genomförda och alla 14 Must-stories syns i Must-vyn.
+- [ ] Elva nya stories har fått verkliga issue-länkar; uppdaterade boardbilder finns och Epics visar Iteration.
+- [ ] Samma faktiska inlämningslänkar har lämnats i både DOJO och Learnpoint för aktuell komplettering.
+
+Jag har godkänt stories och prioriteringar. Övriga kontroller ovan återstår inför inlämningen. Tidigare leveranser och boardbilder bevaras. [Öppna verksamhetsfrågor](docs/02-kundfrågor.md#återstående-verksamhetsfrågor).
 
 ## Tidsplan och inlämning
 

@@ -1,6 +1,6 @@
 # Kurscase – Volvo Penta
 
-Sammanställning av kursens casebeskrivning i **Objektorienterad programmering, avancerad (NET25GB_OPAV)**, tillgänglig 2026-12-02. Detta är uppdragsunderlag, inte studentens egen kundanalys. Lösningsförslag och antaganden dokumenteras separat i [företagsanalysen](../01-företaget.md).
+Sammanställning av kursens casebeskrivning i **Objektorienterad programmering, avancerad (NET25GB_OPAV)**, tillgänglig 2026-12-02. Detta är uppdragsunderlag, åtskilt från min egen kundanalys. Lösningsförslag och antaganden dokumenteras separat i [företagsanalysen](../01-företaget.md).
 
 ## Ursprung och status
 
@@ -33,7 +33,7 @@ Caset beställer inte en algoritm som förutsäger motorfel. Fokus är spårbar 
 - Chefer hos återförsäljarna.
 - Återförsäljarnas tekniker.
 
-Exakta rättigheter, dataavgränsningar och ansvar behöver klarläggas med kunden. De är inte färdigbeskrivna i caset.
+Den ursprungliga casebeskrivningen specificerade inte exakta rättigheter. Aktuella svar från 7 december och mina kompletteringar finns i [02](../02-kundfrågor.md). Casebeskrivningen här behålls som ursprungligt underlag.
 
 ## Avgränsningar och spelregler
 
@@ -52,7 +52,7 @@ Kunden har avsiktligt lämnat detaljer öppna: vem får göra vad, hur fel och h
 
 Nazar K har valt caset och publicerat tio numrerade frågor i Learnpoint-tråden. Frågorna finns återgivna i [02 – Kundfrågor](../02-kundfrågor.md#de-tio-publicerade-frågorna). Andra studenters frågor räknas inte som våra egna och ska inte dubbelpubliceras.
 
-Inga kundsvar finns i det underlag som dokumenterats 2026-12-02. Kundfrågornas deadline är 2 december kl. 23:59, svar väntas 3 december och följdfrågor kan ställas live 4 december. Uppdatera [svars- och konsekvenstabellen](../02-kundfrågor.md#svar-och-konsekvenser) när faktiska svar kommer.
+**Historiskt läge 2026-12-02:** inga kundsvar fanns då i det dokumenterade underlaget. Kundfrågornas deadline är 2 december kl. 23:59, svar väntas 3 december och följdfrågor kan ställas live 4 december. Jag har den 7 december tillfört [Sams svar ordagrant och deras konsekvenser](../02-kundfrågor.md#sams-svar-ordagrant). Originalets sammanfattning ovan skrivs inte om till ett nytt kundmejl.
 
 ## Offentliga bakgrundskällor från kurscaset
 

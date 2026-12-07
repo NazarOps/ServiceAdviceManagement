@@ -1,168 +1,264 @@
 # 05 – Design och prototyp
 
-**Status 2026-12-06:** visuella wireframes och en klickbar HTML-prototyp med nio grundvyer samt två extra tillstånd för teknikern. Förslagen bygger på [A1–A7](../01-företaget.md#bekräftat-och-preliminärt). De är inte ett godkänt kundgränssnitt eller en fungerande applikation. [Till dokumentationsindex](../../README.md).
+**Status:** Lågupplösta wireframes, en navigerbar Markdown-prototyp och en visuell HTML-prototyp. Designen bygger på kundkraven K1–K19 och mina designbeslut D1–D21 i [kundfrågorna](../02-kundfrågor.md). Prototyperna illustrerar den planerade lösningen och är inte en fungerande applikation.
 
 ## Klickbar prototyp
 
-[Hämta den klickbara HTML-prototypen](ServiceAdviceManagement-prototype.html). Ladda ner filen och öppna den i en webbläsare med internetanslutning; visaren hämtas från diagrams.net. Börja på **V01 Inloggning** och välj ett demoflöde. Knapparna länkar mellan fasta skärmtillstånd utan verklig inloggning, lagring eller API. Alla verksamhetsuppgifter är påhittade.
+[Öppna den visuella HTML-prototypen](ServiceAdviceManagement-prototype.html).
 
-Den tidigare [Markdown-skissen](prototyp.md#v1--inloggning) finns kvar som textunderlag och mål för befintliga storylänkar. HTML-prototypen är det visuella flödesunderlaget. Källans sidlänkar har kontrollerats, men klickflödena har inte verifierats i webbläsare i denna dokumentationskontroll. Lärarens godkännande av formatet är inte dokumenterat.
+[Öppna Markdown-prototypen](prototyp.md).
+
+Prototyperna använder navigation mellan fasta tillstånd, utan faktisk inloggning, lagring, API eller behörighetskontroll. Alla uppgifter är påhittade.
+
+HTML-prototypen ska publiceras via GitHub Pages så att läraren kan öppna och klicka igenom huvudflödet för varje roll. Den publika länken läggs till här och i projektets huvudsakliga README efter genomförd publicering.
 
 | Roll | Klickbart huvudflöde |
 | --- | --- |
-| Analytiker | V01 → V02 Översikt → V03 Skapa serviceråd → V04 Detaljer → Visa exempel på resultat → V09 Resultat. |
-| Chef | V01 → V05 Översikt → V06 Tilldela tekniker → Tilldela → V05. |
-| Tekniker | V01 → V07 Översikt → Påbörja kontroll → V07b Pågående → Återrapportera → V08 → Skicka återrapport → V07c Rapporterat. |
-
-Flödena visar olika tidpunkter i en statisk demoberättelse. Exempelvis återgår chefens tilldelningsknapp till en fast översikt; den ändrar ingen data. Analytikerns resultat visas genom ett separat exempel, inte genom att teknikerns inskickning sparas mellan rollerna.
+| Analytiker | V1 → V2 → V3 → Sent → V8 → läsa rapport → Closed. |
+| Chef | V1 → V4 → V5 → välj tekniker → Assigned. |
+| Tekniker | V1 → V6 → Assigned → InProgress → V7 → Reported. |
 
 Rollvalet i prototypen är en navigationshjälp. I applikationen ska servern bestämma rollen från kontot; användaren ska inte kunna välja behörighet i gränssnittet.
 
 ## Vyöversikt och spårning
 
-Dokumentens **V1–V8** behålls för spårning från use cases, stories och issues. HTML-prototypen har egna sidnummer enligt tabellen; exempelvis motsvarar dokumentens V4 sidan V05 i HTML-filen.
-
-| Dokumentets vy | Syfte och åtkomst | Sida i HTML-prototypen | Use cases | Stories |
-| --- | --- | --- | --- | --- |
-| V1 | Inloggning för alla roller | V01 Inloggning | UC-1 | US-1.1 |
-| V2 | Analytikerns egna råd och föreslagna mätvärden | V02 Analytiker – Översikt | UC-3/7 | US-1.3, US-3.3 |
-| V3 | Skapa råd för demomotor | V03 Skapa serviceråd | UC-2 | US-1.2, US-1.4 |
-| V4 | Chefens inkorg för egen återförsäljare | V05 Återförsäljarchef – Översikt | UC-3 | US-2.1 |
-| V5 | Råddetalj och tilldelning hos egen återförsäljare | V06 Tilldela tekniker | UC-3/4 | US-2.1–US-2.3 |
-| V6 | Teknikerns egna uppdrag med start och status | V07 Översikt, V07b Pågående, V07c Rapporterat | UC-3/5 | US-2.4 |
-| V7 | Rapportformulär för tilldelad tekniker | V08 Återrapportering | UC-6 | US-3.1 |
-| V8 | Rådets uppföljning och resultat | V04 Servicerådets detaljer, V09 Analytiker – Resultat | UC-3/7 | US-1.3, US-3.2, US-3.4 |
-
-Tabellen visar kopplingen till planerade stories. Mätvärden, prioritet, omtilldelning och utökad historik är tillägg enligt backloggen och har inte egna klickbara tillstånd i HTML-prototypen.
+| Vy | Syfte och åtkomst | Use cases | Stories |
+| --- | --- | --- | --- |
+| V1 | Inloggning för alla roller | UC-1 | US-1.1 |
+| V2 | Analytikerns samtliga råd, sortering och mätvärden | UC-3/7 | US-1.3, US-1.8, US-3.3, US-3.10 |
+| V3 | Skapa och redigera råd, prioritet, förfallodatum och motortillhörighet | UC-2/10/11 | US-1.2, US-1.4, US-1.6, US-1.7 |
+| V4 | Chefens inkorg och motorlista för egen återförsäljare | UC-3 | US-2.1 |
+| V5 | Tilldelning och omtilldelning inom egen återförsäljare | UC-3/4 | US-2.1, US-2.2, US-2.3, US-2.5 |
+| V6 | Teknikerns egna tilldelade råd och återförsäljarens öppna råd | UC-3/5 | US-2.4 |
+| V7 | Återrapportering med separata utfall och manuell arbetstid | UC-6 | US-3.1, US-3.6 |
+| V8 | Uppföljning, återkallning, avslut, historik och rapporter inom användarens datagräns | UC-3/7/8/9/10 | US-1.3, US-1.5, US-1.6, US-3.2, US-3.4, US-3.5, US-3.6, US-3.7, US-3.8, US-3.9 |
 
 ## Wireframes
 
-De visuella wireframesen finns i [HTML-prototypen](ServiceAdviceManagement-prototype.html). Textskisserna nedan behåller dokumentens V1–V8 och beskriver planerat innehåll och handlingar, inklusive tillägg och feltillstånd. Knappar i kodblock är illustrationer. [Markdown-skissen](prototyp.md) visar ytterligare textexempel.
+Skisserna beskriver innehåll och handlingar. Samtliga åtta wireframes finns direkt i detta dokument. Knappar i kodblock är illustrationer; motsvarande huvudflöden finns i [Markdown-prototypen](prototyp.md) och den [visuella HTML-prototypen](ServiceAdviceManagement-prototype.html).
 
 ### V1 – Inloggning
 
 ```text
-+-----------------------------------------------+
-| ServiceAdviceManagement – utbildningsdemo      |
-| Kontonamn [                                 ] |
-| Lösenord  [                                 ] |
-| [Logga in]                                    |
-| Fel: Inloggningen misslyckades.                |
-+-----------------------------------------------+
++-------------------------------------------------------+
+| ServiceAdviceManagement – utbildningsdemo             |
+|                                                       |
+| Kontonamn [                                         ] |
+| Lösenord  [                                         ] |
+|                                                       |
+| [Logga in]                                            |
+|                                                       |
+| Fel: Inloggningen misslyckades.                       |
++-------------------------------------------------------+
 ```
 
-Kontolösenord visas aldrig i UI eller loggar. Formuläret har synliga etiketter, tangentbordsstöd och generiskt felmeddelande.
+Lösenord maskeras vid inmatning och får inte exponeras i loggar. Formuläret har synliga etiketter, tangentbordsstöd och generiskt felmeddelande.
 
 ### V2 – Analytikerns översikt
 
 ```text
-+-----------------------------------------------+
-| Mina serviceråd                  [Logga ut]   |
-| [Nytt råd]                                    |
-| Råd        Motor         Status     Öppna     |
-| DEMO-R001  DEMO-ENG-001   Reported   [Visa]    |
-| DEMO-R002  DEMO-ENG-002   Sent       [Visa]    |
-| Statistik (Should): period, antal, andel, tid  |
-+-----------------------------------------------+
++-------------------------------------------------------+
+| Alla serviceråd                            [Logga ut] |
+|                                                       |
+| [Nytt råd]                                            |
+|                                                       |
+| Råd        Motor         Prioritet  Datum    Status   |
+| DEMO-R001  DEMO-ENG-001   High       10 dec   Reported |
+| DEMO-R002  DEMO-ENG-002   Medium     14 dec   Sent     |
+|                                                       |
+| Svarsfrekvens (Must): Ej mätbart                       |
+| Träffsäkerhet (Must): Ej mätbart                       |
+| Målvärde för svarsfrekvens: 95 %                       |
+|                                                       |
+| [Sortera efter förfallodatum] (Should)                 |
++-------------------------------------------------------+
 ```
 
-Enbart egna råd. Statistik är ett tillägg; ett omätbart värde ska visas som ”Ej mätbart”.
+Analytikern ser samtliga serviceråd, även andra analytikers. Svarsfrekvens och träffsäkerhet är Must. Ett omätbart värde visas som ”Ej mätbart”. Mitt målvärde för svarsfrekvens är 95 %. Sortering efter förfallodatum är Should och åtgärdsgrad är Could.
 
 ### V3 – Skapa serviceråd
 
 ```text
-+-----------------------------------------------+
-| Nytt serviceråd                               |
-| Demomotor [DEMO-ENG-001                    v]  |
-| Mottagare: Demoåterförsäljare A (skrivskyddad)  |
-| Rubrik    [Kontrollera kylvätska             ] |
-| Instruktion [Beskriv kontrollen...           ] |
-| Prioritet [Normal v] (Could)                  |
-| [Avbryt]                           [Skicka]   |
-+-----------------------------------------------+
++-------------------------------------------------------+
+| Nytt serviceråd                                       |
+|                                                       |
+| Demomotor [DEMO-ENG-001                            v] |
+| Mottagare: Demoåterförsäljare A (skrivskyddad)          |
+|                                                       |
+| Rubrik [Kontrollera kylvätska                       ] |
+| Typ [Kontroll / Byte / Justering                   v] |
+| Prioritet [Låg / Medel / Hög                       v] |
+| Förfallodatum [ÅÅÅÅ-MM-DD]                             |
+|                                                       |
+| Beskrivning [                                      ] |
+|             [                                      ] |
+|                                                       |
+| [Avbryt]                                    [Skicka] |
++-------------------------------------------------------+
 ```
 
+Rubrik, typ, prioritet, förfallodatum och beskrivning är obligatoriska. Analytikern väljer förfallodatum manuellt. Backend validerar maximalt 14 kalenderdagar för Low, 7 för Medium och 3 för High från Sent.
+
+Tidsfristen är uppfylld om rådet når Reported senast på förfallodatumet. Tilldelning, omtilldelning och start återställer inte tidsfristen.
+
 Fältfel visas vid respektive fält. Analytikern kan inte ange avsändar-id eller välja en mottagare som strider mot motorns koppling.
+
+Redigering av ett Sent-råd före tilldelning och korrigering av motorns återförsäljartillhörighet är Should. Hanteringen av befintliga råd vid ändrad motortillhörighet återstår att besluta.
 
 ### V4 – Återförsäljarens inkorg
 
 ```text
-+-----------------------------------------------+
-| Demoåterförsäljare A – inkorg     [Logga ut]   |
-| Råd        Motor         Status     Tekniker  |
-| DEMO-R001  DEMO-ENG-001   Sent       Saknas    |
-| [Öppna råd]                                  |
-+-----------------------------------------------+
++-------------------------------------------------------+
+| Demoåterförsäljare A – inkorg              [Logga ut] |
+|                                                       |
+| [Visa återförsäljarens motorer]                       |
+|                                                       |
+| Råd        Motor         Status     Tekniker          |
+| DEMO-R001  DEMO-ENG-001   Sent       Saknas            |
+|                                                       |
+| [Öppna råd]                                           |
++-------------------------------------------------------+
 ```
 
-Ingen annan återförsäljares råd, användare eller totalsiffror visas.
+Återförsäljarchefen kan läsa den egna återförsäljarens motorer och serviceråd. Ingen annan återförsäljares råd, användare eller totalsiffror visas.
 
 ### V5 – Tilldela tekniker
 
 ```text
-+-----------------------------------------------+
-| DEMO-R001 | DEMO-ENG-001 | Sent                |
-| Råd: Kontrollera kylvätskenivån                |
-| Instruktion: dokumentera observationen        |
-| Tekniker [Tekniker A1                      v]  |
-| [Tilldela]                     [Till inkorg]  |
-| Kvitto: Tilldelat till Tekniker A1             |
-+-----------------------------------------------+
++-------------------------------------------------------+
+| DEMO-R001 | DEMO-ENG-001 | Sent                        |
+|                                                       |
+| Råd: Kontrollera kylvätskenivån                        |
+| Instruktion: dokumentera observationen                 |
+|                                                       |
+| Tekniker [Tekniker A1                              v] |
+|                                                       |
+| [Tilldela]                             [Till inkorg] |
+|                                                       |
+| Kvitto: Tilldelat till Tekniker A1                     |
+| Status: Assigned                                      |
++-------------------------------------------------------+
 ```
 
-Endast aktiva tekniker hos egen återförsäljare är valbara. Vid konflikt visas uppmaning att ladda om. Omtilldelning före start är Should och får en separat bekräftelse.
+Endast aktiva tekniker hos egen återförsäljare är valbara. Vid konflikt visas uppmaning att ladda om.
+
+Omtilldelning före start är Must. Omtilldelning under pågående kontroll är Should. Vid omtilldelning bevaras aktuell status, ursprunglig starttid och tidsfrist.
 
 ### V6 – Teknikerns uppdrag
 
 ```text
-+-----------------------------------------------+
-| Mina uppdrag – Tekniker A1                    |
-| DEMO-R001 | Assigned | [Öppna]                |
-| Motor: DEMO-ENG-001 | Drifttimmar: 1200 (demo) |
-| Instruktion: Kontrollera kylvätskenivån        |
-| [Påbörja kontroll]                            |
-| Efter start: InProgress | [Skriv rapport]     |
-+-----------------------------------------------+
++-------------------------------------------------------+
+| Teknikerns uppdrag – Tekniker A1                      |
+|                                                       |
+| Mina tilldelade råd                                   |
+| DEMO-R001 | Assigned | [Öppna]                        |
+|                                                       |
+| Återförsäljarens öppna råd                             |
+| DEMO-R002 | Assigned | [Visa]                         |
+|                                                       |
+| Motor: DEMO-ENG-001 | Drifttimmar: 1200 (demo)         |
+| Instruktion: Kontrollera kylvätskenivån                |
+|                                                       |
+| [Påbörja kontroll]                                    |
+| Efter start: InProgress | [Skriv rapport]             |
++-------------------------------------------------------+
 ```
 
-Uppdraget kan bara påbörjas av den aktuellt tilldelade teknikern. Drifttimmarna är ett statiskt demofält, inte telemetri.
+Teknikern kan läsa sina tilldelade råd och den egna återförsäljarens öppna råd. Exakt vilka statusar som räknas som öppna återstår att besluta.
+
+Uppdraget kan bara påbörjas av den aktuellt tilldelade teknikern. InProgress är obligatoriskt före rapportering.
+
+Annan faktisk rapportör inom samma återförsäljare är Should. Det förutsätter att rådet har status InProgress och att faktiskt utfört arbete kan säkerställas. Kontrollmetoden återstår att besluta.
+
+Drifttimmarna är ett statiskt demofält, inte telemetri.
 
 ### V7 – Återrapportera
 
 ```text
-+-----------------------------------------------+
-| Rapport för DEMO-R001                         |
-| Fynd    [                                  ] |
-| Åtgärd  [                                  ] |
-| Utfall  [Confirmed / NotConfirmed /            |
-|          UnableToAssess                    v] |
-| [Till uppdrag]              [Skicka rapport] |
-| Vid fel: formuläret behålls, fältfel visas     |
-+-----------------------------------------------+
++-------------------------------------------------------+
+| Rapport för DEMO-R001 | InProgress                    |
+|                                                       |
+| Fynd [                                             ] |
+| Åtgärd [                                           ] |
+|                                                       |
+| Kontrollutfall [Välj utfall                        v] |
+| Åtgärdsutfall [Välj utfall                         v] |
+|                                                       |
+| Faktisk arbetstid i minuter [                      ] |
+| Förklaring vid hinder [                            ] |
+|                                                       |
+| [Till uppdrag]                      [Skicka rapport] |
+|                                                       |
+| Vid fel: formuläret behålls, fältfel visas             |
++-------------------------------------------------------+
 ```
 
-Utfallen visas för användaren som ”Misstanken bekräftad”, ”Misstanken inte bekräftad” och ”Kan inte bedömas”. Förklarande text krävs även när kontrollen inte kunde genomföras.
+Kontrollutfall (InspectionOutcome) och åtgärdsutfall (ResolutionOutcome) är separata obligatoriska fält.
+
+#### Kontrollutfall
+
+| Kodvärde | Visningsnamn |
+| --- | --- |
+| Confirmed | Bekräftad avvikelse |
+| NotConfirmed | Ingen avvikelse |
+| Inconclusive | Kan inte bedömas |
+| UnableToPerform | Kunde inte utföra |
+
+#### Åtgärdsutfall
+
+| Kodvärde | Visningsnamn |
+| --- | --- |
+| Resolved | Åtgärdat |
+| PartiallyResolved | Delvis åtgärdat |
+| UnableToResolve | Kunde inte åtgärda |
+| NotRequired | Åtgärd behövdes inte |
+| NotPerformed | Ingen åtgärd utförd |
+
+Teknikern anger faktisk arbetstid manuellt i minuter (WorkDurationMinutes). Systemets tidsstämplar registreras automatiskt.
+
+Förklarande text krävs när kontroll eller åtgärd inte kunde genomföras eller slutföras.
+
+Tillåtna kombinationer av rapportutfall och arbetstidens numeriska gränser återstår att besluta.
+
+Rapportören identifieras genom det inloggade kontot och kan inte väljas manuellt i formuläret.
 
 ### V8 – Återrapport och uppföljning
 
 ```text
-+-----------------------------------------------+
-| DEMO-R001 | Reported                          |
-| Ursprungligt råd: Kontrollera kylvätskan      |
-| Fynd: Nivån var under markeringen (demo)      |
-| Åtgärd: Justerad enligt demoinstruktion       |
-| Utfall: Misstanken bekräftad                  |
-| Rapporterad av Tekniker A1 | Tid: UTC         |
-| Händelsehistorik (Could)                      |
-| [Till rollens översikt]                       |
-+-----------------------------------------------+
++-------------------------------------------------------+
+| DEMO-R001 | Reported                                  |
+|                                                       |
+| Ursprungligt råd: Kontrollera kylvätskan              |
+| Fynd: Nivån var under markeringen (demo)               |
+| Åtgärd: Justerad enligt demoinstruktion                |
+|                                                       |
+| Kontrollutfall: Confirmed                             |
+| Åtgärdsutfall: Resolved                               |
+| Faktisk arbetstid: 45 minuter (demo)                  |
+|                                                       |
+| Tilldelad tekniker: Tekniker A1                       |
+| Rapporterad av: Tekniker A1                           |
+| Rapporttid: UTC                                       |
+|                                                       |
+| Grundläggande händelsehistorik (Must)                 |
+| Skapat | Tilldelat | Rapporterat                      |
+| Avslutat: Väntar                                      |
+|                                                       |
+| [Till översikt]                     [Avsluta råd]     |
++-------------------------------------------------------+
 ```
 
 Återrapporten är skrivskyddad. Om svar saknas visas ”Rapport saknas” tillsammans med aktuell status, utan påhittade resultat.
 
-## Gemensamma tillstånd och tillgänglighet
+Analytikern kan avsluta rådet efter att rapporten har lästs, även om problemet kvarstår. Ett avslutat råd kan inte öppnas igen.
 
-Följande är planerade krav för appen i Del B. De är inte genomförda tillgänglighets- eller funktionstester av HTML-prototypen.
+Ett Sent-råd kan återkallas (Must) eller redigeras före tilldelning (Should). Ett återkallat råd får status Cancelled och bevaras i systemet.
+
+Grundläggande händelsehistorik är Must och visar vem som skapade, tilldelade, rapporterade och avslutade rådet samt när respektive händelse inträffade.
+
+Utökad grundhistorik för redigering, omtilldelning, påbörjad kontroll och återkallning är Should. Detaljerad ändringshistorik och kommentarer är Could.
+
+## Gemensamma tillstånd och tillgänglighet
 
 - Listor: laddning, tomt resultat och fel med nytt försök. Detaljer: 404 utan läckande uppgifter.
 - Formulär: synliga etiketter, obligatoriska fält, fältfel och bevarad text vid valideringsfel. Skickaknapp spärras medan anrop pågår; servern skyddar ändå mot dubbletter.
@@ -171,9 +267,26 @@ Följande är planerade krav för appen i Del B. De är inte genomförda tillgä
 - 401 leder till ny inloggning; 403 visar nekad funktion; 409 visar att uppgiften ändrats och behöver läsas om.
 - Svenska etiketter och engelska kodvärden. Neutral formgivning utan företagets logotyp.
 
+## Publicering via GitHub Pages – förberedda instruktioner
+
+1. Committa och pusha den uppdaterade dokumentationen och HTML-prototypen.
+2. Öppna repots Settings → Pages.
+3. Välj Deploy from a branch.
+4. Välj main och /docs som publiceringskälla.
+5. Vänta tills publiceringen har slutförts.
+6. Öppna den publicerade HTML-prototypen och kontrollera att navigationen fungerar.
+7. Lägg till den verifierade publika länken i detta dokument och projektets huvudsakliga README.
+8. Klicka personligen igenom huvudflödet för samtliga tre roller.
+
+Publiceringen och den personliga genomgången är ännu inte genomförda.
+
 ## Designgranskning före inlämning
 
-- [ ] Studenten har provat hela huvudflödet för varje roll.
-- [ ] Kunden har bekräftat eller korrigerat roller, statusar och rapportfält.
-- [ ] Prototypformatet är accepterat, alternativt finns en verklig delningslänk till en kompletterande prototyp.
-- [ ] Alla stories länkar till rätt vy och issue; även tillägg har synlig designmarkering.
+- [ ] Jag har provat hela huvudflödet för analytikern.
+- [ ] Jag har provat hela huvudflödet för återförsäljarchefen.
+- [ ] Jag har provat hela huvudflödet för teknikern.
+- [x] Kundens svar om roller, statusar och rapportfält har dokumenterats.
+- [ ] Prototypen överensstämmer med kundkraven och mina designbeslut.
+- [ ] HTML-prototypen är publicerad via GitHub Pages.
+- [ ] Den publika länken fungerar.
+- [ ] Alla stories länkar till rätt vy och issue.

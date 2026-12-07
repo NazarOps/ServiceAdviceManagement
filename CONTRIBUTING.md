@@ -80,11 +80,12 @@ Använd repots befintliga id:n:
 
 | ID | Betydelse och källa |
 | --- | --- |
-| F1–F10 | [Studentens publicerade kundfrågor](docs/02-kundfrågor.md) |
-| A1–A7 | [Preliminära arbetsantaganden](docs/01-företaget.md#bekräftat-och-preliminärt) |
+| F1–F10 | [Mina publicerade kundfrågor](docs/02-kundfrågor.md) |
+| A1–A7 | [Historiska antaganden och aktuell bedömning](docs/01-företaget.md#bekräftat-och-preliminärt) |
 | E1–E3, US-x.y, MB-x | [Epics, stories och missbruksberättelser](docs/04-user-stories.md) |
 | UC-x | [Use cases](docs/03-use-cases.md) |
 | V1–V8 | [Vyer och prototyp](docs/05-design/README.md) |
+| K1–K19 / D1–D21 | [Kundkrav](docs/01-företaget.md#bekräftade-kundkrav-k1k19) / [designbeslut](docs/02-kundfrågor.md#fastställda-designbeslut-d1d14); Project-uppgifternas D1–D5 är separata ID:n |
 
 Acceptanskriterierna har stabila id:n, exempelvis `AK-2.2.1` för första kriteriet i US-2.2. Missbrukskriterier använder exempelvis `MB-1.1`. Behåll samma id i storydokument, issue och framtida tester så att kopplingen kan kontrolleras. Skapa inga påhittade issue- eller PR-länkar.
 
@@ -94,7 +95,7 @@ Använd `story` för stories, `security` för missbruk/säkerhet, `use-case` fö
 
 ## GitHub Project
 
-Arbetet planeras i [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12). Tre epics och samtliga stories finns som riktiga sub-issues enligt [Project-planen](docs/07-github-project.md).
+Arbetet planeras i [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12). Tre epics och de tolv ursprungliga stories finns som riktiga sub-issues; elva nya story-issues behöver skapas enligt [Project-planen](docs/07-github-project.md).
 
 | Fält | Värden |
 | --- | --- |
@@ -137,7 +138,7 @@ Skriv dokumentation, issues, commits och PR:er på svenska; kod och identifierar
 
 Målkonventionen är UTF-8, LF, fyra blanksteg i C# och två i React/JSON, med file-scoped namespaces i C#. `.editorconfig` och `.gitattributes` är fortfarande tomma och formatterare saknas; konfigurera dem i en separat setup-issue innan automatisk formateringskontroll krävs.
 
-Detta är en individuell examination. Nemanja är kunden i ett fiktivt Volvo Penta-case. Kontakta inte företaget som uppdragstagare, använd inte dess logotyp och testa aldrig dess riktiga system, sidor eller appar. Använd endast påhittad data och testa enbart den egna appen. Kundanalys och kundfrågor ska vara studentens egna. Skilj antaganden från kundbeslut och rapportera bara faktiskt genomförda tester, mätningar och reflektioner. Följ även [AGENTS.md](AGENTS.md).
+Detta är en individuell examination. Nemanja är kunden i ett fiktivt Volvo Penta-case. Kontakta inte företaget som uppdragstagare, använd inte dess logotyp och testa aldrig dess riktiga system, sidor eller appar. Använd endast påhittad data och testa enbart den egna appen. Kundanalysen och kundfrågorna ska vara mina egna. Skilj antaganden från kundbeslut och rapportera bara faktiskt genomförda tester, mätningar och reflektioner. Följ även [AGENTS.md](AGENTS.md).
 
 ## Sätta upp en ny dator
 
