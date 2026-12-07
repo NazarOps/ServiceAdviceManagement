@@ -16,9 +16,19 @@ Här finns skärmdumpar av det faktiska [GitHub Project](https://github.com/user
 
 Kontrollen gäller innehållet i de sparade bilderna. Den bevisar inte att automatisk statusflytt har körts; den uppföljningen finns i [BUG-1, issue #37](https://github.com/NazarOps/ServiceAdviceManagement/issues/37).
 
-## Efter kundsvaren – återstående extern uppdatering
+## Efter kundsvaren – uppdatering den 7 december 2026
 
-De sparade bilderna är historik från Del A och återger inte den nya lokala prioriteringen. Project-fälten har lästs den 7 december: #7/#15 har Could, #10/#14 Should och US-1.5/US-3.5 saknar ännu issues. Därför kan bilden av Must-vyn inte styrka att alla 14 nuvarande Must-stories syns. [Extern ändringslista och kontrollmål](../07-github-project.md#externa-ändringar-att-godkänna). Ta nya riktiga bilder efter godkända ändringar; bevara de gamla och visa även Iteration i Epics.
+De sparade bilderna ovan är historik. Elva nya stories har skapats (#47–#57), befintliga issue-texter har uppdaterats och prioritetsändringarna har rapporterats genomförda. Senaste CLI-listningen visade 48 Project-objekt. Detta styrker inte att alla fält, epic-kopplingar, vyer eller automatiseringar är korrekta. [Ändringshistorik och kontrollmål](../07-github-project.md#externa-ändringar-att-godkänna).
+
+### Komplettering av Del A
+
+- [ ] Ny Board-bild med fem statuskolumner.
+- [ ] Ny Epics-bild med Priority, Size, Role och Iteration.
+- [ ] Ny Roadmap-bild med aktuella iterationer.
+- [ ] Ny Must-bild med exakt 14 Must-stories, grupperade efter epic.
+- [ ] Verifiera automatiseringar enligt #37.
+
+Bevara tidigare bilder och lägg till faktiska länkar till nya bilder när de finns.
 
 ## Del B – 13 december 2026
 

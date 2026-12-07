@@ -8,9 +8,9 @@ Repo: [NazarOps/ServiceAdviceManagement](https://github.com/NazarOps/ServiceAdvi
 
 ## Status och underlag
 
-Dokumentation för Del A uppdaterad lokalt **2026-12-07** efter Sams kundsvar och mina fastställda designbeslut. Planerat huvudflöde: Sent → Assigned → InProgress → Reported → Closed; återkallning Sent → Cancelled. Rapporten skiljer kontrollutfall från åtgärdsresultat. Analytikern följer samtliga råd med svarsfrekvens och träffsäkerhet. Ingen applikation, databas, CI eller driftsättning är implementerad. Min slutgranskning, externa issue-/Project-uppdateringar och vissa verksamhetsbeslut återstår.
+Dokumentation för Del A uppdaterad lokalt **2026-12-07** efter Sams kundsvar och mina fastställda designbeslut. Planerat huvudflöde: Sent → Assigned → InProgress → Reported → Closed; återkallning Sent → Cancelled. Rapporten skiljer kontrollutfall från åtgärdsresultat. Analytikern följer samtliga råd med svarsfrekvens och träffsäkerhet. Ingen applikation, databas, CI eller driftsättning är implementerad. Issue-texter och backlog har uppdaterats; min slutgranskning, kontroll av Project-fält och vyer samt vissa verksamhetsbeslut återstår.
 
-Fastställda egna preciseringar: Low 30, Medium 14 och High 3 kalenderdagar från Sent till Reported utan återställning vid tilldelning, omtilldelning eller start. Faktisk arbetstid anges manuellt i WorkDurationMinutes; systemtider registreras automatiskt. Mitt svarsmål är 95 %. High inom tre dagar är kundkrav; preciseringarna och målvärdet är mina beslut.
+Fastställda egna preciseringar: Low 14, Medium 7 och High 3 kalenderdagar från Sent till Reported utan återställning vid tilldelning, omtilldelning eller start. Faktisk arbetstid anges manuellt i WorkDurationMinutes; systemtider registreras automatiskt. Mitt svarsmål är 95 %. High inom tre dagar är kundkrav; preciseringarna och målvärdet är mina beslut.
 
 Underlag:
 
@@ -31,7 +31,7 @@ Underlag:
 | Övrigt | [AI-logg](docs/AI-log.md) · [Säkerhet](docs/säkerhet.md) · [Reflektionsunderlag](docs/reflektion.md) |
 | Arbetsregler | [Bidrag](CONTRIBUTING.md) · [Agentinstruktioner](AGENTS.md) |
 
-GitHub Project: [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12). [Alla issues](https://github.com/NazarOps/ServiceAdviceManagement/issues) omfattar tre epics, tolv stories, fem missbruksberättelser, sexton uppgifter/avgränsningar och ett ärende om den externa driftstörningen. Fält, iterationer, fyra vyer och inbyggda automatiseringar är upprättade sedan tidigare; de speglar ännu inte hela den nya lokala backloggen med 23 stories. Se [konkret extern ändringslista](docs/07-github-project.md#externa-ändringar-att-godkänna). [Board-underlaget](docs/board/README.md) länkar till bilder av Board, Epics, Roadmap och Must samt beskriver kvarstående kontroll av Epics-bilden. Publicerad app och demovideo: **återstår i Del B**.
+GitHub Project: [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12). [Alla issues](https://github.com/NazarOps/ServiceAdviceManagement/issues) omfattar tre epics, 23 stories (14 Must, 6 Should, 3 Could), fem missbruksberättelser, sexton uppgifter/avgränsningar och ett driftärende. Senaste CLI-listningen visade 48 Project-objekt. Elva nya stories har skapats som #47–#57 och issue-länkarna har uppdaterats i 03/04/07. Slutkontroll av projektfält, fyra vyer och automatiseringar återstår. Se [ändringshistorik och kontrollmål](docs/07-github-project.md#externa-ändringar-att-godkänna) och [board-underlaget](docs/board/README.md). Publicerad app och demovideo: **återstår i Del B**.
 
 **Öppna prototypen:** ladda ner [HTML-filen](docs/05-design/ServiceAdviceManagement-prototype.html) och öppna den i en webbläsare med internetanslutning. Den använder diagrams.net-visaren och simulerar skärmbyten för alla tre roller. [Designens README](docs/05-design/README.md#klickbar-prototyp) beskriver flöden och hur prototypens sidnummer motsvarar dokumentens vy-id:n. Den uppdaterade [Markdown-skissen](docs/05-design/prototyp.md) har klickbara textflöden; originalskissen är bevarad som historiskt underlag.
 
@@ -47,7 +47,8 @@ GitHub Project: [ServiceAdviceManagement – Volvo Penta](https://github.com/use
 - [ ] Jag granskar den lokala konsekvenskontrollen, teknikplanen och prototypen.
 - [ ] Prototypformatets godtagbarhet och min egen genomklickning är bekräftade.
 - [ ] Externa ändringar är godkända/genomförda och alla 14 Must-stories syns i Must-vyn.
-- [ ] Elva nya stories har fått verkliga issue-länkar; uppdaterade boardbilder finns och Epics visar Iteration.
+- [x] Elva nya stories har fått verkliga issue-länkar i dokumentationen.
+- [ ] Uppdaterade boardbilder finns och Epics visar Iteration.
 - [ ] Samma faktiska inlämningslänkar har lämnats i både DOJO och Learnpoint för aktuell komplettering.
 
 Jag har godkänt stories och prioriteringar. Övriga kontroller ovan återstår inför inlämningen. Tidigare leveranser och boardbilder bevaras. [Öppna verksamhetsfrågor](docs/02-kundfrågor.md#återstående-verksamhetsfrågor).

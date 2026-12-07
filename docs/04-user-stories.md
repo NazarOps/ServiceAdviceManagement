@@ -1,6 +1,6 @@
 # 04 – User stories och acceptanskriterier
 
-**Status 2026-12-07:** uppdaterad lokal backlog enligt Sams svar och mina fastställda beslut. Stories och prioriteringar är godkända av mig. Funktionerna är ännu inte implementerade. Gamla US-, AK- och MB-ID:n bevaras; kriteriernas innehåll uppdateras utan omnumrering. Befintliga issues är inte ändrade. Nya stories saknar ännu verkliga issues och uppfyller därför inte full spårbarhet inför inlämning. [Extern ändringslista](07-github-project.md#externa-ändringar-att-godkänna).
+**Status 2026-12-07:** uppdaterad lokal backlog enligt Sams svar och mina fastställda beslut. Stories och prioriteringar är godkända av mig. Funktionerna är ännu inte implementerade. Gamla US-, AK- och MB-ID:n bevaras; kriteriernas innehåll uppdateras utan omnumrering. Befintliga issues har uppdaterats och de elva nya stories har fått issue-nummer #47–#57. Projektfält och länkar behöver slutkontrolleras. [Extern ändringslista](07-github-project.md#externa-ändringar-att-godkänna).
 
 ## Epics och spårning
 
@@ -12,25 +12,25 @@ E1 [#1](https://github.com/NazarOps/ServiceAdviceManagement/issues/1): Skicka oc
 | E1 | [US-1.2 Skicka råd](#us-12--skicka-råd) | Must | M | Analytiker | [UC-2](03-use-cases.md#uc-2--skapa-och-skicka-serviceråd) | [V3](05-design/prototyp.md#v3--nytt-serviceråd) | [#5](https://github.com/NazarOps/ServiceAdviceManagement/issues/5) |
 | E1 | [US-1.3 Alla råd och status](#us-13--alla-råd-och-status) | Must | S | Analytiker | [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd) | [V2](05-design/prototyp.md#v2--analytikerns-råd), [V8](05-design/prototyp.md#v8--återrapport) | [#6](https://github.com/NazarOps/ServiceAdviceManagement/issues/6) |
 | E1 | [US-1.4 Prioritet och förfallodatum](#us-14--prioritet-och-förfallodatum) | Must | M | Analytiker | [UC-2](03-use-cases.md#uc-2--skapa-och-skicka-serviceråd), [UC-10](03-use-cases.md#uc-10--redigera-serviceråd) | [V3](05-design/prototyp.md#v3--nytt-serviceråd) | [#7](https://github.com/NazarOps/ServiceAdviceManagement/issues/7) |
-| E1 | [US-1.5 Återkalla före tilldelning](#us-15--återkalla-före-tilldelning) | Must | S | Analytiker | [UC-9](03-use-cases.md#uc-9--återkalla-serviceråd) | [V8](05-design/prototyp.md#v8--återrapport) | Behöver skapas; inget nummer ännu |
-| E1 | [US-1.6 Redigera före tilldelning](#us-16--redigera-före-tilldelning) | Should | M | Analytiker | [UC-10](03-use-cases.md#uc-10--redigera-serviceråd) | [V3](05-design/prototyp.md#v3--nytt-serviceråd), [V8](05-design/prototyp.md#v8--återrapport) | Behöver skapas; inget nummer ännu |
-| E1 | [US-1.7 Korrigera motorns återförsäljare](#us-17--korrigera-motorns-återförsäljare) | Should | M | Analytiker | [UC-11](03-use-cases.md#uc-11--korrigera-motorns-återförsäljartillhörighet) | [V3](05-design/prototyp.md#v3--nytt-serviceråd) | Behöver skapas; inget nummer ännu |
-| E1 | [US-1.8 Sortera efter förfallodatum](#us-18--sortera-efter-förfallodatum) | Should | S | Analytiker | [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd) | [V2](05-design/prototyp.md#v2--analytikerns-råd) | Behöver skapas; inget nummer ännu |
+| E1 | [US-1.5 Återkalla före tilldelning](#us-15--återkalla-före-tilldelning) | Must | S | Analytiker | [UC-9](03-use-cases.md#uc-9--återkalla-serviceråd) | [V8](05-design/prototyp.md#v8--återrapport) | [#47](https://github.com/NazarOps/ServiceAdviceManagement/issues/47) |
+| E1 | [US-1.6 Redigera före tilldelning](#us-16--redigera-före-tilldelning) | Should | M | Analytiker | [UC-10](03-use-cases.md#uc-10--redigera-serviceråd) | [V3](05-design/prototyp.md#v3--nytt-serviceråd), [V8](05-design/prototyp.md#v8--återrapport) | [#48](https://github.com/NazarOps/ServiceAdviceManagement/issues/48) |
+| E1 | [US-1.7 Korrigera motorns återförsäljare](#us-17--korrigera-motorns-återförsäljare) | Should | M | Analytiker | [UC-11](03-use-cases.md#uc-11--korrigera-motorns-återförsäljartillhörighet) | [V3](05-design/prototyp.md#v3--nytt-serviceråd) | [#49](https://github.com/NazarOps/ServiceAdviceManagement/issues/49) |
+| E1 | [US-1.8 Sortera efter förfallodatum](#us-18--sortera-efter-förfallodatum) | Should | S | Analytiker | [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd) | [V2](05-design/prototyp.md#v2--analytikerns-råd) | [#50](https://github.com/NazarOps/ServiceAdviceManagement/issues/50) |
 | E2 | [US-2.1 Återförsäljarens motorer och inkorg](#us-21--återförsäljarens-motorer-och-inkorg) | Must | M | Återförsäljarchef | [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd) | [V4](05-design/prototyp.md#v4--chefens-inkorg), [V5](05-design/prototyp.md#v5--tilldelning) | [#8](https://github.com/NazarOps/ServiceAdviceManagement/issues/8) |
 | E2 | [US-2.2 Tilldela tekniker](#us-22--tilldela-tekniker) | Must | M | Återförsäljarchef | [UC-4](03-use-cases.md#uc-4--tilldela-eller-omtilldela-tekniker) | [V5](05-design/prototyp.md#v5--tilldelning) | [#9](https://github.com/NazarOps/ServiceAdviceManagement/issues/9) |
 | E2 | [US-2.3 Omtilldela före start](#us-23--omtilldela-före-start) | Must | S | Återförsäljarchef | [UC-4](03-use-cases.md#uc-4--tilldela-eller-omtilldela-tekniker) | [V5](05-design/prototyp.md#v5--tilldelning) | [#10](https://github.com/NazarOps/ServiceAdviceManagement/issues/10) |
 | E2 | [US-2.4 Läsa tillgängliga råd och påbörja eget](#us-24--läsa-tillgängliga-råd-och-påbörja-eget) | Must | M | Tekniker | [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd), [UC-5](03-use-cases.md#uc-5--påbörja-kontroll) | [V6](05-design/prototyp.md#v6--teknikerns-uppdrag), [V7](05-design/prototyp.md#v7--återrapport) | [#11](https://github.com/NazarOps/ServiceAdviceManagement/issues/11) |
-| E2 | [US-2.5 Omtilldela under pågående kontroll](#us-25--omtilldela-under-pågående-kontroll) | Should | M | Återförsäljarchef | [UC-4](03-use-cases.md#uc-4--tilldela-eller-omtilldela-tekniker) | [V5](05-design/prototyp.md#v5--tilldelning) | Behöver skapas; inget nummer ännu |
+| E2 | [US-2.5 Omtilldela under pågående kontroll](#us-25--omtilldela-under-pågående-kontroll) | Should | M | Återförsäljarchef | [UC-4](03-use-cases.md#uc-4--tilldela-eller-omtilldela-tekniker) | [V5](05-design/prototyp.md#v5--tilldelning) | [#51](https://github.com/NazarOps/ServiceAdviceManagement/issues/51) |
 | E3 | [US-3.1 Återrapportera två utfall](#us-31--återrapportera-två-utfall) | Must | L | Tekniker | [UC-6](03-use-cases.md#uc-6--återrapportera-resultat) | [V7](05-design/prototyp.md#v7--återrapport) | [#12](https://github.com/NazarOps/ServiceAdviceManagement/issues/12) |
 | E3 | [US-3.2 Läsa alla tillgängliga rapporter](#us-32--läsa-alla-tillgängliga-rapporter) | Must | S | Analytiker | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V8](05-design/prototyp.md#v8--återrapport) | [#13](https://github.com/NazarOps/ServiceAdviceManagement/issues/13) |
 | E3 | [US-3.3 Svarsfrekvens och träffsäkerhet](#us-33--svarsfrekvens-och-träffsäkerhet) | Must | M | Analytiker | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V2](05-design/prototyp.md#v2--analytikerns-råd) | [#14](https://github.com/NazarOps/ServiceAdviceManagement/issues/14) |
 | E3 | [US-3.4 Grundläggande händelsehistorik](#us-34--grundläggande-händelsehistorik) | Must | M | Alla | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V8](05-design/prototyp.md#v8--återrapport) | [#15](https://github.com/NazarOps/ServiceAdviceManagement/issues/15) |
-| E3 | [US-3.5 Avsluta serviceråd](#us-35--avsluta-serviceråd) | Must | S | Analytiker | [UC-8](03-use-cases.md#uc-8--avsluta-serviceråd) | [V8](05-design/prototyp.md#v8--återrapport) | Behöver skapas; inget nummer ännu |
-| E3 | [US-3.6 Annan faktisk rapportör](#us-36--annan-faktisk-rapportör) | Should | M | Tekniker | [UC-6](03-use-cases.md#uc-6--återrapportera-resultat) | [V7](05-design/prototyp.md#v7--återrapport), [V8](05-design/prototyp.md#v8--återrapport) | Behöver skapas; inget nummer ännu |
-| E3 | [US-3.7 Utökad grundhistorik](#us-37--utökad-grundhistorik) | Should | S | Alla | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V8](05-design/prototyp.md#v8--återrapport) | Behöver skapas; inget nummer ännu |
-| E3 | [US-3.8 Detaljerad ändringshistorik](#us-38--detaljerad-ändringshistorik) | Could | M | Alla | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V8](05-design/prototyp.md#v8--återrapport) | Behöver skapas; inget nummer ännu |
-| E3 | [US-3.9 Kommentarer inom råd](#us-39--kommentarer-inom-råd) | Could | M | Alla | [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd), [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V8](05-design/prototyp.md#v8--återrapport) | Behöver skapas; inget nummer ännu |
-| E3 | [US-3.10 Åtgärdsgrad](#us-310--åtgärdsgrad) | Could | S | Analytiker | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V2](05-design/prototyp.md#v2--analytikerns-råd) | Behöver skapas; inget nummer ännu |
+| E3 | [US-3.5 Avsluta serviceråd](#us-35--avsluta-serviceråd) | Must | S | Analytiker | [UC-8](03-use-cases.md#uc-8--avsluta-serviceråd) | [V8](05-design/prototyp.md#v8--återrapport) | [#52](https://github.com/NazarOps/ServiceAdviceManagement/issues/52) |
+| E3 | [US-3.6 Annan faktisk rapportör](#us-36--annan-faktisk-rapportör) | Should | M | Tekniker | [UC-6](03-use-cases.md#uc-6--återrapportera-resultat) | [V7](05-design/prototyp.md#v7--återrapport), [V8](05-design/prototyp.md#v8--återrapport) | [#53](https://github.com/NazarOps/ServiceAdviceManagement/issues/53) |
+| E3 | [US-3.7 Utökad grundhistorik](#us-37--utökad-grundhistorik) | Should | S | Alla | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V8](05-design/prototyp.md#v8--återrapport) | [#54](https://github.com/NazarOps/ServiceAdviceManagement/issues/54) |
+| E3 | [US-3.8 Detaljerad ändringshistorik](#us-38--detaljerad-ändringshistorik) | Could | M | Alla | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V8](05-design/prototyp.md#v8--återrapport) | [#55](https://github.com/NazarOps/ServiceAdviceManagement/issues/55) |
+| E3 | [US-3.9 Kommentarer inom råd](#us-39--kommentarer-inom-råd) | Could | M | Alla | [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd), [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V8](05-design/prototyp.md#v8--återrapport) | [#56](https://github.com/NazarOps/ServiceAdviceManagement/issues/56) |
+| E3 | [US-3.10 Åtgärdsgrad](#us-310--åtgärdsgrad) | Could | S | Analytiker | [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat) | [V2](05-design/prototyp.md#v2--analytikerns-råd) | [#57](https://github.com/NazarOps/ServiceAdviceManagement/issues/57) |
 
 De 14 Must-stories löser hela kedjan inklusive återkallning, avslut, mätvärden och grundhistorik. Must-/Should-delarna i omtilldelning, rapportör och historik ligger i separata stories. Öppna beslut i [02](02-kundfrågor.md#återstående-verksamhetsfrågor) är beroenden för berörda kriterier, inte bevis på att kriterierna är uppfyllda.
 
@@ -104,7 +104,7 @@ Som analytiker vill jag ange prioritet och förfallodatum så att rådet följer
 
 ### US-1.5 – Återkalla före tilldelning
 
-**Must · S · Behöver skapas; inget nummer ännu.** Spårning: [UC-9](03-use-cases.md#uc-9--återkalla-serviceråd); [V8](05-design/prototyp.md#v8--återrapport); K15–K16; D12.
+**Must · S · [#47](https://github.com/NazarOps/ServiceAdviceManagement/issues/47).** Spårning: [UC-9](03-use-cases.md#uc-9--återkalla-serviceråd); [V8](05-design/prototyp.md#v8--återrapport); K15–K16; D12.
 
 Som analytiker vill jag återkalla ett ännu otilldelat råd så att det inte går vidare till kontroll.
 
@@ -113,7 +113,7 @@ Som analytiker vill jag återkalla ett ännu otilldelat råd så att det inte g�
 
 ### US-1.6 – Redigera före tilldelning
 
-**Should · M · Behöver skapas; inget nummer ännu.** Spårning: [UC-10](03-use-cases.md#uc-10--redigera-serviceråd); [V3](05-design/prototyp.md#v3--nytt-serviceråd), [V8](05-design/prototyp.md#v8--återrapport); K5–K6, K9–K10; D8, D11, D15.
+**Should · M · [#48](https://github.com/NazarOps/ServiceAdviceManagement/issues/48).** Spårning: [UC-10](03-use-cases.md#uc-10--redigera-serviceråd); [V3](05-design/prototyp.md#v3--nytt-serviceråd), [V8](05-design/prototyp.md#v8--återrapport); K5–K6, K9–K10; D8, D11, D15.
 
 Som analytiker vill jag redigera ett råd före tilldelning så att instruktionen kan rättas.
 
@@ -124,7 +124,7 @@ Som analytiker vill jag redigera ett råd före tilldelning så att instruktione
 
 ### US-1.7 – Korrigera motorns återförsäljare
 
-**Should · M · Behöver skapas; inget nummer ännu.** Spårning: [UC-11](03-use-cases.md#uc-11--korrigera-motorns-återförsäljartillhörighet); [V3](05-design/prototyp.md#v3--nytt-serviceråd); K7; D5–D6.
+**Should · M · [#49](https://github.com/NazarOps/ServiceAdviceManagement/issues/49).** Spårning: [UC-11](03-use-cases.md#uc-11--korrigera-motorns-återförsäljartillhörighet); [V3](05-design/prototyp.md#v3--nytt-serviceråd); K7; D5–D6.
 
 Som analytiker vill jag korrigera motorns registrerade återförsäljare så att nya råd når rätt mottagare.
 
@@ -133,7 +133,7 @@ Som analytiker vill jag korrigera motorns registrerade återförsäljare så att
 
 ### US-1.8 – Sortera efter förfallodatum
 
-**Should · S · Behöver skapas; inget nummer ännu.** Spårning: [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd); [V2](05-design/prototyp.md#v2--analytikerns-råd); K10; D8.
+**Should · S · [#50](https://github.com/NazarOps/ServiceAdviceManagement/issues/50).** Spårning: [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd); [V2](05-design/prototyp.md#v2--analytikerns-råd); K10; D8.
 
 Som analytiker vill jag sortera råden efter förfallodatum så att jag kan se vilka som förfaller först.
 
@@ -183,7 +183,7 @@ Som tekniker vill jag läsa egna tilldelade råd och min återförsäljares öpp
 
 ### US-2.5 – Omtilldela under pågående kontroll
 
-**Should · M · Behöver skapas; inget nummer ännu.** Spårning: [UC-4](03-use-cases.md#uc-4--tilldela-eller-omtilldela-tekniker); [V5](05-design/prototyp.md#v5--tilldelning); K11; D9, D15.
+**Should · M · [#51](https://github.com/NazarOps/ServiceAdviceManagement/issues/51).** Spårning: [UC-4](03-use-cases.md#uc-4--tilldela-eller-omtilldela-tekniker); [V5](05-design/prototyp.md#v5--tilldelning); K11; D9, D15.
 
 Som chef vill jag byta tekniker under pågående hantering så att arbetet kan fortsätta.
 
@@ -242,7 +242,7 @@ Som behörig användare vill jag se grundhändelser så att jag kan följa vem s
 
 ### US-3.5 – Avsluta serviceråd
 
-**Must · S · Behöver skapas; inget nummer ännu.** Spårning: [UC-8](03-use-cases.md#uc-8--avsluta-serviceråd); [V8](05-design/prototyp.md#v8--återrapport); K14, K16–K17; D18.
+**Must · S · [#52](https://github.com/NazarOps/ServiceAdviceManagement/issues/52).** Spårning: [UC-8](03-use-cases.md#uc-8--avsluta-serviceråd); [V8](05-design/prototyp.md#v8--återrapport); K14, K16–K17; D18.
 
 Som analytiker vill jag läsa och avsluta ett rapporterat råd så att ärendet är färdighanterat.
 
@@ -252,7 +252,7 @@ Som analytiker vill jag läsa och avsluta ett rapporterat råd så att ärendet 
 
 ### US-3.6 – Annan faktisk rapportör
 
-**Should · M · Behöver skapas; inget nummer ännu.** Spårning: [UC-6](03-use-cases.md#uc-6--återrapportera-resultat); [V7](05-design/prototyp.md#v7--återrapport), [V8](05-design/prototyp.md#v8--återrapport); K4, K13; D1–D2, D16.
+**Should · M · [#53](https://github.com/NazarOps/ServiceAdviceManagement/issues/53).** Spårning: [UC-6](03-use-cases.md#uc-6--återrapportera-resultat); [V7](05-design/prototyp.md#v7--återrapport), [V8](05-design/prototyp.md#v8--återrapport); K4, K13; D1–D2, D16.
 
 Som tekniker vill jag rapportera ett pågående råd som en kollega tilldelats när jag faktiskt har utfört arbetet så att återkopplingen blir korrekt.
 
@@ -261,7 +261,7 @@ Som tekniker vill jag rapportera ett pågående råd som en kollega tilldelats n
 
 ### US-3.7 – Utökad grundhistorik
 
-**Should · S · Behöver skapas; inget nummer ännu.** Spårning: [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat); [V8](05-design/prototyp.md#v8--återrapport); K17; D13.
+**Should · S · [#54](https://github.com/NazarOps/ServiceAdviceManagement/issues/54).** Spårning: [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat); [V8](05-design/prototyp.md#v8--återrapport); K17; D13.
 
 Som behörig användare vill jag se fler grundhändelser så att även ändringar i hanteringen går att följa.
 
@@ -269,7 +269,7 @@ Som behörig användare vill jag se fler grundhändelser så att även ändringa
 
 ### US-3.8 – Detaljerad ändringshistorik
 
-**Could · M · Behöver skapas; inget nummer ännu.** Spårning: [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat); [V8](05-design/prototyp.md#v8--återrapport); K17; D13.
+**Could · M · [#55](https://github.com/NazarOps/ServiceAdviceManagement/issues/55).** Spårning: [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat); [V8](05-design/prototyp.md#v8--återrapport); K17; D13.
 
 Som behörig användare vill jag se tidigare och nya fältvärden så att en ändring kan förstås.
 
@@ -277,7 +277,7 @@ Som behörig användare vill jag se tidigare och nya fältvärden så att en än
 
 ### US-3.9 – Kommentarer inom råd
 
-**Could · M · Behöver skapas; inget nummer ännu.** Spårning: [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd), [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat); [V8](05-design/prototyp.md#v8--återrapport); —; Mitt Could-scope.
+**Could · M · [#56](https://github.com/NazarOps/ServiceAdviceManagement/issues/56).** Spårning: [UC-3](03-use-cases.md#uc-3--lista-och-läsa-tillgängliga-råd), [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat); [V8](05-design/prototyp.md#v8--återrapport); —; Mitt Could-scope.
 
 Som behörig användare vill jag kommentera inom ett serviceråd så att information kan knytas till ärendet.
 
@@ -285,7 +285,7 @@ Som behörig användare vill jag kommentera inom ett serviceråd så att informa
 
 ### US-3.10 – Åtgärdsgrad
 
-**Could · S · Behöver skapas; inget nummer ännu.** Spårning: [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat); [V2](05-design/prototyp.md#v2--analytikerns-råd); —; D21.
+**Could · S · [#57](https://github.com/NazarOps/ServiceAdviceManagement/issues/57).** Spårning: [UC-7](03-use-cases.md#uc-7--följa-upp-och-läsa-resultat); [V2](05-design/prototyp.md#v2--analytikerns-råd); —; D21.
 
 Som analytiker vill jag se åtgärdsgrad så att jag kan följa hur stor del av bekräftade problem som helt åtgärdats.
 
