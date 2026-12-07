@@ -6,7 +6,7 @@
 
 [Öppna den visuella HTML-prototypen](ServiceAdviceManagement-prototype.html).
 
-[Öppna Markdown-prototypen](prototyp.md).
+[Klickbar prototyp – GitHub Pages](https://nazarops.github.io/ServiceAdviceManagement/05-design/ServiceAdviceManagement-prototype.html).
 
 Prototyperna använder navigation mellan fasta tillstånd, utan faktisk inloggning, lagring, API eller behörighetskontroll. Alla uppgifter är påhittade.
 
