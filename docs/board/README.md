@@ -1,34 +1,96 @@
 # GitHub Project – inlämningsunderlag
 
-Här finns skärmdumpar av det faktiska [GitHub Project](https://github.com/users/NazarOps/projects/12). Fyra bilder för Del A är sparade; Epics-bilden behöver fortfarande visa Iteration. Bilderna kompletterar projektet och dess historik. Se [fält, issues och vyer](../07-github-project.md) och [dokumentationsindex](../../README.md).
+Här finns skärmdumpar av det faktiska [GitHub Project](https://github.com/users/NazarOps/projects/12). Bilderna dokumenterar projektets utveckling och kompletterar dess historik.
+
+Se även [fält, issues och vyer](../07-github-project.md) och [dokumentationsindex](../../README.md).
 
 ## Del A – 6 december 2026
 
+De ursprungliga skärmdumparna finns bevarade i repositoryts Git-historik. Bilderna i den aktuella mappen har ersatts med uppdaterade versioner efter kundens svar och kompletteringen av Del A.
+
+## Komplettering av Del A – 7 december 2026
+
+Efter kundens svar har befintliga issues uppdaterats och elva nya stories skapats (#47–#57). Dokumentationen har synkroniserats med GitHub Project.
+
+### Uppdaterade skärmdumpar
+
 | Vy | Sparad bild | Visuell kontroll |
 | --- | --- | --- |
-| Board | [Öppna Board-bilden](github_project_board.jpg) | Samtliga fem statuskolumner syns, inklusive Done. |
-| Epics | [Öppna Epics-bilden](github_project_board_epics.jpg) | Tabell grupperad efter epic; Priority, Size och Role syns. Iteration syns ännu inte i den kontrollerade bilden. |
-| Roadmap | [Öppna Roadmap-bilden](github_project_board_roadmap.jpg) | Datumaxel och ärenden över 7–13 december syns. |
-| Must | [Öppna Must-bilden](github_project_board_musts.jpg) | Filtret `priority:Must label:story` och gruppering efter epic syns. |
+| Board | [Board](github_project_board.jpg) | 48 objekt och fem statuskolumner. |
+| Epics | [Epics](github_project_board_epics.jpg) | Gruppering efter epic samt Priority, Size, Role och Iteration. |
+| Roadmap | [Roadmap](github_project_board_roadmap.jpg) | Uppdaterade issue-titlar och tidsplan för Del B. |
+| Must | [Must](github_project_board_musts.jpg) | 14 Must-stories grupperade efter epic. |
+| Stories | [Stories](github_project_board_stories.jpg) | 23 user stories. Kompletterande underlag. |
 
-- [x] Bilder för alla fyra vyer finns sparade.
-- [ ] Epics-bilden visar samtliga obligatoriska fält: Priority, Size, Role och Iteration.
+### Projektets innehåll
 
-Kontrollen gäller innehållet i de sparade bilderna. Den bevisar inte att automatisk statusflytt har körts; den uppföljningen finns i [BUG-1, issue #37](https://github.com/NazarOps/ServiceAdviceManagement/issues/37).
+| Typ | Antal |
+| --- | ---: |
+| Epics | 3 |
+| User stories | 23 |
+| Missbruksberättelser | 5 |
+| Uppgifter och avgränsningar | 16 |
+| Bug | 1 |
+| **Totalt** | **48** |
 
-## Efter kundsvaren – uppdatering den 7 december 2026
+### Statusfördelning
 
-De sparade bilderna ovan är historik. Elva nya stories har skapats (#47–#57), befintliga issue-texter har uppdaterats och prioritetsändringarna har rapporterats genomförda. Senaste CLI-listningen visade 48 Project-objekt. Detta styrker inte att alla fält, epic-kopplingar, vyer eller automatiseringar är korrekta. [Ändringshistorik och kontrollmål](../07-github-project.md#externa-ändringar-att-godkänna).
+| Status | Antal |
+| --- | ---: |
+| Backlog | 47 |
+| Ready | 0 |
+| In progress | 0 |
+| In review | 0 |
+| Done | 1 |
+| **Totalt** | **48** |
 
-### Komplettering av Del A
+### Epic-hierarki
 
-- [ ] Ny Board-bild med fem statuskolumner.
-- [ ] Ny Epics-bild med Priority, Size, Role och Iteration.
-- [ ] Ny Roadmap-bild med aktuella iterationer.
-- [ ] Ny Must-bild med exakt 14 Must-stories, grupperade efter epic.
-- [ ] Verifiera automatiseringar enligt #37.
+| Epic | User stories | Missbruksberättelser | Totalt |
+| --- | ---: | ---: | ---: |
+| E1 – Skicka och skydda serviceråd | 8 | 1 | 9 |
+| E2 – Fördela och utför kontroll | 5 | 2 | 7 |
+| E3 – Återrapport och uppföljning | 10 | 2 | 12 |
+| **Totalt** | **23** | **5** | **28** |
 
-Bevara tidigare bilder och lägg till faktiska länkar till nya bilder när de finns.
+### MoSCoW
+
+| Prioritet | User stories |
+| --- | ---: |
+| Must | 14 |
+| Should | 6 |
+| Could | 3 |
+| **Totalt** | **23** |
+
+### Automatiseringar
+
+Följande automatiseringars konfiguration har kontrollerats visuellt den 7 december 2026.
+
+| Workflow | Konfigurerad åtgärd | Aktiverad |
+| --- | --- | --- |
+| Auto-add sub-issues to project | Lägg till underärenden automatiskt | Ja |
+| Item added to project | Status: Backlog | Ja |
+| Item closed | Status: Done | Ja |
+| Pull request linked to issue | Status: In review | Ja |
+| Pull request merged | Status: Done | Ja |
+
+Ready och In progress hanteras manuellt enligt projektets arbetsflöde.
+
+Konfigurationen är verifierad, men automatiseringarnas faktiska beteende behöver fortfarande följas upp under utvecklingen.
+
+Uppföljning: [BUG-1, issue #37](https://github.com/NazarOps/ServiceAdviceManagement/issues/37).
+
+### Checklista för kompletteringen
+
+- [x] Uppdaterad Board-bild med fem statuskolumner.
+- [x] Uppdaterad Epics-bild med Priority, Size, Role och Iteration.
+- [x] Uppdaterad Roadmap-bild med aktuell tidsplan.
+- [x] Uppdaterad Must-bild med 14 Must-stories grupperade efter epic.
+- [x] Verifierat antal Project-objekt.
+- [x] Verifierat antal underärenden per epic.
+- [x] Verifierat automatiseringarnas konfiguration.
+- [ ] Slutkontroll av samtliga issue-fält mot dokumentationen.
+- [ ] Verifiera automatiseringarnas faktiska beteende enligt #37.
 
 ## Del B – 13 december 2026
 
@@ -37,4 +99,6 @@ Bevara tidigare bilder och lägg till faktiska länkar till nya bilder när de f
 - [ ] `del-b-roadmap.png`
 - [ ] `del-b-must.png`
 
-Skärmdumpar ska visa det verkliga läget och får inte ersätta boardets historik. Dölj personliga uppgifter och hemligheter. Del B-filnamnen ovan är förslag; lägg till faktiska bildlänkar när bilderna finns.
+Skärmdumpar ska visa projektets verkliga läge. Tidigare versioner bevaras i Git-historiken. Personliga uppgifter och hemligheter ska inte exponeras.
+
+Del B-filnamnen ovan är förslag. Faktiska bildlänkar läggs till när bilderna finns.
