@@ -72,6 +72,10 @@ Följande kundkrav baseras på Sams svar från den 7 december 2026 och ligger ti
 | K18 | Systemet ska ge möjlighet att följa upp träffsäkerheten. | F10 |
 | K19 | Verksamhetens mål är att få återkoppling på nästan alla serviceråd. | F10 |
 
+### Tidigare antaganden och designbeslut (historik)
+
+A1–A7 beskriver tidigare planering. Aktuella designbeslut D1–D21 dokumenteras i [kundfrågorna](02-kundfrågor.md) och har företräde där tidigare antaganden har ersatts.
+
 | ID | Kundkrav och designbeslut | Berörda frågor |
 | --- | --- | --- |
 | A1 | Varje användare har exakt en av tre roller. Demokonton förbereds i förväg utan självregistrering. | F1, F10 |
@@ -93,7 +97,8 @@ A1–A7: Tillämpning av kundkraven och egna designbeslut.
 | Förberedda demomotorer | Must | Casets avgränsning |
 | Självregistrering | Won't | A1 |
 | Flera roller per användare | Won't | F1 |
-| Omtilldelning av tekniker | Must | F6 |
+| Omtilldelning före påbörjad kontroll | Must | F6, D9 |
+| Omtilldelning under pågående kontroll | Should | D9 |
 | Prioritering på serviceråd | Must | F5 |
 | Förfallodatum | Must | F5 |
 | Händelsehistorik | Must | F9 |
@@ -106,17 +111,28 @@ A1–A7: Tillämpning av kundkraven och egna designbeslut.
 | Skapa och skicka serviceråd | Must | F1, F2, F10 |
 | Uppföljning av ärendestatus | Must | F4 |
 | Strukturerad återrapportering | Must | F7 |
-| Uppföljning av svarsfrekvens | Should | F10 |
+| Uppföljning av svarsfrekvens | Must | F10, D17, D21 |
 | Sortering efter förfallodatum | Should | Underlättar prioritering |
 | Integration med riktiga motorer | Won't | Case avgränsning |
 | Automatisk motordiagnostik | Won't | Utanför scope |
 | Formell godkännandeprocess för kontrollrapport | Won't | F7 |
 | Återöppning av avslutade ärenden | Won't | F8 |
 | Permanent radering av serviceråd | Won't | Bevara historiken |
-| Separat status för påbörjad kontroll | Won't | Ingår inte i kundens specificerade statusflöde. |
+| Separat status för påbörjad kontroll | Must | D7 |
 | Kommentarer inom ärenden | Could | Eget designbeslut |
 | Tilldelning av tekniker | Must | F1, F4 |
 | Avslutning av serviceråd | Must | F4, F7 |
+| Separat rubrik för serviceråd | Must | D3 |
+| Automatisk identifiering av återförsäljare | Must | D5 |
+| Korrigering av motorns återförsäljartillhörighet | Should | D6 |
+| Manuellt förfallodatum med prioritetsvalidering | Must | D8, D15 |
+| Separata kontroll- och åtgärdsutfall | Must | D10 |
+| Redigering före tilldelning | Should | D11 |
+| Utökad grundhistorik | Should | D13 |
+| Detaljerad ändringshistorik | Could | D13 |
+| Återrapportering av annan faktisk tekniker | Should | D1, D2 |
+| Manuell registrering av faktisk arbetstid | Must | D16 |
+| Uppföljning av åtgärdsgrad | Could | D21 |
 
 ## Källor och källkritik
 

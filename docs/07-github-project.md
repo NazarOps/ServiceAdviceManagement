@@ -1,12 +1,131 @@
 # 07 – GitHub Project och genomförandeplan
 
-**Status:** [GitHub Project 12](https://github.com/users/NazarOps/projects/12) är skapat, offentligt och kopplat till [repot](https://github.com/NazarOps/ServiceAdviceManagement). De 36 planerade ärendena samt BUG-1 är kopplade med fält, milestones och iterationer. Vystrukturen och inbyggda automatiseringar har kopierats från [referensprojektet](https://github.com/users/klasolsson81/projects/3), utan dess issues; roller och innehåll har anpassats till detta case. Kundsvar och slutlig prioritering inväntas. Inga applikationsfunktioner är implementerade.
+**Status:** [GitHub Project 12](https://github.com/users/NazarOps/projects/12) är skapat, offentligt och kopplat till [repot](https://github.com/NazarOps/ServiceAdviceManagement). De 36 planerade ärendena samt BUG-1 är kopplade med fält, milestones och iterationer. Vystrukturen och inbyggda automatiseringar har kopierats från [referensprojektet](https://github.com/users/klasolsson81/projects/3), utan dess issues; roller och innehåll har anpassats till detta case. Detta är historik för den tidigare planeringen; aktuell lokal plan efter kundsvaren den 7 december finns nedan. Externa fält och issue-texter har ännu inte uppdaterats. Inga applikationsfunktioner är implementerade.
 
-## Verifiering och extern driftstörning
+## Lokal plan efter kundsvar – 7 december 2026
+
+Ingen app är implementerad. Min plan med fastställda tidsregler, manuell arbetstid och svarsmål omfattar **23 stories: 14 Must, 6 Should och 3 Could**, med tre befintliga epics. Tabellen är önskad lokal plan, inte en utförd ändring på GitHub. Varje story ska få en egen issue, epic-relation, branch och PR innan kod skrivs.
+
+| Epic | Story | Priority | Size | Role | Use case | Vy | Issue / extern åtgärd |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| E1 | [US-1.1](04-user-stories.md#us-11--inloggning) Inloggning | Must | M | Alla | UC-1 | V1 | [#4](https://github.com/NazarOps/ServiceAdviceManagement/issues/4) |
+| E1 | [US-1.2](04-user-stories.md#us-12--skicka-råd) Skicka råd | Must | M | Analytiker | UC-2 | V3 | [#5](https://github.com/NazarOps/ServiceAdviceManagement/issues/5) |
+| E1 | [US-1.3](04-user-stories.md#us-13--alla-råd-och-status) Alla råd och status | Must | S | Analytiker | UC-3 | V2, V8 | [#6](https://github.com/NazarOps/ServiceAdviceManagement/issues/6) |
+| E1 | [US-1.4](04-user-stories.md#us-14--prioritet-och-förfallodatum) Prioritet och förfallodatum | Must | M | Analytiker | UC-2, UC-10 | V3 | [#7](https://github.com/NazarOps/ServiceAdviceManagement/issues/7) |
+| E1 | [US-1.5](04-user-stories.md#us-15--återkalla-före-tilldelning) Återkalla före tilldelning | Must | S | Analytiker | UC-9 | V8 | Ny issue behöver skapas |
+| E1 | [US-1.6](04-user-stories.md#us-16--redigera-före-tilldelning) Redigera före tilldelning | Should | M | Analytiker | UC-10 | V3, V8 | Ny issue behöver skapas |
+| E1 | [US-1.7](04-user-stories.md#us-17--korrigera-motorns-återförsäljare) Korrigera motorns återförsäljare | Should | M | Analytiker | UC-11 | V3 | Ny issue behöver skapas |
+| E1 | [US-1.8](04-user-stories.md#us-18--sortera-efter-förfallodatum) Sortera efter förfallodatum | Should | S | Analytiker | UC-3 | V2 | Ny issue behöver skapas |
+| E2 | [US-2.1](04-user-stories.md#us-21--återförsäljarens-motorer-och-inkorg) Återförsäljarens motorer och inkorg | Must | M | Återförsäljarchef | UC-3 | V4, V5 | [#8](https://github.com/NazarOps/ServiceAdviceManagement/issues/8) |
+| E2 | [US-2.2](04-user-stories.md#us-22--tilldela-tekniker) Tilldela tekniker | Must | M | Återförsäljarchef | UC-4 | V5 | [#9](https://github.com/NazarOps/ServiceAdviceManagement/issues/9) |
+| E2 | [US-2.3](04-user-stories.md#us-23--omtilldela-före-start) Omtilldela före start | Must | S | Återförsäljarchef | UC-4 | V5 | [#10](https://github.com/NazarOps/ServiceAdviceManagement/issues/10) |
+| E2 | [US-2.4](04-user-stories.md#us-24--läsa-tillgängliga-råd-och-påbörja-eget) Läsa tillgängliga råd och påbörja eget | Must | M | Tekniker | UC-3, UC-5 | V6, V7 | [#11](https://github.com/NazarOps/ServiceAdviceManagement/issues/11) |
+| E2 | [US-2.5](04-user-stories.md#us-25--omtilldela-under-pågående-kontroll) Omtilldela under pågående kontroll | Should | M | Återförsäljarchef | UC-4 | V5 | Ny issue behöver skapas |
+| E3 | [US-3.1](04-user-stories.md#us-31--återrapportera-två-utfall) Återrapportera två utfall | Must | L | Tekniker | UC-6 | V7 | [#12](https://github.com/NazarOps/ServiceAdviceManagement/issues/12) |
+| E3 | [US-3.2](04-user-stories.md#us-32--läsa-alla-tillgängliga-rapporter) Läsa alla tillgängliga rapporter | Must | S | Analytiker | UC-7 | V8 | [#13](https://github.com/NazarOps/ServiceAdviceManagement/issues/13) |
+| E3 | [US-3.3](04-user-stories.md#us-33--svarsfrekvens-och-träffsäkerhet) Svarsfrekvens och träffsäkerhet | Must | M | Analytiker | UC-7 | V2 | [#14](https://github.com/NazarOps/ServiceAdviceManagement/issues/14) |
+| E3 | [US-3.4](04-user-stories.md#us-34--grundläggande-händelsehistorik) Grundläggande händelsehistorik | Must | M | Alla | UC-7 | V8 | [#15](https://github.com/NazarOps/ServiceAdviceManagement/issues/15) |
+| E3 | [US-3.5](04-user-stories.md#us-35--avsluta-serviceråd) Avsluta serviceråd | Must | S | Analytiker | UC-8 | V8 | Ny issue behöver skapas |
+| E3 | [US-3.6](04-user-stories.md#us-36--annan-faktisk-rapportör) Annan faktisk rapportör | Should | M | Tekniker | UC-6 | V7, V8 | Ny issue behöver skapas |
+| E3 | [US-3.7](04-user-stories.md#us-37--utökad-grundhistorik) Utökad grundhistorik | Should | S | Alla | UC-7 | V8 | Ny issue behöver skapas |
+| E3 | [US-3.8](04-user-stories.md#us-38--detaljerad-ändringshistorik) Detaljerad ändringshistorik | Could | M | Alla | UC-7 | V8 | Ny issue behöver skapas |
+| E3 | [US-3.9](04-user-stories.md#us-39--kommentarer-inom-råd) Kommentarer inom råd | Could | M | Alla | UC-3, UC-7 | V8 | Ny issue behöver skapas |
+| E3 | [US-3.10](04-user-stories.md#us-310--åtgärdsgrad) Åtgärdsgrad | Could | S | Analytiker | UC-7 | V2 | Ny issue behöver skapas |
+
+Storleksändringar i befintliga stories: US-1.4 S → M (datumvalidering), US-2.1 S → M (motorläsning) och US-3.1 M → L (två utfall, förklaringar och tidsberoenden). Övriga befintliga storlekar behålls preliminärt. US-2.3 är Must före start; US-2.5 bär Should-delen under pågående kontroll. US-3.4 är Must-grundhistorik; US-3.7/3.8 bär Should/Could. E1–E3 behåller prioritet Must och storlek L som preliminära epic-bedömningar, inte summerade arbetstimmar.
+
+## Synkronisering med origin/main och senaste beslut
+
+K1–K19 och designbeslut D1–D14 följer origin/main (5ebf521). D15–D21 kompletterar registret. Alla aktuella UC-/story-/MB-hänvisningar har rättats; Project-uppgifternas D1–D5 (#21–#25) är fortsatt en separat namnrymd. De befintliga issue-numren bevaras.
+
+US-1.4 och #7 ska få uppdaterat AK-1.4.3 med tidsfristerna 14/7/3 kalenderdagar samt AK-1.4.4 om oförändrad tidsfrist och rapportering senast på förfallodatumet. US-3.1 och #12 ska få WorkDurationMinutes i modell/DTO/formulär samt AK-3.1.8. US-3.3 och #14 ska ange 95 % som mitt mål och få AK-3.3.5. Prioriteringar/storlekar i tabellen behålls; nya preciseringar ligger inom dessa stories. Inga nya story-issues behövs utöver de elva redan listade. Inga externa ändringar är genomförda här.
+
+## Komplettering den 8 december – lärarens återkoppling
+
+Återkopplingen från Nemanja är återgiven som underlag i min senaste instruktion: egen analys och motiveringar ska bevaras, Sams svar ska kopplas till påverkan, prioritet/datum ska vara obligatoriska och High inom tre dagar ska framgå. Mina fem AI-granskningspunkter och redovisningen av behållna/ändrade/avvisade AI-förslag slutför jag själv. Prototypen ska få en tillgänglig publiceringslänk och jag ska själv klicka igenom samtliga tre roller.
+
+Nuvarande hinder inför kompletteringen är att extern spårning ännu saknar elva story-issues, Pages-publicering inte är genomförd/verifierad och min personliga genomgång inte kan ersättas av automatiska tester. [Publiceringsinstruktionerna](05-design/README.md#publicering-via-github-pages--förberedda-instruktioner) är förberedda. Mitt befintliga innehåll och kryss i AI-loggen bevaras; Codex slutför inte mina personliga granskningspunkter.
+
+## Externa ändringar att godkänna
+
+**Inget nedan har utförts.** GitHub Project-länken, issue-registret och Project-fälten har endast lästs den 7 december. Project returnerar 37 objekt; #24 är Closed/Done, övriga #1–#37 är Open/Backlog. Kontrollen bevisar inte automatisk statusflytt eller min granskning.
+
+### Befintliga issues att uppdatera
+
+| Issue | Konkret föreslagen ändring |
+| --- | --- |
+| #1–#3 | Behåll epic-ID och historik; uppdatera omfattning och sub-issue-listor enligt aktuell lokal tabell. |
+| #4 | En enda roll och serverstyrd återförsäljartillhörighet i kriterierna. |
+| #5 | Obligatorisk typ, rubrik, prioritet, datum och automatisk mottagare; uppdatera AK-1.2.1–4. |
+| #6 | Titel och kriterier: analytikern läser alla råd, inte bara egna; uppdatera storyankare. |
+| #7 | Could → Must, S → M; Low/Medium/High och obligatoriskt manuellt datum med backendvalidering; ange D8/D15: manuellt datum inom 14/7/3 kalenderdagar från Sent. Tidsfristen är uppfylld om rådet når Reported senast på förfallodatumet. Tilldelning, omtilldelning och start återställer inte tidsfristen. |
+| #8 | S → M; inkludera chefens egen motorlista och organisationsfilter. |
+| #9 | Tilldelning och Must-grundhändelse i samma transaktion. |
+| #10 | Should → Must; omtilldelning före start behåller Assigned och får inte generellt ta bort legitim läsrätt. Hänvisa pågående del till nya US-2.5. |
+| #11 | Teknikern läser egna tilldelade och egen återförsäljares öppna råd; bara egna Assigned får startas; InProgress obligatoriskt. |
+| #12 | M → L; två obligatoriska rapportutfall, faktisk ReportedById, WorkDurationMinutes, förklaring och atomär rapport/Reported enligt D10/D16/D19. |
+| #13 | Alla analytikers rapporter får läsas; visa båda utfallen och skilj tilldelad från faktisk rapportör. |
+| #14 | Should → Must; globala svarsfrekvens/träffsäkerhet ersätter egna råd/median svarstid. Målvärdet 95 % är mitt D17; period/återkallningsregel är öppna. |
+| #15 | Could → Must; Created/Assigned/Reported/Closed med användare/tid. Utökad/detaljerad historik till egna stories. |
+| #16–#20 | Synka MB-kriterier, särskilt #17: legitim läsning av kollegors öppna råd är inte missbruk; skilj nekad start från Should-rapportering. Sätt #16 Role till Alla eftersom organisationsgränsen testas för både chef och tekniker; behåll övriga MB-roller enligt respektive angreppsförsök. |
+| #21–#23 | Kundsvar, återställd K1–K19-/D1–D14-numrering från origin/main (5ebf521), elva UC, 23 stories, uppdaterad prototyp och faktisk verifieringsstatus. Behåll uppgifts-ID D1–D3. |
+| #24 | Behåll faktisk stängningshistorik. Ny publicering är inte genomförd i denna uppgift; ändra inte tidigare Done retroaktivt. |
+| #25, #30 | Ta nya faktiska boardbilder efter godkända externa ändringar; Epics ska visa Iteration. |
+| #26–#29 | Synka schema/DTO:er, öppna beroenden, CI-testplan, alla tre roller och utökat Must-flöde inför drift/demo. |
+| #31–#34 | Behåll villkorliga VG-uppgifter och verklig historik; uppdatera eventuell gammal standardtext om att kundsvar saknas. |
+| #35 | Ta bort villkoret att US-3.3 bara byggs vid VG: funktionen är Must. Faktisk mätning, resultatredovisning och egen reflektion kvarstår som VG-bevis. |
+| #36 | Synka fastställt Won't-scope; ingen återöppning, permanent radering eller formell godkännandeprocess. |
+| #37 | Notera faktisk listning med 37 objekt; automatisk PR-/mergeflytt återstår att verifiera. Stäng inte utan verkliga bevis. |
+
+Alla berörda gamla storyankare i issue-texter ska bytas till nuvarande rubriker i 04. Gamla standardtexter om att kundsvar saknas behöver uppdateras i #1–#36 där de förekommer. Titlar och kriterier ska beskriva nuvarande beteende utan att tidigare diskussion/historik raderas. Kopiera de faktiska AK-/MB-kriterierna från [04](04-user-stories.md), inte bara tabellens korttext.
+
+### Nya issues att skapa
+
+| Story / föreslagen titel | Epic | Priority | Size | Role | Spårning och kriterier |
+| --- | --- | --- | --- | --- | --- |
+| US-1.5: Återkalla före tilldelning | E1 | Must | S | Analytiker | [US-1.5](04-user-stories.md#us-15--återkalla-före-tilldelning); UC-9; V8 |
+| US-1.6: Redigera före tilldelning | E1 | Should | M | Analytiker | [US-1.6](04-user-stories.md#us-16--redigera-före-tilldelning); UC-10; V3, V8 |
+| US-1.7: Korrigera motorns återförsäljare | E1 | Should | M | Analytiker | [US-1.7](04-user-stories.md#us-17--korrigera-motorns-återförsäljare); UC-11; V3 |
+| US-1.8: Sortera efter förfallodatum | E1 | Should | S | Analytiker | [US-1.8](04-user-stories.md#us-18--sortera-efter-förfallodatum); UC-3; V2 |
+| US-2.5: Omtilldela under pågående kontroll | E2 | Should | M | Återförsäljarchef | [US-2.5](04-user-stories.md#us-25--omtilldela-under-pågående-kontroll); UC-4; V5 |
+| US-3.5: Avsluta serviceråd | E3 | Must | S | Analytiker | [US-3.5](04-user-stories.md#us-35--avsluta-serviceråd); UC-8; V8 |
+| US-3.6: Annan faktisk rapportör | E3 | Should | M | Tekniker | [US-3.6](04-user-stories.md#us-36--annan-faktisk-rapportör); UC-6; V7, V8 |
+| US-3.7: Utökad grundhistorik | E3 | Should | S | Alla | [US-3.7](04-user-stories.md#us-37--utökad-grundhistorik); UC-7; V8 |
+| US-3.8: Detaljerad ändringshistorik | E3 | Could | M | Alla | [US-3.8](04-user-stories.md#us-38--detaljerad-ändringshistorik); UC-7; V8 |
+| US-3.9: Kommentarer inom råd | E3 | Could | M | Alla | [US-3.9](04-user-stories.md#us-39--kommentarer-inom-råd); UC-3, UC-7; V8 |
+| US-3.10: Åtgärdsgrad | E3 | Could | S | Analytiker | [US-3.10](04-user-stories.md#us-310--åtgärdsgrad); UC-7; V2 |
+
+Gemensamt för dessa elva nya issues: Typ Story, etiketten story samt frontend/backend efter innehåll, Iteration Del B – v50 och milestone Del B – Bygg och leverera (13 december). Status blir Backlog när de verkligen skapas, inte ett påhittat tidigare startdatum. Koppla som riktiga sub-issues till #1/#2/#3 och fyll Priority, Size och Role enligt tabellen. Lägg tillbaka verkligt issue-nummer i 03/04/07 först efter skapande. Öppna beroenden anges i issue-texten; inga nummer reserveras eller fabriceras här.
+
+### Project-fält, Must-vy och projektbeskrivning
+
+Vid läskontrollen hade #7/#15 fortfarande Could och #10/#14 Should. Därför saknas dessa fyra nuvarande Must-stories i ett korrekt filtrerat befintligt Must-urval. Dessutom finns ännu inte US-1.5 och US-3.5 som issues. **Full Must-synlighet är alltså ännu inte uppnådd på GitHub.**
+
+Stories och prioriteringar är godkända av mig. När jag godkänner att de externa GitHub-ändringarna genomförs ska #7/#10/#14/#15 höjas till Must, storlekarna för #7/#8/#12 uppdateras och de nya Must-stories US-1.5/US-3.5 skapas och kopplas. Behåll Must-vyn för endast Typ Story och Priority Must, grupperat efter Parent issue. Om vyn använder etiketten story ska alla story-issues ha den. Kontrollera att exakt de 14 Must-stories i tabellen visas med rätt epic och att Should/Could inte följer med. Vyer, filter och automatiseringar ska kontrolleras i den riktiga boarden; lokala dokument ändrar dem inte.
+
+Uppdatera Project-beskrivning/README med mottagna kundsvar, aktuella huvudmått och min återstående granskning. Behåll milestones och iterationer; föreslå inga retroaktiva statusflyttar. Ta nya bilder av Board, Epics, Roadmap och Must efter ändringar; gamla bilder sparas som historik.
+
+## Plan för Del B – 7–13 december 2026
+
+Detta är en plan, inte arbetshistorik. Ingen app finns den 7 december. 14 Must-stories plus setup, tester, drift och demo gör veckan pressad. Genomförbarheten kan inte garanteras med öppna Must-regler; prioritera deras beslut den 7–8 december och håll Should/Could utanför huvudleveransen tills Must fungerar.
+
+| Datum | Planerat resultat | Beroende / verifiering |
+| --- | --- | --- |
+| 7 dec | Slutgranska kundsvar och dokument; inhämta Del A-besked; förbered konkreta issue-ändringar | Jag granskar K-/D-numrering och verksamhetsregler; extern uppdatering kräver mitt godkännande. |
+| 8 dec | Komplettering senast 23:59; besluta öppna Must-regler; förbered API/lager/Identity/EF/migreringar/seed och PR-CI i Del B | Följ Del A-besked. Tidsfrister och manuell arbetstid är beslutade i D15–D16. Tidszon, dygnsgräns, arbetstidens gränser, öppna statusar, rapportmatris, rapportör utan möjlig tilldelning och mätavgränsning behöver fortfarande beslutas. |
+| 9 dec | US-1.1–1.5: skapa/läsa alla råd, prioritet/datum, återkallning och resurskontroll | Issues före kod, testspecifikation och faktisk PR per story. |
+| 10 dec | US-2.1–2.4: egen motor-/rådlista, tilldelning/omtilldelning före start och obligatoriskt InProgress | Positiva läsfall och nekad åtkomst för chef/tekniker. |
+| 11 dec | US-3.1/3.2/3.4/3.5: två utfall, atomär rapport, grundhistorik och avslut | Samtidighet/dubbletter, olöst problem kan avslutas, ingen återöppning. |
+| 12 dec | US-3.3 huvudmått; fullständiga tester, publik drift, lokala körinstruktioner och testkonton | Minst 10 enhets- och 5 integrationstester; nekanden för alla tre roller; grön CI. |
+| 13 dec | Verifiering av driftsatt huvudflöde, boardbilder, högst 5 min demo, v1.0 och samma länkar på DOJO/Learnpoint före 23:59 | Avsätt dagen för rättningar/leverans; flytta inte återstående Must till frivilligt. |
+
+Should/Could och VG:s Docker/CD/säkerhetstillägg/reflektion planeras endast inom faktiskt återstående kapacitet. Mätvärdesfunktionen är Must; faktiska VG-mätbevis är ett separat leveranskrav. Om Must-beslut eller genomförande drar ut på tiden behöver jag justera genomförandeplanen med läraren, utan att redovisa ofärdigt som klart.
+
+## Verifiering och extern driftstörning – historiska observationer
 
 Den 2 december kontrollerades kopplingarna från varje issue till Project, samtliga fält, milestones, epic-relationer och säkerhetsetiketter. Board är grupperad efter Status; Epics och Must efter Parent issue. Roadmap använder Iteration som tidsunderlag. Sex inbyggda automatiseringar är aktiverade.
 
-Samtidigt visade både den publika boardsidan och `projectV2.items` noll objekt, trots sparade medlemskap och fält på ärendena. GitHub rapporterar en pågående [driftstörning för bland annat Issues och Projects](https://www.githubstatus.com/incidents/121bhnw0ptrb). Den observerade begränsningen och återkontroll av automatiseringarnas faktiska beteende följs i [BUG-1, #37](https://github.com/NazarOps/ServiceAdviceManagement/issues/37). Aktiverad konfiguration är inte ett bevis på att fördröjda händelser redan har behandlats.
+Samtidigt visade både den publika boardsidan och `projectV2.items` noll objekt, trots sparade medlemskap och fält på ärendena. GitHub rapporterade då en [driftstörning för bland annat Issues och Projects](https://www.githubstatus.com/incidents/121bhnw0ptrb). Den observerade begränsningen och återkontroll av automatiseringarnas faktiska beteende följs i [BUG-1, #37](https://github.com/NazarOps/ServiceAdviceManagement/issues/37). Aktiverad konfiguration är inte ett bevis på att fördröjda händelser redan har behandlats.
 
 ## Fält enligt uppgiften
 
@@ -23,9 +142,9 @@ Etiketter: `story`, `security`, `use-case`, `design`, `docs`, `bug`, `frontend`,
 
 Milestones i repot: **Del A – Förstå kunden**, förfallodatum 2026-12-06, och **Del B – Bygg och leverera**, 2026-12-13.
 
-## Epics och story-issues
+## Epics och story-issues – historisk plan före kundsvaren
 
-E1, E2 och E3 finns som epic-issues och samtliga tolv stories är kopplade som riktiga sub-issues. Samtliga nedan börjar i **Backlog** vid faktisk skapandetid. Storyernas Typ är **Story**, Iteration **Del B – v50** och milestone **Del B – Bygg och leverera**. Lägg dem i Ready först när underlag och beroenden räcker.
+Historik: E1, E2 och E3 skapades som epic-issues med de ursprungliga tolv stories som sub-issues. Tabellens gamla prioriteringar och titlar är inte aktuellt lokalt kravunderlag. Samtliga nedan börjar i **Backlog** vid faktisk skapandetid. Storyernas Typ är **Story**, Iteration **Del B – v50** och milestone **Del B – Bygg och leverera**. Lägg dem i Ready först när underlag och beroenden räcker.
 
 | Epic | Story / innehåll | Priority | Size | Role | Etiketter |
 | --- | --- | --- | --- | --- | --- |
@@ -42,7 +161,7 @@ E1, E2 och E3 finns som epic-issues och samtliga tolv stories är kopplade som r
 | E3 | US-3.3 Mäta återkoppling | Should | M | Analytiker | story, frontend, backend |
 | E3 | US-3.4 Visa händelsehistorik | Could | M | Alla | story, frontend, backend |
 
-Epic-fält: Typ Epic, Role Alla, Size L, Priority Must, Status Backlog och Iteration Del B – v50. Storlekar är preliminära relativa uppskattningar. US-3.3 behöver höjas till Must i den praktiska VG-planen om VG är målet.
+Epic-fält: Typ Epic, Role Alla, Size L, Priority Must, Status Backlog och Iteration Del B – v50. Storlekar är preliminära relativa uppskattningar. I den tidigare planeringen var US-3.3 Should och kopplad till VG. Efter kundsvaren är US-3.3 Must även för G.
 
 Varje story-issue ska innehålla:
 
@@ -65,7 +184,7 @@ Beskriv vilka tester eller kontroller som ska bevisa kriterierna.
 
 Kopiera de verkliga kriterierna från [storydokumentet](04-user-stories.md), inklusive nekanden och fel. Lägg tillbaka den faktiska issue-länken i spårningstabellen där. Exempel på dokumentlänk i en framtida issue: [UC-4](https://github.com/NazarOps/ServiceAdviceManagement/blob/main/docs/03-use-cases.md#uc-4--tilldela-eller-omtilldela-tekniker); länken blir användbar när filen finns på main.
 
-## Missbruksberättelser och övrigt arbete
+## Missbruksberättelser och övrigt arbete – historiskt planeringsunderlag
 
 Missbruks-issues använder Typ **Missbruksberättelse**, etiketten **security**, Priority Must, Status Backlog, Size S, Iteration Del B – v50 och Del B-milestone. Bevara MB-id och kriterierna från storydokumentet.
 
@@ -109,7 +228,7 @@ Issues ska finnas före koden. Arbeta på en branch och en PR per issue, så att
 
 Spara faktisk utvecklingshistorik. Fyll inte i gamla statusändringar eller fabricerade tidpunkter för att efterlikna ett jämnt flöde. README ska länka till det verkliga projektet, och alla stories ska kunna följas mellan UC, vy, issue och senare PR.
 
-## Verkliga GitHub-ärenden
+## Verkliga GitHub-ärenden – historiskt register med bevarade nummer
 
 Skapade 2026-12-02. De flesta börjar i Backlog. Publiceringsärendet #24 följer sin faktiska branch/PR; Done betyder inte att kundanalys eller applikation är färdig. VG-uppgifterna är villkorliga och W1 är utanför leveransen.
 

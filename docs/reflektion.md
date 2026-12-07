@@ -1,18 +1,18 @@
 # Reflektion – underlag för Del B
 
-**Status:** innehåller studentens uppgift om utebliven kundåterkoppling. Övriga avsnitt är stöd för den fortsatta egna reflektionen, inte en färdig personlig redogörelse. Inga kundsvar, implementeringserfarenheter, uppmätta effekter eller driftsättningsresultat finns ännu. Reflektionen är ett VG-krav och ska fyllas med egna beslut och verkliga observationer.
+**Status 2026-12-07:** min historiska uppgift från 6 december bevaras nedan. Jag har tillfört Sams svar och dokumentationen har uppdaterats; jag behöver själv skriva den fortsatta reflektionen. Inga implementeringserfarenheter, uppmätta effekter eller driftsättningsresultat finns. Reflektionen är ett VG-krav och ska fyllas med egna beslut och verkliga observationer.
 
 ## Föreslagna beslut att utvärdera
 
 | Designförslag | Motiv i utkastet | Avvägning att själv bedöma |
 | --- | --- | --- |
-| Tre roller med separata datagränser | Matchar casets analytiker, chef och tekniker. | Egna analytikerråd är en försiktig avgränsning som kunden kan behöva ändra. |
-| Fyra statusar och en rapport per råd | Gör huvudflödet begripligt och möjligt att bygga på en vecka. | Hanterar inte återöppning, rättningar eller separat godkännande. |
+| Tre roller med separata datagränser | Matchar casets analytiker, chef och tekniker. | Analytikern ser alla råd; teknikerns öppna statusar och faktisk annan utförare behöver preciseras. |
+| InProgress före rapport, Closed efter läsning och högst en rapport | Mina fastställda statusbeslut kompletterar kundflödet. | Ursprunglig starttid bevaras vid omtilldelning; tidsrisk i den utökade leveransen behöver jag bedöma. |
 | Mottagare härleds från demomotorn | Minskar risken att rådet skickas till fel återförsäljare. | Förutsätter en ansvarig återförsäljare per motor. |
-| Strukturerat utfall plus fri fynd-/åtgärdstext | Gör svaret jämförbart och förklarar vad som faktiskt hände. | Rapporterad misstanke är inte samma sak som bevisat reparerat fel. |
+| Separata InspectionOutcome och ResolutionOutcome | Mitt val skiljer bekräftad misstanke från löst problem. | Kombinationsmatrisen är preliminär för Byte och Justering; jag skriver min motivering. |
 | Tydliga lager i en monolit | Gör API, regler och dataåtkomst möjliga att testa och ändra separat. | Fler projekt innebär viss strukturkostnad för en liten lösning. |
 | Token i minnet och kort giltighet | Undviker permanent tokenlagring i webbläsaren. | Ny inloggning behövs efter omladdning/utgång; ingen omedelbar serveråterkallelse planeras. |
-| Svarsfrekvens och median svarstid | Mäts direkt i återkopplingsflödet. | Visar inte verkligt undvikna driftstopp; medianen bortser från obesvarade råd. |
+| Svarsfrekvens och träffsäkerhet för samtliga råd | Mina beslut anger hur alla kontrollutfall räknas. | Mätperiod och återkallade råds behandling återstår; diagnostisk statistisk kvalitet kan inte hävdas. |
 
 ## Egen reflektion att skriva efter arbetet
 
@@ -26,8 +26,12 @@
 
 ## Faktiska observationer
 
-### Kundens påverkan – 2026-12-06
+### Kundens påverkan – 2026-12-06 (historisk observation, ersatt som nuläge)
+
+> Mitt historiska citat från den 6 december, inte aktuellt vänteläge:
 
 Kunden har ännu inte återkopplat på mina frågor. Därför har kundens svar hittills inte påverkat lösningen. Jag inväntar fortfarande svar.
+
+Aktuellt underlag finns i [kundsvar och beslut](02-kundfrågor.md) och [AI-loggen](AI-log.md). Ingen ny personlig reflektion är skriven av AI. Jag behöver själv beskriva svarens påverkan och mina motiveringar.
 
 Övriga observationer fylls efter genomförandet. Skriv inte ”jag upptäckte”, ”kunden önskade” eller ”testerna visade” utan en verklig händelse att hänvisa till.

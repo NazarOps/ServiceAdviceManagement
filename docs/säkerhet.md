@@ -14,7 +14,7 @@
 | Risk | Skydd som ska byggas | Bevis |
 | --- | --- | --- |
 | Chef läser annan återförsäljares data | Serverstyrt organisationsfilter i lista, detalj och rapport; 404 för otillgängligt id | MB-1, integrationstest |
-| Tekniker läser/ändrar kollegas råd | Kontroll av aktuell tilldelning i varje operation, även efter omtilldelning | MB-2 |
+| Tekniker startar utan tilldelning, rapporterar utan rätt eller passerar återförsäljargränsen | Skilj legitim läsning av öppna råd från start och rapportering; aktuell tilldelning eller separat Should-regel för faktisk utförare | MB-2; positiv läskontroll |
 | Förfalskad roll eller avsändare | Serververifierad autentisering; inga betrodda roll-/avsändarfält från klienten | MB-3, 401/403 |
 | Tilldelning över organisationsgräns | Kontroll av både rådets och teknikerns återförsäljare | MB-4, oförändrad databas |
 | Dubbletter och omskrivna resultat | Unik rapport per råd, transaktion och versionskontroll; ingen ändrings-/raderingsfunktion | MB-5, 409 |
@@ -43,7 +43,7 @@ curl.exe -i "$env:DEMO_BASE_URL/api/advice" -H "Authorization: Bearer $env:DEMO_
 curl.exe -i "$env:DEMO_BASE_URL/api/advice/$env:DEMO_ADVICE_B_ID" -H "Authorization: Bearer $env:DEMO_CHEF_A_TOKEN"
 ```
 
-Utöka med POST-anrop för fel roll (403), fel tekniker (404), tilldelning till främmande tekniker (400), dubblettrapport och gammal version (409). Spara inte token i kopierade kommandoutskrifter. Kontrollera både HTTP-svar och att ingen otillåten ändring skett. Testa skripttext separat i webbläsaren; curl bevisar inte hur React renderar text.
+Utöka med POST-anrop för fel roll (403), nekad start på läsbar kollegas råd (403), främmande råd (404), tilldelning till främmande tekniker (400), dubblettrapport och gammal version (409). Testa både positiv läsning av kollegors öppna råd och att annan rapportör endast tillåts enligt US-3.6. Testa nekade operationer för alla tre roller, manipulerad mottagare, Assigned → Reported, terminala statusar, samt historik-/rapportfilter. Definitionen av öppna statusar och kontrollen av faktiskt utfört arbete behöver beslutas före dessa tester kan färdigställas. Spara inte token i kopierade kommandoutskrifter. Kontrollera både HTTP-svar och att ingen otillåten ändring skett. Testa skripttext separat i webbläsaren; curl bevisar inte hur React renderar text.
 
 ## Resultatlogg – fylls efter faktisk körning
 
