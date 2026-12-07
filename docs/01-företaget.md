@@ -75,48 +75,62 @@ Följande kundkrav baseras på Sams svar från den 7 december 2026 och ligger ti
 | ID | Kundkrav och designbeslut | Berörda frågor |
 | --- | --- | --- |
 | A1 | Varje användare har exakt en av tre roller. Demokonton förbereds i förväg utan självregistrering. | F1, F10 |
-| A2 | Analytikern ser alla serviceråd. Återförsäljarchefen ser sin återförsäljares motorer och råd. Teknikern ser sina tilldelade råd och sin återförsäljares öppna råd. | F1 |
-| A3 | Varje motor tillhör exakt en återförsäljare. Återförsäljarchefer och tekniker tillhör vardera en återförsäljare. | F1, F3 |
-| A4 | Huvudflöde: `Sent` → `Assigned` → `Reported` → `Closed`. Alternativflöde: `Sent` → `Cancelled`. Analytikern läser rapporten och avslutar ärendet utan ytterligare formell granskning. Återkallade serviceråd sparas för att bevara historiken. | F4, F7, F8 |
-| A5 | Serviceråd kräver motor, typ (Kontroll, Byte, Justering), prioritet, förfallodatum och beskrivning. Kontrollrapporten kräver utfall, vad som gjordes och tid. | F2, F7 |
-| A6 | Återförsäljarchefen kan tilldela om råd. Analytikern kan återkalla råd som ännu inte tilldelats. Avslutade råd kan inte öppnas igen. Om kontrollen inte kan utföras ska detta rapporteras med en förklaring. | F6, F8 |
-| A7 | Must omfattar grundflödet, behörighet, prioritet, förfallodatum, händelsehistorik och uppföljning av träffsäkerheten. Prioritetsnivåerna är Låg, Medel och Hög. Högprioriterade råd ska vara klara inom tre dagar. | F5, F9, F10 |
+| A2 | Analytikern ser alla serviceråd. Återförsäljarchefen ser sin återförsäljares motorer och råd. Teknikern ser sina tilldelade råd och sin återförsäljares öppna råd. En tekniker som genomfört kontrollen får återrapportera även om rådet ursprungligen tilldelades en annan tekniker inom samma återförsäljare. Systemet skiljer mellan tilldelad och rapporterande tekniker. | F1, F9, D1–D2 |
+| A3 | Varje motor tillhör exakt en återförsäljare. Återförsäljarchefer och tekniker tillhör vardera en återförsäljare. Systemet identifierar automatiskt återförsäljaren utifrån motorns registrerade tillhörighet. Analytikern kan korrigera motorns återförsäljartillhörighet om informationen är felaktig. | F1, F3, D4–D6 |
+| A4 | Huvudflöde: `Sent` → `Assigned` → `InProgress` → `Reported` → `Closed`. Alternativflöde: `Sent` → `Cancelled`. Statusen `InProgress` är ett eget designbeslut. Analytikern läser rapporten och avslutar ärendet utan ytterligare formell granskning. Återkallade serviceråd sparas för att bevara historiken. | F4, F7, F8, D7, D12 |
+| A5 | Serviceråd kräver motor, rubrik, typ (Kontroll, Byte, Justering), prioritet, förfallodatum och beskrivning. Analytikern väljer förfallodatum manuellt inom tillåtna tidsgränser. Kontrollrapporten kräver utfall, vad som gjordes och tid. Rapportutfallen är Bekräftad avvikelse, Ingen avvikelse, Kan inte bedömas och Kunde inte utföra. | F2, F5, F7, D3, D8, D10 |
+| A6 | Återförsäljarchefen kan omtilldela råd även efter att kontrollen har påbörjats. Analytikern kan redigera och återkalla råd som ännu inte tilldelats. Avslutade råd kan inte öppnas igen. Om kontrollen inte kan utföras ska detta rapporteras med en förklaring. | F6, F8, D9, D11–D12 |
+| A7 | Must omfattar grundflödet, behörighet, prioritet, förfallodatum, grundläggande händelsehistorik och uppföljning av träffsäkerheten. Prioritetsnivåerna är Låg, Medel och Hög. Högprioriterade råd ska vara klara inom tre dagar. Svarsfrekvens och träffsäkerhet används som mätvärden. Samtliga rapportutfall ingår i beräkningen av träffsäkerheten. Detaljerad ändringshistorik ingår inte i MVP. | F5, F9, F10, D13–D14 |
 
-K1–K19: Bekräftade kundkrav.
-A1–A7: Tillämpning av kundkraven och egna designbeslut.
+- K1–K19: Bekräftade kundkrav.
+- A1–A7: Tillämpning av kundkraven och egna designbeslut.
+- D1–D14: Egna designbeslut dokumenterade i [kundfrågorna](02-kundfrågor.md).
+
+Egna designbeslut kompletterar kundkraven men ska inte betraktas som uttryckligen bekräftade av kunden.
 
 ## Scope och prioritering
 
-| **Funktion** | **Prioritering** | **Motivering** |
+| Funktion | Prioritering | Motivering |
 | --- | --- | --- |
 | Förberedda demokonton | Must | A1 |
 | Förberedda demomotorer | Must | Casets avgränsning |
-| Självregistrering | Won't | A1 |
-| Flera roller per användare | Won't | F1 |
-| Omtilldelning av tekniker | Must | F6 |
-| Prioritering på serviceråd | Must | F5 |
-| Förfallodatum | Must | F5 |
-| Händelsehistorik | Must | F9 |
-| Uppföljning av träffsäkerhet | Must | F10 |
-| Återkallning av serviceråd | Must | F8 |
-| Rapportering av ej utförd kontroll | Must | F6 |
 | Inloggning | Must | Säker åtkomst till systemet |
 | Rollbaserad behörighet | Must | F1 |
-| Dataavgränsning | Must | F1, F3 |
+| Dataavgränsning per återförsäljare | Must | F1, F3 |
 | Skapa och skicka serviceråd | Must | F1, F2, F10 |
+| Servicerådstyper | Must | F2 |
+| Separat rubrik för serviceråd | Must | D3 |
+| Automatisk identifiering av återförsäljare | Must | D5 |
+| Korrigering av motorns återförsäljartillhörighet | Should | D6 |
+| Prioritering av serviceråd | Must | F5 |
+| Förfallodatum | Must | F5 |
+| Validering av förfallodatum | Must | F5, D8 |
+| Tilldelning av tekniker | Must | F1, F4 |
+| Omtilldelning av tekniker | Must | F6 |
+| Omtilldelning under pågående kontroll | Should | D9 |
 | Uppföljning av ärendestatus | Must | F4 |
-| Strukturerad återrapportering | Must | F7 |
-| Uppföljning av svarsfrekvens | Should | F10 |
+| Separat status för påbörjad kontroll (InProgress) | Must | D7 - Möjliggör uppföljning av påbörjade kontroller. |
+| Strukturerad återrapportering | Must | F7, D10 |
+| Rapportering av ej utförd kontroll | Must | F6 |
+| Återrapportering av annan tekniker inom samma återförsäljare | Should | D1 |
+| Separat identifiering av tilldelad och rapporterande tekniker | Should | D2 |
+| Avslutning av serviceråd | Must | F4, F7 |
+| Återkallning av serviceråd före tilldelning | Must | F8 |
+| Redigering av serviceråd före tilldelning | Should | D11 |
+| Grundläggande händelsehistorik | Must | F9 |
+| Uppföljning av träffsäkerhet | Must | F10 |
+| Uppföljning av svarsfrekvens | Must | F10 |
 | Sortering efter förfallodatum | Should | Underlättar prioritering |
-| Integration med riktiga motorer | Won't | Case avgränsning |
+| Utökad grundläggande historik för redigering, omtilldelning, påbörjad kontroll och återkallning | Should | D13 |
+| Detaljerad ändringshistorik | Could | Möjlig framtida utökning av D13 |
+| Kommentarer inom ärenden | Could | Eget designbeslut |
+| Självregistrering | Won't | A1 |
+| Flera roller per användare | Won't | F1 |
+| Integration med riktiga motorer | Won't | Casets avgränsning |
 | Automatisk motordiagnostik | Won't | Utanför scope |
 | Formell godkännandeprocess för kontrollrapport | Won't | F7 |
 | Återöppning av avslutade ärenden | Won't | F8 |
-| Permanent radering av serviceråd | Won't | Bevara historiken |
-| Separat status för påbörjad kontroll | Won't | Ingår inte i kundens specificerade statusflöde. |
-| Kommentarer inom ärenden | Could | Eget designbeslut |
-| Tilldelning av tekniker | Must | F1, F4 |
-| Avslutning av serviceråd | Must | F4, F7 |
+| Permanent radering av serviceråd | Won't | Bevara historiken, D12 |
 
 ## Källor och källkritik
 
