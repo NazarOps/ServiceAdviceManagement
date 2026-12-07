@@ -25,7 +25,7 @@ Underlag:
 | 2 | [Befintliga kundfrågor, svar och ändringslogg](docs/02-kundfrågor.md) |
 | 3 | [Use case-diagram och användningsfall](docs/03-use-cases.md) |
 | 4 | [User stories, acceptanskriterier och missbruksberättelser](docs/04-user-stories.md) |
-| 5 | [Design och wireframes](docs/05-design/README.md) · [Klickbar HTML-prototyp](docs/05-design/ServiceAdviceManagement-prototype.html) |
+| 5 | [Design och wireframes](docs/05-design/README.md) · ([Klickbar prototyp – GitHub Pages](https://nazarops.github.io/ServiceAdviceManagement/05-design/ServiceAdviceManagement-prototype.html)) |
 | 6 | [Teknisk plan, API, behörigheter och mätvärden](docs/06-teknisk-plan.md) |
 | 7 | [GitHub Project: plan och krav](docs/07-github-project.md) · [Board-underlag](docs/board/README.md) |
 | Övrigt | [AI-logg](docs/AI-log.md) · [Säkerhet](docs/säkerhet.md) · [Reflektionsunderlag](docs/reflektion.md) |
