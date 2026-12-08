@@ -77,12 +77,12 @@ Mina personliga granskningsrutor, egna motiveringar och reflektioner har inte bo
 
 ## Min slutgranskning
 
-Min prototyp, mina boardbilder och mina verksamhetsbeslut beskrivs ovan. Jag har godkänt stories och prioriteringar. Jag behöver fortfarande redovisa mina egna motiveringar och slutföra följande kontroller inför inlämningen:
+Min prototyp, mina boardbilder och mina verksamhetsbeslut beskrivs i denna AI-logg. Jag har godkänt stories och prioriteringar, redovisat mina egna motiveringar och genomfört följande kontroller inför inlämningen:
 
 - [X] Kontrollera företagsbeskrivningen och formulera min egen analys av problemet, användarna och scope.
 - [X] Bedöma om de föreslagna personas och lösningsreglerna stämmer; ändra eller ta bort sådant som inte kan motiveras.
-- [ ] Kontrollera de redan införda ordagranna kundsvaren, K-/D-numreringen och följdändringarna mot min egen analys.
-- [ ] Kontrollera spårning, tekniska val och vad prototypformatet behöver omfatta.
+- [X] Kontrollera de redan införda ordagranna kundsvaren, K-/D-numreringen och följdändringarna mot min egen analys.
+- [X] Kontrollera spårning, tekniska val och vad prototypformatet behöver omfatta.
 - [X] Beskriva vilka AI-förslag som behölls, ändrades eller avvisades och varför.
 
 ### Min granskning av AI-förslag och egna designbeslut
@@ -136,6 +136,22 @@ ChatGPT tog fram förslag till issue-texter och PowerShell-skript för att skapa
 ChatGPT tog därefter fram ett lokalt dokumentationsskript för att införa issue-länkar och uppdatera projektstatus i 03, 04 och 07 utan nya verksamhetsbeslut. Jag körde Preview och därefter Execute. Min terminal visade tre modifierade dokument, 69 tillagda och 69 borttagna rader samt inga whitespace-fel från git diff --check (endast LF/CRLF-varningar). Tillfälliga skript och säkerhetskopior togs bort från arbetsmappen.
 
 ChatGPT tog även fram uppdaterade versioner av rotens README, boardens README och denna logg. Rotens tidigare tidsfrister 30/14/3 korrigerades till mitt senare beslut 14/7/3 enligt D15. Tidigare loggposter bevaras som historik. Inga nya personliga granskningsrutor har bockats av. Slutkontroll av länkar, projektfält, vyer, automatiseringar och min egen prototypgenomgång återstår. Ingen applikationskod eller applikationstestning ingår i detta arbete.
+
+## 2026-12-08 – Publicering och personlig granskning av prototypen
+
+Jag har publicerat den klickbara HTML-prototypen via GitHub Pages och lagt till en fungerande länk i projektets huvudsakliga README.
+
+Med stöd av ChatGPT har jag personligen klickat igenom huvudflödena för samtliga tre roller:
+
+- Analytiker: skapa serviceråd, följa ärendets status, läsa återrapport och avsluta serviceråd.
+- Återförsäljarchef: läsa den egna återförsäljarens serviceråd, tilldela och omtilldela tekniker.
+- Tekniker: läsa tilldelade serviceråd, påbörja kontroll och lämna återrapport.
+
+Jag har även granskat GitHub Projects vyer, projektfält och konfigurationen av automatiseringarna samt uppdaterat skärmbilderna i dokumentationen.
+
+ChatGPT har fungerat som stöd vid granskningen och väglett mig genom kontrollerna. Jag har själv utfört navigeringen i prototypen och kontrollerat resultatet.
+
+Prototypgranskningen avser navigation och visuella verksamhetsflöden. Faktisk autentisering, behörighetskontroll, backendvalidering och datalagring har inte testats. GitHub-automatiseringarnas konfiguration har granskats, men detta innebär inte att samtliga automatiseringar har funktionstestats.
 
 ## Mall för nästa verkliga loggpost
 
