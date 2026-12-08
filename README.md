@@ -5,6 +5,7 @@ Individuellt utbildningsprojekt i **Objektorienterad programmering, avancerad (N
 **Företaget har inte beställt lösningen.** Ingen integration med företagets system eller riktiga motordata ingår. Ingen företagslogotyp används. Alla användare, verkstäder och motorer i lösningen ska vara påhittade.
 
 Repo: [NazarOps/ServiceAdviceManagement](https://github.com/NazarOps/ServiceAdviceManagement).
+Klickbar prototyp: [Öppna prototypen via GitHub Pages](https://nazarops.github.io/ServiceAdviceManagement/05-design/ServiceAdviceManagement-prototype.html).
 
 ## Status och underlag
 
