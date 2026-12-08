@@ -1,6 +1,6 @@
 # Klickbar flödesprototyp
 
-**Aktuell statisk skiss 2026-12-07.** Alla personer, motorer och uppgifter är påhittade. Länkarna simulerar fasta tillstånd; ingen inloggning, lagring, API eller behörighetskontroll sker. [Visuella HTML-prototypen](ServiceAdviceManagement-prototype.html) och [designens spårning](README.md) kompletterar textskissen. Ursprunglig skiss är bevarad sist i filen som historiskt källmaterial.
+**Aktuell statisk skiss 2026-12-07.** Alla personer, motorer och uppgifter är påhittade. Länkarna simulerar fasta tillstånd; ingen inloggning, lagring, API eller behörighetskontroll sker. [Visuella HTML-prototypen](https://nazarops.github.io/ServiceAdviceManagement/05-design/ServiceAdviceManagement-prototype.html) och [designens spårning](README.md) kompletterar textskissen. Ursprunglig skiss är bevarad sist i filen som historiskt källmaterial.
 
 ## V1 – Inloggning
 
