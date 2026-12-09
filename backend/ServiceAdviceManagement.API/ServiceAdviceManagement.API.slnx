@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../ServiceAdviceManagement.Application/ServiceAdviceManagement.Application.csproj" />
+  <Project Path="../ServiceAdviceManagement.Domain/ServiceAdviceManagement.Domain.csproj" />
+  <Project Path="../ServiceAdviceManagement.Infrastructure/ServiceAdviceManagement.Infrastructure.csproj" />
+  <Project Path="ServiceAdviceManagement.API.csproj" />
+</Solution>
