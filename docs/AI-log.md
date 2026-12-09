@@ -160,3 +160,33 @@ Prototypgranskningen avser navigation och visuella verksamhetsflöden. Faktisk a
 | Fyll i efter faktiskt arbete | — | — | — | — |
 
 Påstå inte att tester, kundmöten, mätningar eller egna reflektioner har genomförts om de inte har det. Publicera inga hemligheter eller verkliga personuppgifter i promptar eller logg.
+
+## 2026-12-09 – AI-stöd för DbContext-registrering (utkast)
+
+Codex rättade registreringen av AppDbContext: en gemensam AddInfrastructure-metod använder Npgsql och anslutningsnamnet ServiceAdviceManagementDb. Den syntaktiskt felaktiga dubbletten togs bort och API-starten kopplas till registreringen. Arbetet hör till befintlig uppstartsuppgift #26 och utförs på feat/Initial_Project_Setup.
+
+Studentens granskning och egna ändringar är ännu inte dokumenterade. Verifieringsresultat förs in efter faktisk körning.
+
+## 2026-12-09 – Initial migrering med AI-stöd (utkast)
+
+På studentens uttryckliga begäran skapade och tillämpade Codex InitialMigrationForProject för AppDbContext. Migreringen och modellögonblicksbilden finns i backend/ServiceAdviceManagement.Infrastructure/Database/Migrations. PostgreSQL-databasen ServiceAdviceManagement på localhost:5432 skapades och sex modelltabeller samt __EFMigrationsHistory lades till. Ingen seeddata skapades. Arbetet hör till uppstartsuppgift #26.
+
+Faktisk verifiering: EF-kommandonas byggen lyckades, database update avslutades med Done och migrations list bekräftade den tillämpade migreringen 20261209192717_InitialMigrationForProject. EF-verktyget 10.0.4 gav en versionsvarning mot EF Core 10.0.16. Inga enhets- eller integrationstester kördes. Studentens granskning och egna ändringar är ännu inte dokumenterade.
+
+Exakta kommandon från backend/ServiceAdviceManagement.API:
+
+```powershell
+dotnet ef migrations add InitialMigrationForProject --project ..\ServiceAdviceManagement.Infrastructure\ServiceAdviceManagement.Infrastructure.csproj --startup-project .\ServiceAdviceManagement.API.csproj --context AppDbContext --output-dir Database\Migrations -- --environment Development
+dotnet ef database update InitialMigrationForProject --project ..\ServiceAdviceManagement.Infrastructure\ServiceAdviceManagement.Infrastructure.csproj --startup-project .\ServiceAdviceManagement.API.csproj --context AppDbContext -- --environment Development
+dotnet ef migrations list --no-build --project ..\ServiceAdviceManagement.Infrastructure\ServiceAdviceManagement.Infrastructure.csproj --startup-project .\ServiceAdviceManagement.API.csproj --context AppDbContext -- --environment Development
+```
+
+## 2026-12-09 – Migreringen tillämpad på databas med gemener (utkast)
+
+Studenten preciserade att måldatabasen är serviceadvicemanagement, med enbart gemener. Lokal utvecklingskonfiguration pekade redan på detta namn vid kontrollen. Codex körde följande kommando från backend/ServiceAdviceManagement.API:
+
+```powershell
+dotnet ef database update --project ..\ServiceAdviceManagement.Infrastructure\ServiceAdviceManagement.Infrastructure.csproj --startup-project .\ServiceAdviceManagement.API.csproj --context AppDbContext -- --environment Development
+```
+
+Bygget lyckades och InitialMigrationForProject tillämpades. En direkt, läsande psql-kontroll mot serviceadvicemanagement på localhost:5432 bekräftade sex modelltabeller i public samt __EFMigrationsHistory med 20261209192717_InitialMigrationForProject, EF Core 10.0.16. Den tidigare körningen mot ServiceAdviceManagement avsåg en separat databas; den raderades inte. Inga nya migreringsfiler eller seeddata skapades i detta steg. Studentens granskning och egna ändringar är ännu inte dokumenterade.
