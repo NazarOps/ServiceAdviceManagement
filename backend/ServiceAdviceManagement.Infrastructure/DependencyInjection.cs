@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using ServiceAdviceManagement.Infrastructure.Database;
+using ServiceAdviceManagement.Application;
 
 namespace ServiceAdviceManagement.Infrastructure
 {
@@ -16,6 +17,7 @@ namespace ServiceAdviceManagement.Infrastructure
 
             services.AddDbContext<AppDbContext>(options =>
                 options.UseNpgsql(connectionString));
+            services.AddScoped<IStore>(provider => provider.GetRequiredService<AppDbContext>());
 
             return services;
         }

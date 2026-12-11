@@ -190,3 +190,6 @@ dotnet ef database update --project ..\ServiceAdviceManagement.Infrastructure\Se
 ```
 
 Bygget lyckades och InitialMigrationForProject tillämpades. En direkt, läsande psql-kontroll mot serviceadvicemanagement på localhost:5432 bekräftade sex modelltabeller i public samt __EFMigrationsHistory med 20261209192717_InitialMigrationForProject, EF Core 10.0.16. Den tidigare körningen mot ServiceAdviceManagement avsåg en separat databas; den raderades inte. Inga nya migreringsfiler eller seeddata skapades i detta steg. Studentens granskning och egna ändringar är ännu inte dokumenterade.
+
+## 2026-12-11 – Implementation av första versionen (utkast, #26)
+Codex läste underlaget och påbörjade implementation på studentens begäran. Förslag och kod ska granskas av studenten. Studentens egna ändringar och granskning är ännu inte dokumenterade. Öppna verksamhetsregler och aktuellt Del A-besked har efterfrågats i chatten. Faktisk verifiering redovisas efter körning i PROGRESS.md.
