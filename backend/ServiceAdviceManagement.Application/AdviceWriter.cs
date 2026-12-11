@@ -26,5 +26,4 @@ public sealed class AdviceWriter(IStore store, AdviceAccess access, TimeProvider
     }
 }
 
-public sealed record VersionRequest(Guid Version);
 public sealed record AdviceResult(Guid Id, Guid Version);

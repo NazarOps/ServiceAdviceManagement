@@ -6,7 +6,7 @@ Application har skilda `ICommand<TResult>` och `IQuery<TResult>` med separata ha
 
 ```text
 POST /api/advice
-  CreateAdviceController → CreateAdviceCommand → CreateAdviceHandler
+  AdviceController.Create → CreateAdviceCommand → CreateAdviceHandler
   → domänvalidering → IStore → EF Core: råd + händelse i samma transaktion
 
 GET /api/advice
