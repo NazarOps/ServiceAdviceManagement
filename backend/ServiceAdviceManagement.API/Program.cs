@@ -118,7 +118,7 @@ public partial class Program
             if (context.Request.Path.StartsWithSegments("/api")) return Results.NotFound();
             var file = Path.Combine(app.Environment.WebRootPath ?? "wwwroot", "index.html");
             return File.Exists(file) ? Results.File(file, "text/html") : Results.NotFound();
-        });
+        }).WithMetadata(new HttpMethodMetadata(["GET", "HEAD"]));
         using (var scope = app.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();

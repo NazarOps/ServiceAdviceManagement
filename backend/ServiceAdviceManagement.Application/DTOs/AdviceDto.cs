@@ -12,6 +12,7 @@ public sealed class AdviceDto
     public string Priority { get; init; } = "";
     public string Status { get; init; } = "";
     public DateOnly DueDate { get; init; }
+    public bool? IsOverdue { get; init; }
     public EngineDto Engine { get; init; } = null!;
     public Guid AnalystId { get; init; }
     public string AnalystName { get; init; } = "";

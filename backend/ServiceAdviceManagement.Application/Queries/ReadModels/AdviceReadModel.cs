@@ -2,7 +2,7 @@ using ServiceAdviceManagement.Domain.Entities;
 
 namespace ServiceAdviceManagement.Application.Queries.ReadModels;
 
-public sealed class AdviceReadModel(IStore store, AdviceAccess access)
+public sealed class AdviceReadModel(IStore store, AdviceAccess access, BusinessRules rules, TimeProvider time)
 {
     public Page<AdviceDto> List(CurrentUser user, int page = 1, int pageSize = 20, string? status = null)
     {
@@ -32,6 +32,8 @@ public sealed class AdviceReadModel(IStore store, AdviceAccess access)
             Id = advice.Id, Version = advice.Version, Title = advice.Title, Instruction = advice.Instruction,
             Type = advice.Type, Priority = advice.Priority, Status = advice.Status,
             DueDate = DateOnly.FromDateTime(advice.DueDate), AnalystId = advice.AnalystId,
+            IsOverdue = string.IsNullOrWhiteSpace(rules.CalendarTimeZoneId) ? null : advice.Status != "Cancelled" &&
+                rules.BusinessDate(advice.ReportedAtUtc ?? time.GetUtcNow().UtcDateTime) > DateOnly.FromDateTime(advice.DueDate),
             AnalystName = UserName(advice.AnalystId)!, AssignedTechnicianId = advice.AssignedTechnicianId,
             AssignedTechnicianName = UserName(advice.AssignedTechnicianId), ClosedById = advice.ClosedById,
             ClosedByName = UserName(advice.ClosedById), CreatedAtUtc = advice.CreatedAtUtc,

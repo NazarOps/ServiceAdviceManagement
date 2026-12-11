@@ -101,6 +101,7 @@ td small { display: block; margin-top: 4px; }
 .stack { display: grid; gap: 15px; }
 .check-label { display: flex; gap: 10px; align-items: center; }
 .check-label input { width: auto; margin: 0; }
+.late { color: #a33c36; font-weight: 600; }
 @media (max-width: 1000px) {
   .app-layout { grid-template-columns: 190px minmax(0, 1fr); }
   .content { padding: 30px 22px; }

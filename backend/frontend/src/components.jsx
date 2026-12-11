@@ -11,7 +11,7 @@ export const labels = {
   Created: 'Skapat', Reassigned: 'Omtilldelat', Started: 'Påbörjat'
 };
 export const label = value => labels[value] || value;
-export const date = value => value ? new Date(value).toLocaleDateString('sv-SE') : '—';
+export const date = value => value ? /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : new Date(value).toLocaleDateString('sv-SE') : '—';
 export const timestamp = value => value ? new Date(value).toLocaleString('sv-SE') : '—';
 export function Badge({ value }) { return <span className={`badge ${value}`}>{label(value)}</span>; }
 export function ErrorBox({ error, retry }) {
@@ -25,7 +25,7 @@ export function useApi(path, revision = 0) {
   useEffect(() => {
     const controller = new AbortController();
     setState({ loading: true, data: null, error: null });
-    api(path, { signal: controller.signal }).then(data => setState({ data, loading: false, error: null }))
+    api(path, { signal: controller.signal }).then(data => { if (!controller.signal.aborted) setState({ data, loading: false, error: null }); })
       .catch(error => { if (!controller.signal.aborted) setState({ data: null, loading: false, error }); });
     return () => controller.abort();
   }, [path, revision, attempt]);
