@@ -4,3 +4,4 @@
 - Befintliga issues och Project-fält lästes. #26 flyttades till In progress på chore/26-databas-och-applikationsgrund.
 - Påbörjade databasrelationer, unik rapport per råd, versionskontroll och applikationsgränssnitt. Öppna verksamhetsfrågor och Del A-status har efterfrågats; inga kundsvar eller lärarbesked antas.
 - .gitignore skrevs oavsiktligt över och återställdes direkt efter studentens påpekande; git diff visar ingen innehållsändring. Inga .gitignore-filer ändras framöver. Första bygget lyckades utan varningar. Ny migrering skapades; nätfel vid NuGet gjorde att lokal restore kördes med NuGetAudit=false, vilket inte räknas som sårbarhetskontroll.
+- #4 påbörjad på feat/4-inloggning. Fem inloggningstester kördes med WebApplicationFactory/SQLite och fallerade före implementation. EF Core-versionerna i testerna justerades till 10.0.16 efter upptäckt versionskonflikt. AGENTS.md lästes om: inga pushar utan användarens granskning. Inget har pushats.
