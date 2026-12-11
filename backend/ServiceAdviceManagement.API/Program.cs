@@ -7,6 +7,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using ServiceAdviceManagement.API;
 using ServiceAdviceManagement.Application;
+using ServiceAdviceManagement.Application.Abstractions;
+using ServiceAdviceManagement.Application.Commands;
+using ServiceAdviceManagement.Application.Commands.Handlers;
+using ServiceAdviceManagement.Application.Queries;
+using ServiceAdviceManagement.Application.Queries.Handlers;
 using ServiceAdviceManagement.Infrastructure;
 using ServiceAdviceManagement.Infrastructure.Database;
 
@@ -21,9 +26,13 @@ public partial class Program
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddScoped<AdviceAccess>();
         builder.Services.AddScoped<AdviceWriter>();
-        builder.Services.AddScoped<CreateAdviceHandler>();
-        builder.Services.AddScoped<EngineQueries>();
-        builder.Services.AddScoped<AdviceQueries>();
+        builder.Services.AddScoped<ICommandHandler<CreateAdviceCommand, AdviceResult>, CreateAdviceHandler>();
+        builder.Services.AddScoped<IQueryHandler<ListEnginesQuery, IReadOnlyList<EngineDto>>, ListEnginesQueryHandler>();
+        builder.Services.AddScoped<IQueryHandler<ListAdviceQuery, Page<AdviceDto>>, ListAdviceQueryHandler>();
+        builder.Services.AddScoped<IQueryHandler<GetAdviceQuery, AdviceDto>, GetAdviceQueryHandler>();
+        builder.Services.AddScoped<AdviceReadModel>();
+        builder.Services.AddScoped<ICommandHandler<LoginCommand, LoginResult>, LoginCommandHandler>();
+        builder.Services.AddScoped<IQueryHandler<GetCurrentUserQuery, CurrentUser>, GetCurrentUserQueryHandler>();
         builder.Services.AddSingleton(provider => provider.GetRequiredService<IConfiguration>()
             .GetSection("BusinessRules").Get<BusinessRules>() ?? new BusinessRules());
         builder.Services.AddOpenApi();
@@ -38,7 +47,7 @@ public partial class Program
                 throw new InvalidOperationException("Configure Jwt:Key with at least 64 random characters using secrets or environment variables.");
             return new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));
         });
-        builder.Services.AddSingleton<TokenIssuer>();
+        builder.Services.AddSingleton<ITokenIssuer, TokenIssuer>();
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
         builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<SecurityKey>((options, signingKey) => {
             options.MapInboundClaims = false;
@@ -59,7 +68,8 @@ public partial class Program
                     if (user is null) context.Fail("Invalid account.");
                     else context.Principal = new ClaimsPrincipal(new ClaimsIdentity(new[] {
                         new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-                        new Claim(ClaimTypes.Name, user.UserName), new Claim(ClaimTypes.Role, user.Role)
+                        new Claim(ClaimTypes.Name, user.UserName), new Claim(ClaimTypes.Role, user.Role),
+                        new Claim("dealership_id", user.DealershipId?.ToString() ?? "")
                     }, JwtBearerDefaults.AuthenticationScheme));
                     return Task.CompletedTask;
                 }

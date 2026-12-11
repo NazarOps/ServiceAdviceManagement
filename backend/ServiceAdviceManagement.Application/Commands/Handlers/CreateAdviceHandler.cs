@@ -1,15 +1,16 @@
 using ServiceAdviceManagement.Domain;
 using ServiceAdviceManagement.Domain.Entities;
+using ServiceAdviceManagement.Application.Abstractions;
+using ServiceAdviceManagement.Application.Commands;
 
-namespace ServiceAdviceManagement.Application;
-
-public sealed record CreateAdviceRequest(Guid EngineId, string? Title, string? Type,
-    string? Priority, DateOnly? DueDate, string? Instruction);
+namespace ServiceAdviceManagement.Application.Commands.Handlers;
 
 public sealed class CreateAdviceHandler(IStore store, AdviceWriter writer, BusinessRules rules)
+    : ICommandHandler<CreateAdviceCommand, AdviceResult>
 {
-    public async Task<AdviceResult> Handle(CreateAdviceRequest request, CurrentUser user, CancellationToken ct)
+    public async Task<AdviceResult> Handle(CreateAdviceCommand request, CancellationToken ct)
     {
+        var user = request.User;
         AdviceAccess.RequireRole(user, Roles.Analyst);
         var now = writer.Now;
         var errors = AdviceRules.Validate(request.Title, request.Type, request.Priority, request.DueDate,

@@ -3,6 +3,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using ServiceAdviceManagement.Infrastructure.Database;
 using ServiceAdviceManagement.Application;
+using ServiceAdviceManagement.Application.Abstractions;
+using ServiceAdviceManagement.Infrastructure.Authentication;
 
 namespace ServiceAdviceManagement.Infrastructure
 {
@@ -18,6 +20,7 @@ namespace ServiceAdviceManagement.Infrastructure
                 options.UseNpgsql(connectionString);
             });
             services.AddScoped<IStore>(provider => provider.GetRequiredService<AppDbContext>());
+            services.AddSingleton<IPasswordVerifier, PasswordVerifier>();
 
             return services;
         }
