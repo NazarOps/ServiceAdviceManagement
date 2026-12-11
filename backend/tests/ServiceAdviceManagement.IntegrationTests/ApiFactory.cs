@@ -24,6 +24,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             ["Jwt:Key"] = "integration-tests-only-this-key-is-never-used-outside-tests-1234567890",
             ["Demo:Seed"] = "false", ["Database:MigrateOnStartup"] = "false"
             , ["BusinessRules:CalendarTimeZoneId"] = "Europe/Stockholm"
+            , ["BusinessRules:MinimumWorkDurationMinutes"] = "0"
             , ["BusinessRules:TechnicianOpenStatuses:0"] = "Sent"
             , ["BusinessRules:TechnicianOpenStatuses:1"] = "Assigned"
             , ["BusinessRules:TechnicianOpenStatuses:2"] = "InProgress"
