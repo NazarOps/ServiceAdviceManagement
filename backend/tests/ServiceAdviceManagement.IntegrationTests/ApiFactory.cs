@@ -25,6 +25,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             ["Demo:Seed"] = "false", ["Database:MigrateOnStartup"] = "false"
             , ["BusinessRules:CalendarTimeZoneId"] = "Europe/Stockholm"
             , ["BusinessRules:MinimumWorkDurationMinutes"] = "0"
+            , ["BusinessRules:MetricsPeriod"] = "AllTime"
+            , ["BusinessRules:IncludeCancelledInResponseRate"] = "false"
             , ["BusinessRules:TechnicianOpenStatuses:0"] = "Sent"
             , ["BusinessRules:TechnicianOpenStatuses:1"] = "Assigned"
             , ["BusinessRules:TechnicianOpenStatuses:2"] = "InProgress"

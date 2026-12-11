@@ -31,6 +31,7 @@ public partial class Program
         builder.Services.AddScoped<IQueryHandler<ListAdviceQuery, Page<AdviceDto>>, ListAdviceQueryHandler>();
         builder.Services.AddScoped<IQueryHandler<GetAdviceQuery, AdviceDto>, GetAdviceQueryHandler>();
         builder.Services.AddScoped<AdviceReadModel>();
+        builder.Services.AddScoped<IQueryHandler<GetMetricsQuery, MetricsDto>, GetMetricsQueryHandler>();
         builder.Services.AddScoped<IQueryHandler<GetAdviceEventsQuery, IReadOnlyList<AdviceEventDto>>, GetAdviceEventsQueryHandler>();
         builder.Services.AddScoped<IQueryHandler<GetReportQuery, ServiceReportDto>, GetReportQueryHandler>();
         builder.Services.AddScoped<ICommandHandler<AssignAdviceCommand, AdviceResult>, AssignAdviceCommandHandler>();
