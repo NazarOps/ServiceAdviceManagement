@@ -23,6 +23,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             ["ConnectionStrings:ServiceAdviceManagementDb"] = "Host=localhost;Database=unused",
             ["Jwt:Key"] = "integration-tests-only-this-key-is-never-used-outside-tests-1234567890",
             ["Demo:Seed"] = "false", ["Database:MigrateOnStartup"] = "false"
+            , ["BusinessRules:CalendarTimeZoneId"] = "Europe/Stockholm"
         }));
         builder.ConfigureServices(services => {
             services.RemoveAll<DbContextOptions<AppDbContext>>();

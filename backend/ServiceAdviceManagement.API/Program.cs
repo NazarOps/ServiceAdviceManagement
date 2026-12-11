@@ -19,6 +19,10 @@ public partial class Program
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddScoped<AdviceAccess>();
+        builder.Services.AddScoped<AdviceWriter>();
+        builder.Services.AddScoped<CreateAdviceHandler>();
+        builder.Services.AddScoped<EngineQueries>();
         builder.Services.AddSingleton(provider => provider.GetRequiredService<IConfiguration>()
             .GetSection("BusinessRules").Get<BusinessRules>() ?? new BusinessRules());
         builder.Services.AddOpenApi();
