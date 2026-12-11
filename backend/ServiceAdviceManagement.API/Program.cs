@@ -1,28 +1,103 @@
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using ServiceAdviceManagement.API;
+using ServiceAdviceManagement.Application;
 using ServiceAdviceManagement.Infrastructure;
+using ServiceAdviceManagement.Infrastructure.Database;
 
-var builder = WebApplication.CreateBuilder(args);
+namespace ServiceAdviceManagement.API;
 
-// Add services to the container.
-
-builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+public partial class Program
 {
-    app.MapOpenApi();
+    public static async Task Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
+        builder.Services.AddInfrastructure(builder.Configuration);
+        builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddOpenApi();
+        builder.Services.AddControllers().AddJsonOptions(options =>
+            options.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow);
+
+        builder.Services.AddSingleton<SecurityKey>(provider => {
+            var key = provider.GetRequiredService<IConfiguration>()["Jwt:Key"];
+            if (string.IsNullOrWhiteSpace(key) && builder.Environment.IsDevelopment())
+                key = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+            if (string.IsNullOrWhiteSpace(key) || Encoding.UTF8.GetByteCount(key) < 64)
+                throw new InvalidOperationException("Configure Jwt:Key with at least 64 random characters using secrets or environment variables.");
+            return new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));
+        });
+        builder.Services.AddSingleton<TokenIssuer>();
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
+        builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<SecurityKey>((options, signingKey) => {
+            options.MapInboundClaims = false;
+            options.TokenValidationParameters = new TokenValidationParameters {
+                ValidateIssuer = true, ValidIssuer = TokenIssuer.Issuer,
+                ValidateAudience = true, ValidAudience = TokenIssuer.Audience,
+                ValidateIssuerSigningKey = true, IssuerSigningKey = signingKey,
+                ValidateLifetime = true, ClockSkew = TimeSpan.Zero,
+                ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
+                NameClaimType = ClaimTypes.Name, RoleClaimType = ClaimTypes.Role
+            };
+            options.Events = new JwtBearerEvents {
+                OnTokenValidated = context => {
+                    var id = context.Principal?.FindFirst("sub")?.Value;
+                    var store = context.HttpContext.RequestServices.GetRequiredService<IStore>();
+                    var user = Guid.TryParse(id, out var userId)
+                        ? store.Users.SingleOrDefault(x => x.Id == userId && x.IsActive) : null;
+                    if (user is null) context.Fail("Invalid account.");
+                    else context.Principal = new ClaimsPrincipal(new ClaimsIdentity(new[] {
+                        new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                        new Claim(ClaimTypes.Name, user.UserName), new Claim(ClaimTypes.Role, user.Role)
+                    }, JwtBearerDefaults.AuthenticationScheme));
+                    return Task.CompletedTask;
+                }
+            };
+        });
+        builder.Services.AddAuthorization();
+
+        var app = builder.Build();
+        _ = app.Services.GetRequiredService<SecurityKey>();
+        app.Use(async (context, next) => {
+            context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+            if (context.Request.Path.StartsWithSegments("/api")) context.Response.Headers.CacheControl = "no-store";
+            try { await next(context); }
+            catch (RequestException ex) {
+                if (ex.Errors is not null)
+                    await Results.ValidationProblem(ex.Errors, statusCode: ex.StatusCode, title: ex.Message).ExecuteAsync(context);
+                else await Results.Problem(statusCode: ex.StatusCode, title: ex.Message).ExecuteAsync(context);
+            }
+            catch (BadHttpRequestException) {
+                await Results.Problem(statusCode: 400, title: "Begäran innehåller ogiltiga eller okända fält.").ExecuteAsync(context);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException) {
+                app.Logger.LogError(ex, "Request failed: {TraceId}", context.TraceIdentifier);
+                await Results.Problem(statusCode: 500, title: "Ett oväntat fel inträffade.",
+                    extensions: new Dictionary<string, object?> { ["traceId"] = context.TraceIdentifier }).ExecuteAsync(context);
+            }
+        });
+        if (app.Environment.IsDevelopment()) app.MapOpenApi();
+        if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing")) app.UseHttpsRedirection();
+        app.UseAuthentication();
+        app.UseAuthorization();
+        app.MapControllers();
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
+        app.MapFallback((HttpContext context) => {
+            if (context.Request.Path.StartsWithSegments("/api")) return Results.NotFound();
+            var file = Path.Combine(app.Environment.WebRootPath ?? "wwwroot", "index.html");
+            return File.Exists(file) ? Results.File(file, "text/html") : Results.NotFound();
+        });
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            if (builder.Configuration.GetValue<bool>("Database:MigrateOnStartup")) await db.Database.MigrateAsync();
+            if (builder.Configuration.GetValue<bool>("Demo:Seed")) await DemoData.SeedAsync(db);
+        }
+        app.Run();
+    }
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
-
-public partial class Program { }

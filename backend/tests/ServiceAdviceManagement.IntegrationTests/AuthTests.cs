@@ -40,7 +40,8 @@ public sealed class AuthTests
         {
             var response = await client.PostAsJsonAsync("/api/auth/login", new { userName = name, password = "wrong" });
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
-            bodies.Add(await response.Content.ReadAsStringAsync());
+            var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+            bodies.Add(problem.GetProperty("title").GetString()!);
         }
         Assert.Single(bodies.Distinct());
     }
