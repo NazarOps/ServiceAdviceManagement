@@ -18,3 +18,4 @@
 - #13: egen GetReportQuery/handler och skyddad rapportcontroller samt läsvy tillagda. Rapport saknas visas utan påhittat innehåll. Samma rådsåtkomst kontrolleras före rapportläsning.
 - #15: GetAdviceEventsQuery/handler, controller och tidslinje tillagda med aktör och UTC-tid. Samma resursfilter som råd/rapport. Bygget passerar utan varningar. Grundhändelser kompletteras med omtilldelning och start, sparade med operationen.
 - #52: eget avslutskommando/handler och controller samt läsbekräftelse i vyn tillagda. Avslut kräver Reported och befintlig rapport men inte löst motorproblem. ReportRead är användarens bekräftelse, inte bevis på faktisk läsning eller en formell granskningsprocess. Closed har ingen återöppningsoperation.
+- #47: eget återkallningskommando/handler, controller och bekräftelse i React tillagda. Endast Sent kan bli Cancelled; råd och historik bevaras. Statistikens behandling av återkallade råd lämnas konfigurerbar för O9.

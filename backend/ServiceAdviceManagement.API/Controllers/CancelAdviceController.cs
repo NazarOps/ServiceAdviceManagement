@@ -1,0 +1,16 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using ServiceAdviceManagement.Application;
+using ServiceAdviceManagement.Application.Abstractions;
+using ServiceAdviceManagement.Application.Commands;
+
+namespace ServiceAdviceManagement.API.Controllers;
+
+[ApiController, Authorize(Roles = Roles.Analyst)]
+[Route("api/advice/{id:guid}/cancel")]
+public sealed class CancelAdviceController(ICommandHandler<CancelAdviceCommand, AdviceResult> handler) : ControllerBase
+{
+    [HttpPost]
+    public async Task<ActionResult<AdviceResult>> Cancel(Guid id, VersionRequest request, CancellationToken ct) =>
+        Ok(await handler.Handle(new CancelAdviceCommand(id, request.Version, CurrentUserResolver.Get(User)), ct));
+}
