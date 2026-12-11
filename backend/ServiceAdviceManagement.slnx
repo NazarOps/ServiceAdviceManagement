@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/tests/">
     <Project Path="tests/ServiceAdviceManagement.IntegrationTests/ServiceAdviceManagement.IntegrationTests.csproj" />
+    <Project Path="tests/ServiceAdviceManagement.UnitTests/ServiceAdviceManagement.UnitTests.csproj" />
   </Folder>
   <Project Path="ServiceAdviceManagement.API/ServiceAdviceManagement.API.csproj" />
   <Project Path="ServiceAdviceManagement.Application/ServiceAdviceManagement.Application.csproj" />
