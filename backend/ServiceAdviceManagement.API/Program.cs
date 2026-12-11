@@ -19,6 +19,8 @@ public partial class Program
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton(provider => provider.GetRequiredService<IConfiguration>()
+            .GetSection("BusinessRules").Get<BusinessRules>() ?? new BusinessRules());
         builder.Services.AddOpenApi();
         builder.Services.AddControllers().AddJsonOptions(options =>
             options.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow);
