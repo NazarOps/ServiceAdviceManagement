@@ -35,6 +35,7 @@ public partial class Program
         builder.Services.AddScoped<IQueryHandler<GetReportQuery, ServiceReportDto>, GetReportQueryHandler>();
         builder.Services.AddScoped<ICommandHandler<AssignAdviceCommand, AdviceResult>, AssignAdviceCommandHandler>();
         builder.Services.AddScoped<ICommandHandler<StartAdviceCommand, AdviceResult>, StartAdviceCommandHandler>();
+        builder.Services.AddScoped<ICommandHandler<CloseAdviceCommand, AdviceResult>, CloseAdviceCommandHandler>();
         builder.Services.AddScoped<ICommandHandler<ReportAdviceCommand, AdviceResult>, ReportAdviceCommandHandler>();
         builder.Services.AddScoped<ICommandHandler<ReassignAdviceCommand, AdviceResult>, ReassignAdviceCommandHandler>();
         builder.Services.AddScoped<IQueryHandler<ListTechniciansQuery, IReadOnlyList<TechnicianDto>>, ListTechniciansQueryHandler>();

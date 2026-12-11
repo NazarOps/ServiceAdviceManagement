@@ -99,6 +99,8 @@ td small { display: block; margin-top: 4px; }
 .timeline small { display: block; }
 .confirm-actions { padding-top: 16px; border-top: 1px solid #e2e8e4; margin-top: 18px; }
 .stack { display: grid; gap: 15px; }
+.check-label { display: flex; gap: 10px; align-items: center; }
+.check-label input { width: auto; margin: 0; }
 @media (max-width: 1000px) {
   .app-layout { grid-template-columns: 190px minmax(0, 1fr); }
   .content { padding: 30px 22px; }
