@@ -23,6 +23,7 @@ public partial class Program
         builder.Services.AddScoped<AdviceWriter>();
         builder.Services.AddScoped<CreateAdviceHandler>();
         builder.Services.AddScoped<EngineQueries>();
+        builder.Services.AddScoped<AdviceQueries>();
         builder.Services.AddSingleton(provider => provider.GetRequiredService<IConfiguration>()
             .GetSection("BusinessRules").Get<BusinessRules>() ?? new BusinessRules());
         builder.Services.AddOpenApi();
