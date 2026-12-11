@@ -21,7 +21,7 @@ Följ Del A-beskedet innan implementation: bygg vid godkännande, justera enligt
 
 ## Teknik, stil och kommandon
 
-Ingen applikation eller testmiljö finns ännu. Del B kräver .NET 10 Web API, tydliga lager, DTO:er, validering, EF Core/migreringar och React. Planerade kataloger finns i teknikplanen. Dokumentera exakta körkommandon när projekten skapats.
+Ingen applikation eller testmiljö finns ännu. Del B kräver .NET 10 Web API, Clean Architecture, CQRS, tydliga lager, DTO:er, validering, EF Core/migreringar och React. Planerade kataloger finns i teknikplanen. Dokumentera exakta körkommandon när projekten skapats.
 
 Skriv svensk dokumentation och engelska kodnamn. Föreslagen stil: fyra blanksteg i C#, två i React/JSON; PascalCase för typer/komponenter, camelCase för variabler/JSON. Formatterare är inte konfigurerade. Använd `git status --short` och `git diff --check`; granska nya filer separat.
 
@@ -30,3 +30,11 @@ Skriv svensk dokumentation och engelska kodnamn. Föreslagen stil: fyra blankste
 Verifiera länkar, Mermaid och konsekvens mellan dokument. Del B kräver minst tio enhetstester och fem integrationstester med WebApplicationFactory; testa även nekad åtkomst för alla tre roller. CI ska bygga/testa varje PR. PR beskriver beteende, issue och faktisk verifiering; lägg skärmbilder vid visuella ändringar.
 
 Använd korta imperativa commitmeddelanden. Checka aldrig in riktiga hemligheter. Dokumentera endast genomförda säkerhetskontroller i `docs/säkerhet.md`; egen reflektion skrivs av studenten i `docs/reflektion.md`.
+
+## Loggning
+
+Logga all arbete och framsteg i `PROGRESS.md`
+
+## Commits
+
+Alla commits ska hänvisa till respektive issue.
