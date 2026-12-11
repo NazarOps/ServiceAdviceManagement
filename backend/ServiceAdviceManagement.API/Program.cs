@@ -31,6 +31,8 @@ public partial class Program
         builder.Services.AddScoped<IQueryHandler<ListAdviceQuery, Page<AdviceDto>>, ListAdviceQueryHandler>();
         builder.Services.AddScoped<IQueryHandler<GetAdviceQuery, AdviceDto>, GetAdviceQueryHandler>();
         builder.Services.AddScoped<AdviceReadModel>();
+        builder.Services.AddScoped<ICommandHandler<AssignAdviceCommand, AdviceResult>, AssignAdviceCommandHandler>();
+        builder.Services.AddScoped<IQueryHandler<ListTechniciansQuery, IReadOnlyList<TechnicianDto>>, ListTechniciansQueryHandler>();
         builder.Services.AddScoped<ICommandHandler<LoginCommand, LoginResult>, LoginCommandHandler>();
         builder.Services.AddScoped<IQueryHandler<GetCurrentUserQuery, CurrentUser>, GetCurrentUserQueryHandler>();
         builder.Services.AddSingleton(provider => provider.GetRequiredService<IConfiguration>()
