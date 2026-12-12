@@ -18,7 +18,7 @@ Rapporten skiljer kontrollutfall från åtgärdsresultat. Analytikern följer sa
 
 Kundanalysen, verksamhetskraven, user stories, GitHub Project och prototypen har granskats. Den klickbara prototypen är publicerad via GitHub Pages och jag har personligen klickat igenom huvudflödena för samtliga tre roller.
 
-Ingen applikation, databas, CI eller driftsättning av den funktionella lösningen är ännu implementerad. Vissa verksamhetsfrågor återstår inför implementationen i Del B.
+Första applikationsversionen finns lokalt med .NET 10 Web API, React, CQRS, EF Core-migreringar och syntetisk seed. Rollflödet och nekad åtkomst har verifierats med automatiska tester. CI-konfigurationen är skapad men ännu inte körd på GitHub; publik drift återstår. Öppna verksamhetsfrågor lämnas oavgjorda enligt studentens besked den 12 december. Se [körinstruktioner och aktuella begränsningar](backend/README.md).
 
 Fastställda egna preciseringar: Low 14, Medium 7 och High 3 kalenderdagar från Sent till Reported utan återställning vid tilldelning, omtilldelning eller start. Faktisk arbetstid anges manuellt i WorkDurationMinutes; systemtider registreras automatiskt. Mitt svarsmål är 95 %. High inom tre dagar är kundkrav; övriga preciseringar och målvärdet är mina beslut.
 
@@ -45,7 +45,7 @@ Underlag:
 
 [ServiceAdviceManagement – Volvo Penta](https://github.com/users/NazarOps/projects/12) används för planering, prioritering och uppföljning av projektets utveckling.
 
-### Projektets innehåll
+### Projektets innehåll vid Del A-granskningen
 
 | Typ | Antal |
 | --- | ---: |
@@ -149,12 +149,22 @@ Vid Ej godkänd kompletteras Del A samtidigt som de delar av implementationen so
 
 ## Köra och verifiera
 
-Det finns ännu inga körbara projekt eller testkommandon. Planerad lösning är .NET 10 Web API, EF Core och React enligt uppgiftskraven.
+[Körinstruktioner, konfiguration och demokonton](backend/README.md) beskriver både isolerat testläge utan PostgreSQL och vanlig lokal körning med PostgreSQL. Krav: stabilt .NET 10 SDK och Node.js 22; PostgreSQL tillkommer för vanlig applikationskörning.
 
-Exakta kommandon läggs till när projektfilerna finns. Granska tills vidare Markdown, länkar och Mermaid-diagram; `git status --short` visar arbetsmappens status och `git diff --check` kontrollerar whitespace i spårade ändringar.
+Förberedda demokonton efter seed:
 
-Del B kräver minst tio enhetstester, fem integrationstester med WebApplicationFactory och grön GitHub Actions på varje PR.
+| Roll | Konto | Offentligt demolösenord |
+| --- | --- | --- |
+| Analytiker | `analyst.demo` | `Demo-Service-2026!` |
+| Återförsäljarchef, Norr | `manager.north` | `Demo-Service-2026!` |
+| Tekniker, Norr | `tech.north` | `Demo-Service-2026!` |
 
-Läs [testplanen](docs/06-teknisk-plan.md#teststrategi).
+Fler påhittade konton och datagränser finns i körinstruktionerna. Återanvänd aldrig demolösenordet för riktiga konton.
 
-Testkonton per roll, lokala körinstruktioner, driftlänk, mätresultat och videolänk ska läggas till efter faktisk implementation och verifiering.
+Den 12 december 2026 passerade 30 enhetstestfall, 24 WebApplicationFactory-integrationstestfall, tre API-klienttester och två Chromium-tester lokalt. Backend, React och publiceringspaketet verifierades också. [Sju verkliga appbilder](backend/docs/screenshots/README.md) visar det syntetiska testflödet. Mätvärdena i bilderna är testdata, inte verksamhetsresultat.
+
+[CI-konfigurationen](.github/workflows/ci.yml) bygger och testar vid PR, push till main och manuell start. Ingen GitHub Actions-körning är ännu verifierad och inget har pushats från implementationsarbetet. Krav på grön CI, granskade story-PR:er, publik drift, v1.0, verkliga mätresultat, aktuell Project-dokumentation och demovideo återstår inför leverans.
+
+Öppna verksamhetsregler är oinställda i applikationen. Det isolerade testläget använder uttryckliga testvärden för att demonstrera hela flödet; dessa utgör inga nya kundbeslut. Aktuellt lärarbesked om Del A har inte lagts till i underlaget.
+
+Läs [teststrategin](docs/06-teknisk-plan.md#teststrategi), [faktiska lokala säkerhetskontroller](docs/säkerhet.md), [arbetsloggen](PROGRESS.md) och [AI-loggen](docs/AI-log.md).

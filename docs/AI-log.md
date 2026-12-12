@@ -190,3 +190,23 @@ dotnet ef database update --project ..\ServiceAdviceManagement.Infrastructure\Se
 ```
 
 Bygget lyckades och InitialMigrationForProject tillämpades. En direkt, läsande psql-kontroll mot serviceadvicemanagement på localhost:5432 bekräftade sex modelltabeller i public samt __EFMigrationsHistory med 20261209192717_InitialMigrationForProject, EF Core 10.0.16. Den tidigare körningen mot ServiceAdviceManagement avsåg en separat databas; den raderades inte. Inga nya migreringsfiler eller seeddata skapades i detta steg. Studentens granskning och egna ändringar är ännu inte dokumenterade.
+
+## 2026-12-11 – Implementation av första versionen (utkast, #26)
+Codex läste underlaget och påbörjade implementation på studentens begäran. Förslag och kod ska granskas av studenten. Studentens egna ändringar och granskning är ännu inte dokumenterade. Öppna verksamhetsregler och aktuellt Del A-besked har efterfrågats i chatten. Faktisk verifiering redovisas efter körning i PROGRESS.md.
+
+## 2026-12-12 – Återupptagen implementation och komponentmappar (utkast, #70)
+Codex fortsatte studentens avbrutna session, färdigställde Reacts komponent- och funktionsmappar, granskade importer och körde verifieringen. Faktiskt resultat: 30 enhetstestfall, 24 integrationstestfall, tre API-klienttester, två webbläsartester och frontendbygget passerade. Sju skärmbilder skapades av de verkliga webbläsartesterna. Studenten bad att öppna verksamhetsfrågor lämnas tills vidare; inga nya produktionsregler fastställdes. Studentens granskning av kod och egna ändringar är ännu inte dokumenterade. Inget har pushats.
+
+## 2026-12-12 – CI och formattering (utkast, #27)
+Codex skapade ett lokalt GitHub Actions-arbetsflöde, konfigurerade C#-formatteringskontroll och Prettier samt formaterade befintlig kod. Lokalt passerade 30 enhetstestfall och 24 integrationstestfall i Release, tre klienttester, två webbläsartester, formatteringskontrollerna och frontendbygget. GitHub Actions har inte körts och inga ändringar har pushats. Skärmbilder från löpande tester sparas i ignorerad byggkatalog; dokumentationsbilder kan uppdateras uttryckligen. Studentens kodgranskning och egna ändringar är ännu inte dokumenterade.
+
+## 2026-12-12 – Körinstruktioner och publiceringsstöd (utkast, #26)
+Codex skrev körinstruktioner och kontoöversikt, uppdaterade README och dokumenterade faktiska lokala säkerhetskontroller. API:ts publiceringssteg inkluderar nu React och utesluter lokal utvecklingskonfiguration. Publiceringen och en faktisk HTTP-kontroll av paketets index, tillgångar, SPA-navigation och API:s 401/404/405 passerade. Saknat React-index nekades vid ett negativt publiceringsförsök. CI-filen anropar samma kontroller men har inte körts på GitHub. Studenten bad att öppna frågor lämnas tills vidare; inga kundsvar, lärarbesked, egna reflektioner eller studentgranskningar har hittats på. Studentens granskning av kod, dokumentation och egna ändringar är ännu inte dokumenterade. Inga ändringar har pushats.
+
+## 2026-12-12 – Felsöka seed mot äldre databasschema (utkast, #26)
+Codex analyserade studentens faktiska 23502-fel, läste migreringsstatus och tillämpade den redan befintliga EnforceRelationshipsAndConcurrency-migreringen. Det äldre NOT NULL-villkoret på Users.DealershipId togs därmed bort enligt den befintliga modellen. Seedningen verifierades genom en tillfällig API-start samt faktiska inloggningar för analytiker, chef och tekniker; fyra demomotorer och analytikerns null-koppling verifierades. README kompletterades med felsökning och migrationskommando. Ingen ny kodregel, inget kundsvar eller studentreflektion fabricerades. Studentens egen granskning av dokumentationsändringen återstår. Inget har pushats.
+
+## 2026-12-12 – Rätta Playwrights CI-plattform (utkast, #27)
+Codex läste den faktiska GitHub Actions-felloggen och låste verify-jobbet till ubuntu-24.04 eftersom projektets Playwright 1.58.2 saknar Chromium-stöd för ubuntu26.04-x64. Lokala dry-run-kontroller av nedladdningsadresser för Chromium och headless-shell samt Prettier och git diff --check passerade. Ingen faktisk Linux-installation eller ny CI-körning har utförts. Ändringen finns på fix/27-playwright-ubuntu-runner och har inte committats eller pushats. Studentens granskning och egna ändringar är ännu inte dokumenterade.
+
+Studenten gav därefter uttryckligt klartecken att committa och pusha rättningen. Codex granskade diffen igen och kontrollerade git diff --check inför publiceringen. Klartecknet innebär inte att en egen kodgranskning eller egna ändringar från studenten har dokumenterats.

@@ -43,6 +43,10 @@ namespace ServiceAdviceManagement.Infrastructure.Database.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ActorId");
+
+                    b.HasIndex("ServiceAdviceId");
+
                     b.ToTable("AdviceEvents");
                 });
 
@@ -82,9 +86,15 @@ namespace ServiceAdviceManagement.Infrastructure.Database.Migrations
                         .HasColumnType("text");
 
                     b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DealershipId");
+
+                    b.HasIndex("SerialNumber")
+                        .IsUnique();
 
                     b.ToTable("Engines");
                 });
@@ -152,9 +162,20 @@ namespace ServiceAdviceManagement.Infrastructure.Database.Migrations
                         .HasColumnType("text");
 
                     b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AnalystId");
+
+                    b.HasIndex("AssignedTechnicianId");
+
+                    b.HasIndex("ClosedById");
+
+                    b.HasIndex("EngineId");
+
+                    b.HasIndex("DealershipId", "Status");
 
                     b.ToTable("ServiceAdvices");
                 });
@@ -199,6 +220,11 @@ namespace ServiceAdviceManagement.Infrastructure.Database.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ReportedById");
+
+                    b.HasIndex("ServiceAdviceId")
+                        .IsUnique();
+
                     b.ToTable("ServiceReports");
                 });
 
@@ -208,8 +234,12 @@ namespace ServiceAdviceManagement.Infrastructure.Database.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("DealershipId")
+                    b.Property<Guid?>("DealershipId")
                         .HasColumnType("uuid");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("isActive");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
@@ -223,12 +253,92 @@ namespace ServiceAdviceManagement.Infrastructure.Database.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<bool>("isActive")
-                        .HasColumnType("boolean");
-
                     b.HasKey("Id");
 
+                    b.HasIndex("DealershipId");
+
+                    b.HasIndex("UserName")
+                        .IsUnique();
+
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("ServiceAdviceManagement.Domain.Entities.AdviceEvent", b =>
+                {
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.ServiceAdvice", null)
+                        .WithMany()
+                        .HasForeignKey("ServiceAdviceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ServiceAdviceManagement.Domain.Entities.Engine", b =>
+                {
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.Dealership", null)
+                        .WithMany()
+                        .HasForeignKey("DealershipId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ServiceAdviceManagement.Domain.Entities.ServiceAdvice", b =>
+                {
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("AnalystId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("AssignedTechnicianId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("ClosedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.Dealership", null)
+                        .WithMany()
+                        .HasForeignKey("DealershipId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.Engine", null)
+                        .WithMany()
+                        .HasForeignKey("EngineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ServiceAdviceManagement.Domain.Entities.ServiceReport", b =>
+                {
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("ReportedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.ServiceAdvice", null)
+                        .WithOne()
+                        .HasForeignKey("ServiceAdviceManagement.Domain.Entities.ServiceReport", "ServiceAdviceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ServiceAdviceManagement.Domain.Entities.User", b =>
+                {
+                    b.HasOne("ServiceAdviceManagement.Domain.Entities.Dealership", null)
+                        .WithMany()
+                        .HasForeignKey("DealershipId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 #pragma warning restore 612, 618
         }
