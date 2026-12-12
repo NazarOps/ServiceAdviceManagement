@@ -1,6 +1,6 @@
 # Säkerhet – plan och kommande genomgång
 
-**Status:** krav- och testunderlag. Ingen app är byggd eller driftsatt och inga säkerhetstester är genomförda. En färdig säkerhetsgenomgång av den egna driftsatta appen krävs för VG. Uppgiftens `docs/sakerhet` motsvaras här av det befintliga filnamnet `docs/säkerhet.md`.
+**Status:** lokalt API och React har byggts och automatiska säkerhetsrelaterade tester har körts enligt resultatet nedan. Ingen publik drift eller egen curl-genomgång mot drift är verifierad. En färdig säkerhetsgenomgång av den egna driftsatta appen krävs för VG. Uppgiftens `docs/sakerhet` motsvaras här av det befintliga filnamnet `docs/säkerhet.md`.
 
 ## Spelregler och tillgångar
 
@@ -49,6 +49,28 @@ Utöka med POST-anrop för fel roll (403), nekad start på läsbar kollegas råd
 
 | Datum / egen app-URL / version | Scenario | Förväntat | Faktiskt utfall | Fynd / fix / verifiering |
 | --- | --- | --- | --- | --- |
-| Ej genomfört | MB-1–MB-5 och autentisering | Enligt kontraktet ovan | Ej testat | Inga fynd eller rättningar kan ännu redovisas. |
+| Publik drift/curl, ej genomfört | MB-1–MB-5 och autentisering mot egen driftadress | Enligt kontraktet ovan | Ej testat i drift | Lokal verifiering redovisas separat nedan. |
 
 Efter rättning: länka riktig issue/PR, kör om berört test och notera faktiskt resultat. Maskera hemligheter i underlag. Använd inte formuleringen ”säker” enbart för att några anrop nekades; beskriv vad som faktiskt kontrollerats och vad som återstår.
+
+## Faktiska lokala kontroller 2026-12-12 (#27, #26)
+
+30 enhetstestfall, 24 WebApplicationFactory-integrationstestfall och två Chromium-tester passerade mot den egna koden med påhittad data. Integrationstesterna använde SQLite i minnet. De ersätter inte PostgreSQL-verifiering eller kursens curl-genomgång mot publik drift.
+
+| Kontroll | Faktiskt resultat | Underlag |
+| --- | --- | --- |
+| Saknad eller förfalskad token | 401 | `AuthTests` |
+| Fel roll för var och en av de tre rollerna | 403; rådets status och version oförändrade | `WorkflowTests` |
+| Annan återförsäljares råd, rapport och historik | 404; främmande råd saknas i lista | `WorkflowTests`, `AdviceReadTests`, `DealerAccessTests` |
+| Inaktiv eller främmande tekniker vid tilldelning | 400; ingen tilldelning eller extra händelse | `WorkflowTests` |
+| Manipulerad avsändare/mottagare och okända JSON-fält | 400; ingen accepterad överpostning | `CreateAdviceTests` |
+| Rapport utan start, dubblett, terminala statusar och gammal version | Nekade operationer; befintlig rapport bevaras | `WorkflowTests` |
+| Verklig EF-versionskonflikt och injicerat databasfel | 409 respektive 500; rollback bevarar status/version utan rapport eller rapporthändelse | `WorkflowTests` |
+| Skriptliknande rådrubrik i React | Visas som text utan injicerad bild eller exekverat `window.xss` | Chromium-testet `workflow.spec.js` |
+| Publicerat API/React-paket | Index, JavaScript/CSS och SPA-fallback ger 200; okänd API-route 404, skyddad route 401 och fel HTTP-metod 405 | `tools/Test-Publish.ps1` |
+
+Testfilerna finns i [integrationstester](../backend/tests/ServiceAdviceManagement.IntegrationTests), [enhetstester](../backend/tests/ServiceAdviceManagement.UnitTests) och [webbläsartester](../backend/frontend/tests/browser/workflow.spec.js). [Körinstruktionerna](../backend/README.md) beskriver reproduktion. Ingen riktig persondata eller riktig motordata används.
+
+Tidigare lokala fynd: SPA-fallback gav 404 i stället för 405 för fel HTTP-metod; rättningen finns i lokal commit `ee9eec0` (#27) och omtest passerade. NuGet-kontrollen i föregående session upptäckte ett sårbart indirekt Microsoft.Bcl.Cryptography; den rättade referensen 10.0.16 infördes i samma commit. Denna sessions npm-installation rapporterade 0 kända sårbarheter. Någon ny fullständig NuGet-kontroll har inte genomförts denna session. Föregående sessions krav på uppdaterad .NET-runtime före drift kvarstår; aktuell lokal runtime har inte säkerhetsgodkänts här.
+
+Inloggningsbegränsning, HTTPS i faktisk drift och egen curl-genomgång mot publik adress är ännu inte verifierade. Riktiga PR-länkar och GitHub-grönt resultat förs in först efter godkänd push och faktisk körning. Studentens egen säkerhetsbedömning och reflektion har inte fabricerats.
