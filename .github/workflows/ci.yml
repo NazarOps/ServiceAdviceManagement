@@ -58,23 +58,43 @@ jobs:
           npm run build
 
       - name: Publish API with React
+        shell: bash
         run: |
           dotnet publish ServiceAdviceManagement.API/ServiceAdviceManagement.API.csproj --configuration Release --no-restore --output obj/publish
-    
-            echo "Checking compiled frontend:"
-            ls -la obj/frontend-dist/
-    
-            echo "Checking published files:"
-            ls -la obj/publish/
-    
-            echo "Checking published wwwroot:"
-              ls -la obj/publish/wwwroot/
-    
-            echo "Validating frontend index.html:"
-            test -s obj/publish/wwwroot/index.html || { echo "ERROR: index.html is missing or empty"; exit 1; }
-    
-            echo "Validating development configuration:"
-            test ! -e obj/publish/appsettings.Development.json || { echo "ERROR: Development configuration was published"; exit 1; }
-              backend/obj/frontend-dist
-              backend/obj/screenshots
-              backend/obj/publish
+
+          if [ ! -s obj/publish/wwwroot/index.html ]; then
+            echo "ERROR: React index.html is missing or empty"
+            exit 1
+          fi
+
+          if [ -e obj/publish/appsettings.Development.json ]; then
+            echo "ERROR: Development configuration was published"
+            exit 1
+          fi
+
+          echo "SUCCESS: Published package validated"
+
+      - name: Verify the published package
+        shell: pwsh
+        run: ./tools/Test-Publish.ps1
+
+      - name: Install Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify the browser workflow
+        working-directory: frontend
+        run: npm run test:browser
+
+      - name: Save verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          if-no-files-found: warn
+          path: |
+            backend/obj/test-results
+            backend/obj/playwright-results
+            backend/obj/frontend-dist
+            backend/obj/screenshots
+            backend/obj/publish
