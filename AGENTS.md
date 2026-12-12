@@ -37,4 +37,4 @@ Logga all arbete och framsteg i `PROGRESS.md`
 
 ## Commits
 
-Alla commits ska hänvisa till respektive issue.
+Alla commits ska hänvisa till respektive issue. Inga commits får pushas automatiskt utan användarens granskning.
