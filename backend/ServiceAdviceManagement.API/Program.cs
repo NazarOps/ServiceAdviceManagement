@@ -49,7 +49,8 @@ public partial class Program
         builder.Services.AddControllers().AddJsonOptions(options =>
             options.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow);
 
-        builder.Services.AddSingleton<SecurityKey>(provider => {
+        builder.Services.AddSingleton<SecurityKey>(provider =>
+        {
             var key = provider.GetRequiredService<IConfiguration>()["Jwt:Key"];
             if (string.IsNullOrWhiteSpace(key) && builder.Environment.IsDevelopment())
                 key = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
@@ -59,18 +60,27 @@ public partial class Program
         });
         builder.Services.AddSingleton<ITokenIssuer, TokenIssuer>();
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
-        builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<SecurityKey>((options, signingKey) => {
+        builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<SecurityKey>((options, signingKey) =>
+        {
             options.MapInboundClaims = false;
-            options.TokenValidationParameters = new TokenValidationParameters {
-                ValidateIssuer = true, ValidIssuer = TokenIssuer.Issuer,
-                ValidateAudience = true, ValidAudience = TokenIssuer.Audience,
-                ValidateIssuerSigningKey = true, IssuerSigningKey = signingKey,
-                ValidateLifetime = true, ClockSkew = TimeSpan.Zero,
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = TokenIssuer.Issuer,
+                ValidateAudience = true,
+                ValidAudience = TokenIssuer.Audience,
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = signingKey,
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero,
                 ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
-                NameClaimType = ClaimTypes.Name, RoleClaimType = ClaimTypes.Role
+                NameClaimType = ClaimTypes.Name,
+                RoleClaimType = ClaimTypes.Role
             };
-            options.Events = new JwtBearerEvents {
-                OnTokenValidated = context => {
+            options.Events = new JwtBearerEvents
+            {
+                OnTokenValidated = context =>
+                {
                     var id = context.Principal?.FindFirst("sub")?.Value;
                     var store = context.HttpContext.RequestServices.GetRequiredService<IStore>();
                     var user = Guid.TryParse(id, out var userId)
@@ -89,19 +99,23 @@ public partial class Program
 
         var app = builder.Build();
         _ = app.Services.GetRequiredService<SecurityKey>();
-        app.Use(async (context, next) => {
+        app.Use(async (context, next) =>
+        {
             context.Response.Headers["X-Content-Type-Options"] = "nosniff";
             if (context.Request.Path.StartsWithSegments("/api")) context.Response.Headers.CacheControl = "no-store";
             try { await next(context); }
-            catch (RequestException ex) {
+            catch (RequestException ex)
+            {
                 if (ex.Errors is not null)
                     await Results.ValidationProblem(ex.Errors, statusCode: ex.StatusCode, title: ex.Message).ExecuteAsync(context);
                 else await Results.Problem(statusCode: ex.StatusCode, title: ex.Message).ExecuteAsync(context);
             }
-            catch (BadHttpRequestException) {
+            catch (BadHttpRequestException)
+            {
                 await Results.Problem(statusCode: 400, title: "Begäran innehåller ogiltiga eller okända fält.").ExecuteAsync(context);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException) {
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
                 app.Logger.LogError(ex, "Request failed: {TraceId}", context.TraceIdentifier);
                 await Results.Problem(statusCode: 500, title: "Ett oväntat fel inträffade.",
                     extensions: new Dictionary<string, object?> { ["traceId"] = context.TraceIdentifier }).ExecuteAsync(context);
@@ -114,7 +128,8 @@ public partial class Program
         app.MapControllers();
         app.UseDefaultFiles();
         app.UseStaticFiles();
-        app.MapFallback((HttpContext context) => {
+        app.MapFallback((HttpContext context) =>
+        {
             if (context.Request.Path.StartsWithSegments("/api")) return Results.NotFound();
             var file = Path.Combine(app.Environment.WebRootPath ?? "wwwroot", "index.html");
             return File.Exists(file) ? Results.File(file, "text/html") : Results.NotFound();

@@ -22,15 +22,34 @@ public sealed class MetricsTests
             var outcomes = new[] { "Confirmed", "Confirmed", "NotConfirmed", "Inconclusive", "UnableToPerform" };
             for (var index = 0; index < 7; index++)
             {
-                var advice = new ServiceAdvice { Id = Guid.NewGuid(), EngineId = engine.Id, DealershipId = engine.DealershipId,
-                    AnalystId = author.Id, Title = "Syntetiskt mättest", Instruction = "Enbart testunderlag",
-                    Type = "Inspection", Priority = "Low", DueDate = DateTime.UtcNow.Date.AddDays(1),
+                var advice = new ServiceAdvice
+                {
+                    Id = Guid.NewGuid(),
+                    EngineId = engine.Id,
+                    DealershipId = engine.DealershipId,
+                    AnalystId = author.Id,
+                    Title = "Syntetiskt mättest",
+                    Instruction = "Enbart testunderlag",
+                    Type = "Inspection",
+                    Priority = "Low",
+                    DueDate = DateTime.UtcNow.Date.AddDays(1),
                     Status = index < 2 ? "Closed" : index < 5 ? "Reported" : index == 5 ? "Sent" : "Cancelled",
-                    CreatedAtUtc = DateTime.UtcNow, Version = Guid.NewGuid() };
+                    CreatedAtUtc = DateTime.UtcNow,
+                    Version = Guid.NewGuid()
+                };
                 db.ServiceAdvices.Add(advice);
-                if (index < 5) db.ServiceReports.Add(new ServiceReport { Id = Guid.NewGuid(), ServiceAdviceId = advice.Id,
-                    ReportedById = technician.Id, InspectionOutcome = outcomes[index], ResolutionOutcome = "NotPerformed",
-                    Findings = "Syntetiska fynd", ActionsTaken = "Ingen åtgärd", Explanation = "Testunderlag", ReportedAtUtc = DateTime.UtcNow });
+                if (index < 5) db.ServiceReports.Add(new ServiceReport
+                {
+                    Id = Guid.NewGuid(),
+                    ServiceAdviceId = advice.Id,
+                    ReportedById = technician.Id,
+                    InspectionOutcome = outcomes[index],
+                    ResolutionOutcome = "NotPerformed",
+                    Findings = "Syntetiska fynd",
+                    ActionsTaken = "Ingen åtgärd",
+                    Explanation = "Testunderlag",
+                    ReportedAtUtc = DateTime.UtcNow
+                });
             }
             await db.SaveChangesAsync();
         }

@@ -4,7 +4,8 @@ namespace ServiceAdviceManagement.Application;
 
 public sealed class AdviceAccess(IStore store, BusinessRules rules)
 {
-    public IQueryable<ServiceAdvice> Visible(CurrentUser user) => user.Role switch {
+    public IQueryable<ServiceAdvice> Visible(CurrentUser user) => user.Role switch
+    {
         Roles.Analyst => store.Advice,
         Roles.Manager => store.Advice.Where(x => x.DealershipId == user.DealershipId),
         Roles.Technician => store.Advice.Where(x => x.DealershipId == user.DealershipId &&

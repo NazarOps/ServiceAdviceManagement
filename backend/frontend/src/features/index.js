@@ -10,6 +10,17 @@ import * as result from './advice/report/ReportView';
 import * as close from './advice/close/CloseAdvice';
 import * as cancel from './advice/cancel/CancelAdvice';
 import * as history from './advice/history/AdviceHistory';
-export const pages = [creation, overview, inbox, tasks, metrics].flatMap(feature => feature.pages || []);
-export const detailPanels = [assignment, reassignment, tasks, report, result, close, cancel, history].flatMap(feature => feature.detailPanels || []);
+export const pages = [creation, overview, inbox, tasks, metrics].flatMap(
+  (feature) => feature.pages || [],
+);
+export const detailPanels = [
+  assignment,
+  reassignment,
+  tasks,
+  report,
+  result,
+  close,
+  cancel,
+  history,
+].flatMap((feature) => feature.detailPanels || []);
 export { AdviceDetail } from './advice/details/AdviceDetail';

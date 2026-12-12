@@ -30,3 +30,10 @@
 - Faktisk verifiering: 30 enhetstestfall, 24 integrationstestfall, tre API-klienttester och två Playwright-tester passerade. Vite-produktionsbygget passerade (61 moduler). Webbläsartesterna skapade sju riktiga skärmbilder i backend/docs/screenshots/.
 - Sandlådan blockerade esbuild och Windows testserverstart; bygge och Playwright kördes om utanför sandlådan och passerade. Inga applikationsfel behövde döljas eller kringgås.
 - Studenten bad att öppna frågor lämnas tills vidare; inga produktionsvärden införs för O9/O13/O15/O16. Testvärdena gäller enbart isolerade tester. Inget har pushats eller publicerats.
+
+## 2026-12-12 – CI och formattering (#27)
+- Arbetet fortsätter på chore/27-ci-och-verifiering, ovanpå den lokala komponentbranchen #70. Inga pushar.
+- GitHub Actions-konfiguration tillagd för PR, main och manuell start: .NET 10, Node 22, restore, C#-formatteringskontroll, backendbygge/tester, npm ci, Prettier, klienttester, Vite-bygge och Chromium/Playwright. Verifieringsartefakter sparas även vid fel.
+- .editorconfig och Prettier införda. Befintlig C#- och frontendkod formaterades; inga nya verksamhetsregler infördes. C#-formatteringskontrollen, Prettier, 30 enhetstestfall och 24 integrationstestfall i Release samt tre klienttester och frontendbygget passerade lokalt. npm-installationen rapporterade 0 kända sårbarheter.
+- Webbläsarskärmbilder skrivs normalt till ignorerade obj/screenshots. SAM_SCREENSHOT_DIR används bara när dokumenterade skärmbilder ska uppdateras avsiktligt. #70 kopplades till Project och fick In progress; inga ärenden markerades Done utan mergad PR.
+- GitHub Actions har inte körts: arbetsflödet är lokalt och ingen push är godkänd. GitHub-grönt resultat och PR:er återstår.

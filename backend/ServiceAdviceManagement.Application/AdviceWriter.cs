@@ -19,8 +19,14 @@ public sealed class AdviceWriter(IStore store, AdviceAccess access, TimeProvider
     public async Task SaveAsync(ServiceAdvice advice, CurrentUser user, string eventType, CancellationToken ct)
     {
         advice.Version = Guid.NewGuid();
-        store.Add(new AdviceEvent { Id = Guid.NewGuid(), ServiceAdviceId = advice.Id,
-            ActorId = user.Id, EventType = eventType, OccurredAtUtc = Now });
+        store.Add(new AdviceEvent
+        {
+            Id = Guid.NewGuid(),
+            ServiceAdviceId = advice.Id,
+            ActorId = user.Id,
+            EventType = eventType,
+            OccurredAtUtc = Now
+        });
         // EF Core saves state, report and event together, with an optimistic version check.
         await store.SaveAsync(ct);
     }

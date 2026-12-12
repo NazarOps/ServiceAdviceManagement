@@ -22,11 +22,19 @@ public sealed class ReportAdviceCommandHandler(IStore store, AdviceWriter writer
             errors["workDurationMinutes"] = [$"Arbetstiden ska vara minst {rules.MinimumWorkDurationMinutes} minuter."];
         if (errors.Count > 0) throw new RequestException(400, "Kontrollera rapportens uppgifter.", errors);
         var now = writer.Now;
-        store.Add(new ServiceReport { Id = Guid.NewGuid(), ServiceAdviceId = advice.Id,
-            ReportedById = command.User.Id, InspectionOutcome = command.InspectionOutcome!,
-            ResolutionOutcome = command.ResolutionOutcome!, Findings = command.Findings!.Trim(),
-            ActionsTaken = command.ActionsTaken!.Trim(), Explanation = command.Explanation?.Trim() ?? "",
-            WorkDurationMinutes = command.WorkDurationMinutes!.Value, ReportedAtUtc = now });
+        store.Add(new ServiceReport
+        {
+            Id = Guid.NewGuid(),
+            ServiceAdviceId = advice.Id,
+            ReportedById = command.User.Id,
+            InspectionOutcome = command.InspectionOutcome!,
+            ResolutionOutcome = command.ResolutionOutcome!,
+            Findings = command.Findings!.Trim(),
+            ActionsTaken = command.ActionsTaken!.Trim(),
+            Explanation = command.Explanation?.Trim() ?? "",
+            WorkDurationMinutes = command.WorkDurationMinutes!.Value,
+            ReportedAtUtc = now
+        });
         advice.Status = "Reported";
         advice.ReportedAtUtc = now;
         await writer.SaveAsync(advice, command.User, "Reported", ct);

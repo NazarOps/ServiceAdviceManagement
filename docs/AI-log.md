@@ -196,3 +196,6 @@ Codex läste underlaget och påbörjade implementation på studentens begäran. 
 
 ## 2026-12-12 – Återupptagen implementation och komponentmappar (utkast, #70)
 Codex fortsatte studentens avbrutna session, färdigställde Reacts komponent- och funktionsmappar, granskade importer och körde verifieringen. Faktiskt resultat: 30 enhetstestfall, 24 integrationstestfall, tre API-klienttester, två webbläsartester och frontendbygget passerade. Sju skärmbilder skapades av de verkliga webbläsartesterna. Studenten bad att öppna verksamhetsfrågor lämnas tills vidare; inga nya produktionsregler fastställdes. Studentens granskning av kod och egna ändringar är ännu inte dokumenterade. Inget har pushats.
+
+## 2026-12-12 – CI och formattering (utkast, #27)
+Codex skapade ett lokalt GitHub Actions-arbetsflöde, konfigurerade C#-formatteringskontroll och Prettier samt formaterade befintlig kod. Lokalt passerade 30 enhetstestfall och 24 integrationstestfall i Release, tre klienttester, två webbläsartester, formatteringskontrollerna och frontendbygget. GitHub Actions har inte körts och inga ändringar har pushats. Skärmbilder från löpande tester sparas i ignorerad byggkatalog; dokumentationsbilder kan uppdateras uttryckligen. Studentens kodgranskning och egna ändringar är ännu inte dokumenterade.

@@ -37,8 +37,16 @@ public sealed class WorkflowTests
             await Command(Manager, "assignment", new { technicianId = id, version = Version });
         }
         public Task Start() => Command(Technician, "start", new { version = Version });
-        public object ReportBody() => new { version = Version, inspectionOutcome = "Confirmed", resolutionOutcome = "UnableToResolve",
-            findings = "Syntetisk avvikelse", actionsTaken = "Påhittad felsökning", workDurationMinutes = 37, explanation = "Demodel saknas" };
+        public object ReportBody() => new
+        {
+            version = Version,
+            inspectionOutcome = "Confirmed",
+            resolutionOutcome = "UnableToResolve",
+            findings = "Syntetisk avvikelse",
+            actionsTaken = "Påhittad felsökning",
+            workDurationMinutes = 37,
+            explanation = "Demodel saknas"
+        };
         public async Task Command(HttpClient client, string operation, object body, HttpStatusCode expected = HttpStatusCode.OK)
         {
             var response = await client.PostAsJsonAsync($"/api/advice/{Id}/{operation}", body);
@@ -90,7 +98,8 @@ public sealed class WorkflowTests
     }
 
     [Theory, Trait("Abuse", "MB-1"), Trait("Abuse", "MB-2.3")]
-    [InlineData("manager.south")] [InlineData("tech.south")]
+    [InlineData("manager.south")]
+    [InlineData("tech.south")]
     public async Task Foreign_dealer_cannot_read_lists_details_reports_or_events(string name)
     {
         using var s = await Scenario.Create(); using var foreign = await ApiSession.Login(s.Factory, name);
@@ -102,7 +111,8 @@ public sealed class WorkflowTests
     }
 
     [Theory, Trait("Abuse", "MB-4")]
-    [InlineData("inactive.north")] [InlineData("tech.south")]
+    [InlineData("inactive.north")]
+    [InlineData("tech.south")]
     public async Task Inactive_and_foreign_technicians_cannot_be_assigned(string name)
     {
         using var s = await Scenario.Create();

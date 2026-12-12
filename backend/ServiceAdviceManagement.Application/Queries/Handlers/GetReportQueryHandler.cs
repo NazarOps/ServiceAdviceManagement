@@ -8,10 +8,12 @@ public sealed class GetReportQueryHandler(IStore store, AdviceAccess access) : I
     {
         ct.ThrowIfCancellationRequested();
         access.Find(query.AdviceId, query.User);
-        var report = (from item in store.Reports join user in store.Users on item.ReportedById equals user.Id
-            where item.ServiceAdviceId == query.AdviceId select new ServiceReportDto(item.Id, item.ServiceAdviceId,
-                item.ReportedById, user.UserName, item.InspectionOutcome, item.ResolutionOutcome, item.Findings,
-                item.ActionsTaken, item.WorkDurationMinutes, item.Explanation, item.ReportedAtUtc)).SingleOrDefault()
+        var report = (from item in store.Reports
+                      join user in store.Users on item.ReportedById equals user.Id
+                      where item.ServiceAdviceId == query.AdviceId
+                      select new ServiceReportDto(item.Id, item.ServiceAdviceId,
+                          item.ReportedById, user.UserName, item.InspectionOutcome, item.ResolutionOutcome, item.Findings,
+                          item.ActionsTaken, item.WorkDurationMinutes, item.Explanation, item.ReportedAtUtc)).SingleOrDefault()
             ?? throw new RequestException(404, "Rapport saknas.");
         return Task.FromResult(report);
     }

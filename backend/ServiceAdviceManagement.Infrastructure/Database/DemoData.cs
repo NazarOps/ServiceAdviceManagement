@@ -30,8 +30,14 @@ public static class DemoData
         foreach (var account in accounts)
         {
             if (await db.Users.AnyAsync(x => x.UserName == account.Name, ct)) continue;
-            var user = new User { Id = Guid.NewGuid(), UserName = account.Name,
-                Role = account.Role, DealershipId = account.Dealer, IsActive = account.Active };
+            var user = new User
+            {
+                Id = Guid.NewGuid(),
+                UserName = account.Name,
+                Role = account.Role,
+                DealershipId = account.Dealer,
+                IsActive = account.Active
+            };
             user.PasswordHash = hasher.HashPassword(user, Password);
             db.Users.Add(user);
         }
@@ -39,9 +45,15 @@ public static class DemoData
         {
             var serial = $"DEMO-ENGINE-{index:000}";
             if (await db.Engines.AnyAsync(x => x.SerialNumber == serial, ct)) continue;
-            db.Engines.Add(new Engine { Id = Guid.NewGuid(), SerialNumber = serial,
-                Model = index % 2 == 0 ? "Demo D6" : "Demo D4", OperationalHours = index * 120,
-                DealershipId = index <= 2 ? NorthId : SouthId, Version = Guid.NewGuid() });
+            db.Engines.Add(new Engine
+            {
+                Id = Guid.NewGuid(),
+                SerialNumber = serial,
+                Model = index % 2 == 0 ? "Demo D6" : "Demo D4",
+                OperationalHours = index * 120,
+                DealershipId = index <= 2 ? NorthId : SouthId,
+                Version = Guid.NewGuid()
+            });
         }
         await db.SaveChangesAsync(ct);
     }

@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using ServiceAdviceManagement.Domain.Entities;
 using ServiceAdviceManagement.Application;
 using System;

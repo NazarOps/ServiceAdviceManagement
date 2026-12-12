@@ -24,9 +24,13 @@ internal static class ApiSession
         var engines = await analyst.GetFromJsonAsync<JsonElement>("/api/engines");
         var engine = engines.EnumerateArray().Single(x => x.GetProperty("serialNumber").GetString() == serial);
         var settings = await analyst.GetFromJsonAsync<JsonElement>("/api/options");
-        var response = await analyst.PostAsJsonAsync("/api/advice", new {
-            engineId = engine.GetProperty("id").GetGuid(), title = "Kontrollera demomotorns kylning",
-            type = "Inspection", priority = "High", dueDate = settings.GetProperty("today").GetString(),
+        var response = await analyst.PostAsJsonAsync("/api/advice", new
+        {
+            engineId = engine.GetProperty("id").GetGuid(),
+            title = "Kontrollera demomotorns kylning",
+            type = "Inspection",
+            priority = "High",
+            dueDate = settings.GetProperty("today").GetString(),
             instruction = "Påhittad kontrollinstruktion. Ingen verklig motordata."
         });
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);

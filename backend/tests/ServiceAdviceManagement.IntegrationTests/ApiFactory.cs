@@ -23,20 +23,31 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     {
         connection.Open();
         builder.UseEnvironment("Testing");
-        builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?> {
+        builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
+        {
             ["ConnectionStrings:ServiceAdviceManagementDb"] = "Host=localhost;Database=unused",
             ["Jwt:Key"] = "integration-tests-only-this-key-is-never-used-outside-tests-1234567890",
-            ["Demo:Seed"] = "false", ["Database:MigrateOnStartup"] = "false"
-            , ["BusinessRules:CalendarTimeZoneId"] = "Europe/Stockholm"
-            , ["BusinessRules:MinimumWorkDurationMinutes"] = "0"
-            , ["BusinessRules:MetricsPeriod"] = "AllTime"
-            , ["BusinessRules:IncludeCancelledInResponseRate"] = "false"
-            , ["BusinessRules:TechnicianOpenStatuses:0"] = "Sent"
-            , ["BusinessRules:TechnicianOpenStatuses:1"] = "Assigned"
-            , ["BusinessRules:TechnicianOpenStatuses:2"] = "InProgress"
-            , ["Logging:LogLevel:Default"] = "Warning"
+            ["Demo:Seed"] = "false",
+            ["Database:MigrateOnStartup"] = "false"
+            ,
+            ["BusinessRules:CalendarTimeZoneId"] = "Europe/Stockholm"
+            ,
+            ["BusinessRules:MinimumWorkDurationMinutes"] = "0"
+            ,
+            ["BusinessRules:MetricsPeriod"] = "AllTime"
+            ,
+            ["BusinessRules:IncludeCancelledInResponseRate"] = "false"
+            ,
+            ["BusinessRules:TechnicianOpenStatuses:0"] = "Sent"
+            ,
+            ["BusinessRules:TechnicianOpenStatuses:1"] = "Assigned"
+            ,
+            ["BusinessRules:TechnicianOpenStatuses:2"] = "InProgress"
+            ,
+            ["Logging:LogLevel:Default"] = "Warning"
         }).AddInMemoryCollection(Overrides));
-        builder.ConfigureServices(services => {
+        builder.ConfigureServices(services =>
+        {
             services.RemoveAll<DbContextOptions<AppDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<AppDbContext>>();
             services.AddDbContext<AppDbContext>(options => options.UseSqlite(connection.ConnectionString)

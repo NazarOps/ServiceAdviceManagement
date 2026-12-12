@@ -14,7 +14,8 @@ namespace ServiceAdviceManagement.Infrastructure
             this IServiceCollection services,
             IConfiguration configuration)
         {
-            services.AddDbContext<AppDbContext>(options => {
+            services.AddDbContext<AppDbContext>(options =>
+            {
                 var connectionString = configuration.GetConnectionString("ServiceAdviceManagementDb")
                     ?? throw new InvalidOperationException("Connection string 'ServiceAdviceManagementDb' not found.");
                 options.UseNpgsql(connectionString);
