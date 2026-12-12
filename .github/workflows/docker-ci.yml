@@ -33,6 +33,7 @@ jobs:
           ls -la
           git log -1 --oneline
           find . -iname "*dockerfile*"
+          find . -name "*.csproj"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
