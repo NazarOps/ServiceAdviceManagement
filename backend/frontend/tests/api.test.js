@@ -1,6 +1,6 @@
 import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { api, setSession } from '../src/api.js';
+import { api, setSession } from '../src/lib/api.js';
 
 const originalFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = originalFetch; setSession(null, () => {}); });

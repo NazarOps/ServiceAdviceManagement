@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ErrorBox, LoadState, useApi, useMutation } from '../components';
-function CloseForm({ advice, refresh }) {
+import { ErrorBox, LoadState, useApi, useMutation } from '@/components';
+export function CloseForm({ advice, refresh }) {
   const [read, setRead] = useState(false);
   const state = useApi(`/advice/${advice.id}/report`);
   const mutation = useMutation(refresh);
@@ -9,5 +9,3 @@ function CloseForm({ advice, refresh }) {
     {mutation.error && <ErrorBox error={mutation.error} retry={refresh} />}<div><button disabled={!read || mutation.busy} onClick={() => mutation.submit(`/advice/${advice.id}/close`, { version: advice.version, reportRead: read })}>{mutation.busy ? 'Avslutar…' : 'Avsluta råd'}</button></div>
   </div>}</LoadState></section>;
 }
-function Close(props) { return props.advice.status === 'Reported' ? <CloseForm {...props} /> : null; }
-export const detailPanels = [{ id: 'close', roles: ['Analyst'], order: 6, component: Close }];

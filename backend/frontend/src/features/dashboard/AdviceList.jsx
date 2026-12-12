@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Badge, date, label, LoadState, useApi } from './components';
+import { Badge, date, label, LoadState, useApi } from '@/components';
 
 export function AdviceList({ openAdvice, revision, title = 'Serviceråd', subtitle, create, user }) {
   const [page, setPage] = useState(1), [status, setStatus] = useState('');

@@ -23,3 +23,10 @@
 - #69: alla /api/advice-actions samlades i en enda AdviceController enligt studentens instruktion. Separata CQRS-handlers behålls och rollkraven sitter på respektive action. Transport-DTO:er för version och avslut ligger i API/DTOs. De nio extra rådcontrollers togs bort.
 - #27: utökad verifiering gav 30 passerande enhetstestfall och 22 av 24 passerande integrationstestfall. Två tester upptäckte att SPA-fallback gav 404 i stället för 405 för otillåtna HTTP-metoder; datan förblev skyddad. Rättning följer. Test av faktisk EF-versionskonflikt och transaktionsrollback passerade. Tre frontendtester samt produktionsbygget passerade. Isolerad testserver och webbläsartester tillagda; webbläsarkörning återstår.
 - #27: efter rättning av SPA-fallback passerar 30 enhetstestfall och 24 integrationstestfall. NuGet-kontrollen upptäckte ett sårbart indirekt Microsoft.Bcl.Cryptography 10.0.2; API:t refererar nu den rättade versionen 10.0.16. System.Text.Json levereras av .NET-ramverket; lokal runtime 10.0.13 behöver uppdateras före drift enligt granskad advisory. Webbläsartester väntar på färdig paketkontroll. Project visar pågående arbete, inga Done-statusar eller pushar.
+
+## 2026-12-12 – Fortsatt första version, komponentmappar (#70)
+- Återupptog den avbrutna sessionens refactor/70-frontend-komponentmappar och bevarade befintliga ändringar, inklusive studentens AGENTS.md.
+- Färdigställde uppdelningen i app, features, components, hooks och lib med @-alias. Tog bort oanvända importer och flyttade API-klienttestets import.
+- Faktisk verifiering: 30 enhetstestfall, 24 integrationstestfall, tre API-klienttester och två Playwright-tester passerade. Vite-produktionsbygget passerade (61 moduler). Webbläsartesterna skapade sju riktiga skärmbilder i backend/docs/screenshots/.
+- Sandlådan blockerade esbuild och Windows testserverstart; bygge och Playwright kördes om utanför sandlådan och passerade. Inga applikationsfel behövde döljas eller kringgås.
+- Studenten bad att öppna frågor lämnas tills vidare; inga produktionsvärden införs för O9/O13/O15/O16. Testvärdena gäller enbart isolerade tester. Inget har pushats eller publicerats.

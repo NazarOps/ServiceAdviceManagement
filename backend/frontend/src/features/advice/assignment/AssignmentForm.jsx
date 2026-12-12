@@ -1,5 +1,5 @@
 import React from 'react';
-import { ErrorBox, LoadState, useApi, useMutation } from './components';
+import { ErrorBox, LoadState, useApi, useMutation } from '@/components';
 
 export function AssignmentForm({ advice, refresh, reassign = false }) {
   const state = useApi('/technicians');

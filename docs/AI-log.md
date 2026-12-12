@@ -193,3 +193,6 @@ Bygget lyckades och InitialMigrationForProject tillämpades. En direkt, läsande
 
 ## 2026-12-11 – Implementation av första versionen (utkast, #26)
 Codex läste underlaget och påbörjade implementation på studentens begäran. Förslag och kod ska granskas av studenten. Studentens egna ändringar och granskning är ännu inte dokumenterade. Öppna verksamhetsregler och aktuellt Del A-besked har efterfrågats i chatten. Faktisk verifiering redovisas efter körning i PROGRESS.md.
+
+## 2026-12-12 – Återupptagen implementation och komponentmappar (utkast, #70)
+Codex fortsatte studentens avbrutna session, färdigställde Reacts komponent- och funktionsmappar, granskade importer och körde verifieringen. Faktiskt resultat: 30 enhetstestfall, 24 integrationstestfall, tre API-klienttester, två webbläsartester och frontendbygget passerade. Sju skärmbilder skapades av de verkliga webbläsartesterna. Studenten bad att öppna verksamhetsfrågor lämnas tills vidare; inga nya produktionsregler fastställdes. Studentens granskning av kod och egna ändringar är ännu inte dokumenterade. Inget har pushats.

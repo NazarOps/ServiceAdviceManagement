@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { DeadlineFields } from '../DeadlineFields';
-import { ErrorBox, LoadState, useApi, useMutation } from '../components';
+import { DeadlineFields } from '@/features/advice/create/DeadlineFields';
+import { ErrorBox, LoadState, useApi, useMutation } from '@/components';
 
 function CreateAdvice({ openAdvice, refresh }) {
   const state = useApi('/engines'), options = useApi('/options');

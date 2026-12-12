@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ErrorBox, label, LoadState, useApi, useMutation } from '../components';
-function ReportForm({ advice, refresh }) {
+import { ErrorBox, label, LoadState, useApi, useMutation } from '@/components';
+export function ReportForm({ advice, refresh }) {
   const options = useApi('/options');
   const [inspection, setInspection] = useState(''), [resolution, setResolution] = useState('');
   const mutation = useMutation(refresh);
@@ -20,5 +20,3 @@ function ReportForm({ advice, refresh }) {
       {mutation.error && <ErrorBox error={mutation.error} retry={mutation.error.status === 409 ? refresh : undefined} />}<div><button disabled={mutation.busy || settings.minimumWorkDurationMinutes === null}>{mutation.busy ? 'Sparar…' : 'Spara återrapport →'}</button></div>
     </form></>}</LoadState></section>;
 }
-function Report(props) { return props.advice.status === 'InProgress' && props.advice.assignedTechnicianId === props.user.id ? <ReportForm {...props} /> : null; }
-export const detailPanels = [{ id: 'report-form', roles: ['Technician'], order: 4, component: Report }];

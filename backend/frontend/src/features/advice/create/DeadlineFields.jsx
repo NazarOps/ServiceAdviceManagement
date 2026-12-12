@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { label } from './components';
+import { label } from '@/components';
 
 export function DeadlineFields({ options }) {
   const [priority, setPriority] = useState('Medium');

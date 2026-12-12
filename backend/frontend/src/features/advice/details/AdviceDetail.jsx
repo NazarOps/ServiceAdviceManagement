@@ -1,9 +1,5 @@
 import React from 'react';
-import { AdviceList } from '../AdviceList';
-import { Badge, date, label, LoadState, timestamp, useApi } from '../components';
-
-function Overview(props) { return <AdviceList {...props} title="Samtliga serviceråd" subtitle="Följ råd från alla analytiker, från skickat till avslutat." create={() => props.go('create')} />; }
-export const pages = [{ id: 'advice', title: '▦ Serviceråd', roles: ['Analyst'], order: 1, component: Overview }];
+import { Badge, date, label, LoadState, timestamp, useApi } from '@/components';
 export function AdviceDetail(props) {
   const state = useApi(`/advice/${props.id}`, props.revision);
   return <><button className="text-button back" onClick={props.back}>← Tillbaka till översikten</button><LoadState state={state}>{advice => <>

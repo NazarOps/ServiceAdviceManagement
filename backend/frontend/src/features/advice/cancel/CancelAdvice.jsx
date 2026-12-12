@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ErrorBox, useMutation } from '../components';
+import { ErrorBox, useMutation } from '@/components';
 function Cancel({ advice, refresh }) {
   const [confirm, setConfirm] = useState(false);
   const mutation = useMutation(refresh);
