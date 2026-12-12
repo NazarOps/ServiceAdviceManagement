@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/browser',
-  outputDir: '../obj/playwright-results',
+  outputDir: '../backend/obj/playwright-results',
   workers: 1,
   timeout: 90000,
   reporter: 'line',
@@ -14,7 +14,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        'dotnet run --project ../tools/SmokeHost --no-restore --no-launch-profile',
+        'dotnet run --project ../backend/tools/SmokeHost --no-restore --no-launch-profile',
       url: 'http://127.0.0.1:5208/api/health',
       stdout: 'pipe',
       timeout: 120000,
