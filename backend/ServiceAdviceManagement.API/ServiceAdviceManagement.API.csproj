@@ -29,4 +29,20 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <Target Name="IncludeFrontendInPublish" BeforeTargets="ComputeFilesToPublish">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)/../obj/frontend-dist/index.html')"
+           Text="Build the React frontend first: npm --prefix frontend run build (from backend)." />
+    <ItemGroup>
+      <FrontendAsset Include="$(MSBuildProjectDirectory)/../obj/frontend-dist/**/*" />
+      <ResolvedFileToPublish Include="@(FrontendAsset)">
+        <RelativePath>wwwroot/%(FrontendAsset.RecursiveDir)%(FrontendAsset.Filename)%(FrontendAsset.Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+
 </Project>

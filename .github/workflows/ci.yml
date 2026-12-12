@@ -47,6 +47,14 @@ jobs:
           npm run format:check
           npm test
           npm run build
+      - name: Publish API with React
+        run: |
+          dotnet publish ServiceAdviceManagement.API/ServiceAdviceManagement.API.csproj --configuration Release --no-restore --output obj/publish
+          test -s obj/publish/wwwroot/index.html
+          test ! -e obj/publish/appsettings.Development.json
+      - name: Verify the published package
+        shell: pwsh
+        run: ./tools/Test-Publish.ps1
       - name: Install Chromium
         working-directory: backend/frontend
         run: npx playwright install --with-deps chromium
@@ -64,3 +72,4 @@ jobs:
             backend/obj/playwright-results
             backend/obj/frontend-dist
             backend/obj/screenshots
+            backend/obj/publish
