@@ -43,7 +43,7 @@ jobs:
         working-directory: frontend
         run: npm ci
       - name: Check, test and build frontend
-        working-directory: backend/frontend
+        working-directory: frontend
         run: |
           npm run format:check
           npm test
@@ -57,10 +57,10 @@ jobs:
         shell: pwsh
         run: ./tools/Test-Publish.ps1
       - name: Install Chromium
-        working-directory: backend/frontend
+        working-directory: frontend
         run: npx playwright install --with-deps chromium
       - name: Verify the browser workflow
-        working-directory: backend/frontend
+        working-directory: frontend
         run: npm run test:browser
       - name: Save verification artifacts
         if: always()
