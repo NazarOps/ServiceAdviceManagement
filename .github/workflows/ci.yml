@@ -40,7 +40,7 @@ jobs:
       - name: Build and test backend
         run: dotnet test ServiceAdviceManagement.slnx --configuration Release --no-restore --logger trx --results-directory obj/test-results
       - name: Install frontend packages
-        working-directory: backend/frontend
+        working-directory: frontend
         run: npm ci
       - name: Check, test and build frontend
         working-directory: backend/frontend
