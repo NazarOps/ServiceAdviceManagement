@@ -1,0 +1,40 @@
+# Git
+.git
+.github
+.gitignore
+
+# IDE configuration
+**/.vs
+**/.vscode
+**/.idea
+**/*.user
+**/*.suo
+
+# .NET build artifacts
+**/bin
+**/obj
+**/TestResults
+
+# Frontend (deployed separately)
+frontend/
+**/node_modules
+
+# Documentation
+docs/
+README.md
+ARCHITECTURE.md
+
+# Local configuration and secrets
+**/.env
+**/.env.*
+**/appsettings.Development.json
+**/secrets.dev.yaml
+**/values.dev.yaml
+
+# Docker configuration
+**/Dockerfile*
+**/.dockerignore
+**/docker-compose*
+
+# Logs
+**/*.log
