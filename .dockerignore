@@ -15,9 +15,14 @@
 **/obj
 **/TestResults
 
-# Frontend (deployed separately)
-frontend/
+# Frontend build artifacts and dependencies
 **/node_modules
+**/dist
+**/coverage
+
+# Browser test artifacts
+**/playwright-report
+**/test-results
 
 # Documentation
 docs/
