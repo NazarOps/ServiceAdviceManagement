@@ -60,6 +60,20 @@ npm run dev
 
 En tillfällig JWT-nyckel skapas i Development om `Jwt:Key` saknas. Omstart avslutar då befintliga sessioner. Utanför Development krävs en separat slumpmässig `Jwt__Key` på minst 64 tecken via driftens hemlighetshantering. JWT lagras endast i React-appens minne; omladdning kräver ny inloggning.
 
+### Seed misslyckas med 23502 för Users.DealershipId
+
+Analytiker har avsiktligt `DealershipId = null`. Den första databasmigreringen krävde ett värde; `EnforceRelationshipsAndConcurrency` ändrar kolumnen till nullable och inför relationerna. Om endast den första migreringen är tillämpad räcker det inte att slå på `Demo:Seed`.
+
+Tillämpa befintliga migreringar före seed, antingen med startflaggan `Database:MigrateOnStartup=true` ovan eller manuellt från `backend/`:
+
+```powershell
+dotnet ef database update --project ./ServiceAdviceManagement.Infrastructure/ServiceAdviceManagement.Infrastructure.csproj --startup-project ./ServiceAdviceManagement.API/ServiceAdviceManagement.API.csproj --context AppDbContext -- --environment Development
+```
+
+Det manuella kommandot kräver installerat `dotnet-ef`. Starta därefter om API:t med seed aktiverad. Analytikern ska inte få en påhittad återförsäljarkoppling för att kringgå ett äldre databasschema.
+
+Den 12 december verifierades detta mot den konfigurerade utvecklingsdatabasen: den väntande migreringen tillämpades, seedningen lyckades, analytikerns återförsäljarkoppling var null och inloggning för alla tre roller samt fyra demomotorer verifierades via API:t. Detta var en avgränsad start- och seedkontroll, inte en fullständig PostgreSQL-körning av alla integrationstester.
+
 ## Demokonton
 
 Samtliga aktiva konton använder det offentliga, påhittade demolösenordet **`Demo-Service-2026!`**. Återanvänd det aldrig för riktiga konton.
