@@ -205,3 +205,8 @@ Codex skrev körinstruktioner och kontoöversikt, uppdaterade README och dokumen
 
 ## 2026-12-12 – Felsöka seed mot äldre databasschema (utkast, #26)
 Codex analyserade studentens faktiska 23502-fel, läste migreringsstatus och tillämpade den redan befintliga EnforceRelationshipsAndConcurrency-migreringen. Det äldre NOT NULL-villkoret på Users.DealershipId togs därmed bort enligt den befintliga modellen. Seedningen verifierades genom en tillfällig API-start samt faktiska inloggningar för analytiker, chef och tekniker; fyra demomotorer och analytikerns null-koppling verifierades. README kompletterades med felsökning och migrationskommando. Ingen ny kodregel, inget kundsvar eller studentreflektion fabricerades. Studentens egen granskning av dokumentationsändringen återstår. Inget har pushats.
+
+## 2026-12-12 – Rätta Playwrights CI-plattform (utkast, #27)
+Codex läste den faktiska GitHub Actions-felloggen och låste verify-jobbet till ubuntu-24.04 eftersom projektets Playwright 1.58.2 saknar Chromium-stöd för ubuntu26.04-x64. Lokala dry-run-kontroller av nedladdningsadresser för Chromium och headless-shell samt Prettier och git diff --check passerade. Ingen faktisk Linux-installation eller ny CI-körning har utförts. Ändringen finns på fix/27-playwright-ubuntu-runner och har inte committats eller pushats. Studentens granskning och egna ändringar är ännu inte dokumenterade.
+
+Studenten gav därefter uttryckligt klartecken att committa och pusha rättningen. Codex granskade diffen igen och kontrollerade git diff --check inför publiceringen. Klartecknet innebär inte att en egen kodgranskning eller egna ändringar från studenten har dokumenterats.

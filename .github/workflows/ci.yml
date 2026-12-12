@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # Playwright 1.58.2 stöder Ubuntu 24.04; ubuntu-latest kan byta OS-version.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
