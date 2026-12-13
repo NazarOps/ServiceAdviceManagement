@@ -18,7 +18,13 @@ Rapporten skiljer kontrollutfall från åtgärdsresultat. Analytikern följer sa
 
 Kundanalysen, verksamhetskraven, user stories, GitHub Project och prototypen har granskats. Den klickbara prototypen är publicerad via GitHub Pages och jag har personligen klickat igenom huvudflödena för samtliga tre roller.
 
-Första applikationsversionen finns lokalt med .NET 10 Web API, React, CQRS, EF Core-migreringar och syntetisk seed. Rollflödet och nekad åtkomst har verifierats med automatiska tester. CI-konfigurationen är skapad men ännu inte körd på GitHub; publik drift återstår. Öppna verksamhetsfrågor lämnas oavgjorda enligt studentens besked den 12 december. Se [körinstruktioner och aktuella begränsningar](backend/README.md).
+Applikationen är implementerad med .NET 10 Web API, Clean Architecture, CQRS, React, EF Core och PostgreSQL. Lösningen är containeriserad med Docker och publikt driftsatt på Render. Rollbaserade verksamhetsflöden, behörighetskontroller och statistiska beräkningar har verifierats genom automatiserade och manuella tester.
+
+**[Öppna den driftsatta applikationen](https://service-advice-app.onrender.com/)**
+
+Del A är godkänd. Återstående öppna verksamhetsfrågor hanteras genom uttryckliga demokonfigurationer och betraktas inte som bekräftade kundkrav.
+
+Se [körinstruktioner och aktuella begränsningar](backend/README.md).
 
 Fastställda egna preciseringar: Low 14, Medium 7 och High 3 kalenderdagar från Sent till Reported utan återställning vid tilldelning, omtilldelning eller start. Faktisk arbetstid anges manuellt i WorkDurationMinutes; systemtider registreras automatiskt. Mitt svarsmål är 95 %. High inom tre dagar är kundkrav; övriga preciseringar och målvärdet är mina beslut.
 
@@ -128,7 +134,7 @@ Tidigare leveranser och dokumentversioner bevaras i Git-historiken.
 
 [Öppna verksamhetsfrågor](docs/02-kundfrågor.md#återstående-verksamhetsfrågor).
 
-Slutligt godkännande av kompletteringen inväntas från läraren.
+Del A är godkänd av läraren
 
 ## Tidsplan och inlämning
 
@@ -163,8 +169,131 @@ Fler påhittade konton och datagränser finns i körinstruktionerna. Återanvän
 
 Den 12 december 2026 passerade 30 enhetstestfall, 24 WebApplicationFactory-integrationstestfall, tre API-klienttester och två Chromium-tester lokalt. Backend, React och publiceringspaketet verifierades också. [Sju verkliga appbilder](backend/docs/screenshots/README.md) visar det syntetiska testflödet. Mätvärdena i bilderna är testdata, inte verksamhetsresultat.
 
-[CI-konfigurationen](.github/workflows/ci.yml) bygger och testar vid PR, push till main och manuell start. Ingen GitHub Actions-körning är ännu verifierad och inget har pushats från implementationsarbetet. Krav på grön CI, granskade story-PR:er, publik drift, v1.0, verkliga mätresultat, aktuell Project-dokumentation och demovideo återstår inför leverans.
+[CI-konfigurationen](.github/workflows/ci.yml) bygger och testar vid PR, push till main och manuell start. Applikationen är containeriserad med Docker och driftsatt på Render med PostgreSQL. Manuella funktionstester har genomförts i den driftsatta miljön.
 
-Öppna verksamhetsregler är oinställda i applikationen. Det isolerade testläget använder uttryckliga testvärden för att demonstrera hela flödet; dessa utgör inga nya kundbeslut. Aktuellt lärarbesked om Del A har inte lagts till i underlaget.
+Öppna verksamhetsfrågor har inte slutligt fastställts av kunden. Den driftsatta demomiljön använder följande uttryckliga konfigurationsvärden:
+
+| Verksamhetsregel | Demokonfiguration |
+| --- | --- |
+| Kalenderns tidszon | Europe/Stockholm |
+| Minsta rapporterade arbetstid | 1 minut |
+| Öppna statusar för tekniker | Sent, Assigned, InProgress |
+| Återkallade råd ingår i svarsfrekvensen | Nej |
+| Mätperiod | AllTime |
+
+Dessa konfigurationsvärden möjliggör demonstration och verifiering av applikationens verksamhetsflöden men utgör inga nya kundbeslut.
 
 Läs [teststrategin](docs/06-teknisk-plan.md#teststrategi), [faktiska lokala säkerhetskontroller](docs/säkerhet.md), [arbetsloggen](PROGRESS.md) och [AI-loggen](docs/AI-log.md).
+
+## Verifiering av verksamhetsmått (US-3.3)
+
+Den 12–13 december 2026 verifierades svarsfrekvens och träffsäkerhet manuellt i den publikt driftsatta applikationen på Render.
+
+### Konfiguration och avgränsningar
+
+Följande verksamhetsregler användes vid verifieringen:
+
+| Regel | Konfigurerat värde |
+| --- | --- |
+| Mätperiod | AllTime |
+| Återkallade råd ingår i svarsfrekvensens nämnare | Nej |
+| Analytiker | Samtliga |
+| Målvärde för svarsfrekvens | 95 % |
+| Kalenderns tidszon | Europe/Stockholm |
+
+Mätperioden, tidszonen och hanteringen av återkallade råd är valda demokonfigurationer, inte bekräftade kundkrav. Målvärdet på 95 % är studentens eget mål.
+
+### Demounderlag
+
+Följande syntetiska dataset användes vid verifieringen:
+
+| Serviceråd | Motor | Status | Kontrollutfall |
+| --- | --- | --- | --- |
+| Test av synlighet Söder | DEMO-ENGINE-003 | Sent | – |
+| Test av synlighet Norr | DEMO-ENGINE-001 | Assigned | – |
+| Kontroll av smörjsystem | DEMO-ENGINE-001 | InProgress | – |
+| Kontroll av bränslesystem | DEMO-ENGINE-001 | InProgress | – |
+| tedwfewf | DEMO-ENGINE-001 | Closed | Confirmed |
+| test | DEMO-ENGINE-001 | Reported | Confirmed |
+| Misstänkt avvikelse i laddningssystemet | DEMO-ENGINE-004 | Closed | UnableToPerform |
+| Misstänkt avvikelse i kylsystemet | DEMO-ENGINE-002 | Closed | UnableToPerform |
+| Misstänkt slitage på bränslefilter | DEMO-ENGINE-003 | Cancelled | – |
+| Avvikande oljetryck under drift | DEMO-ENGINE-001 | Closed | Confirmed |
+
+Sammanställning av datasetet:
+
+- Totalt antal serviceråd: 10.
+- Återkallade serviceråd: 1.
+- Serviceråd som ingår i svarsfrekvensens nämnare: 9.
+- Serviceråd med återrapport: 5.
+- Rapporter med bekräftad avvikelse: 3.
+- Rapporter där kontrollen inte kunde utföras: 2.
+
+Samtliga fem återrapporter granskades individuellt genom applikationens detaljvyer och händelsehistorik.
+
+### Beräkning av svarsfrekvens
+
+Svarsfrekvens = antal serviceråd med återrapport / antal skickade serviceråd × 100.
+
+**5 / 9 × 100 ≈ 55,6 %**
+
+Det återkallade servicerådet ingår inte i nämnaren enligt vald demokonfiguration.
+
+### Beräkning av träffsäkerhet
+
+Träffsäkerhet = antal rapporter med bekräftad avvikelse / totalt antal återrapporter × 100.
+
+**3 / 5 × 100 = 60 %**
+
+Samtliga kontrollutfall ingår i nämnaren, även UnableToPerform. Avslutade serviceråd med återrapport ingår också. Åtgärdsresultatet påverkar inte beräkningen.
+
+### Faktiska verifieringsresultat
+
+| Mätvärde | Manuellt beräknat | Applikationens resultat | Resultat |
+| --- | ---: | ---: | --- |
+| Svarsfrekvens | 55,6 % | 55,6 % | Godkänt |
+| Träffsäkerhet | 60 % | 60 % | Godkänt |
+| Totalt antal serviceråd | 10 | 10 | Godkänt |
+| Målvärde | 95 % | 95 % | Godkänt |
+
+Statistiken kontrollerades med två separata analytikerkonton, `analyst.demo` och `analyst2.demo`. Båda kontona visade identiska mätvärden och samma beräkningsunderlag.
+
+### Verifiering av gränsfall
+
+Backendens beräkningsregler och frontendens presentation granskades. Samtliga 30 enhetstester passerade vid lokal körning den 13 december 2026.
+
+Frontendens hantering av saknat beräkningsunderlag verifierades med simulerade API-svar genom Local Overrides i webbläsarens utvecklarverktyg.
+
+| Testfall | Förväntat resultat | Faktiskt resultat | Status |
+| --- | --- | --- | --- |
+| Svarsfrekvens 0/0 | Ej mätbart | Ej mätbart | Godkänt |
+| Träffsäkerhet 0/0 | Ej mätbart | Ej mätbart | Godkänt |
+| Svarsfrekvens 0/10 | 0 % | 0 % | Godkänt |
+| Redovisning av underlag | Täljare och nämnare visas | Täljare och nämnare visas | Godkänt |
+
+### Reproducerbarhet
+
+Datasetet kan återskapas i en separat testdatabas med seedade demokonton och motorer:
+
+1. Konfigurera verksamhetsreglerna enligt tabellen ovan.
+2. Skapa tio serviceråd enligt datasetets tabell.
+3. Återkalla ett serviceråd innan tilldelning.
+4. Lämna ett serviceråd i status Sent.
+5. Tilldela ett serviceråd utan att påbörja det.
+6. Tilldela och påbörja två serviceråd utan att återrapportera.
+7. Tilldela, påbörja och återrapportera fem serviceråd med tre Confirmed och två UnableToPerform.
+8. Avsluta fyra av de fem återrapporterade serviceråden.
+9. Logga in som analytiker och öppna Uppföljning.
+10. Jämför resultatet med de dokumenterade beräkningarna.
+
+Förväntat resultat är 55,6 % svarsfrekvens och 60 % träffsäkerhet.
+
+### Begränsningar
+
+- Datasetet skapades manuellt och ingår inte som ett automatiserat seedscenario.
+- Återskapningsinstruktionerna har inte verifierats genom en ny körning från en tom databas.
+- Gränsfallen i frontend verifierades med simulerade API-svar, inte mot en tom PostgreSQL-databas.
+- Identiska mätvärden verifierades för två analytikerkonton. Ett separat dataset med serviceråd skapade av båda analytikerna har inte funktionstestats.
+- Träffsäkerheten representerar andelen bekräftade avvikelser bland återrapporterade serviceråd, inte en fullständig statistisk bedömning av diagnostisk träffsäkerhet.
+
+Samtliga resultat baseras på syntetisk demodata i ett fiktivt utbildningscase. Resultaten visar att applikationens mätvärden fungerar för det verifierade underlaget, inte att lösningen har uppnått någon verklig verksamhetseffekt hos Volvo Penta.
