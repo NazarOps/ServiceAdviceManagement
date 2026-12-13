@@ -100,14 +100,14 @@ Skärmdumparna nedan dokumenterar projektets faktiska läge under slutverifierin
 
 | Vy | Sparad bild | Visuell kontroll |
 | --- | --- | --- |
-| Board | [Board](del-b-board.jpg) | Fem statuskolumner och aktuell statusfördelning. |
-| Epics | [Epics – del 1](del-b-epics.jpg) | Epic-hierarki och ärendestatus. |
-| Epics | [Epics – del 2](del-b-epics_2.jpg) | User stories, prioriteringar och missbruksberättelser. |
-| Epics | [Epics – del 3](del-b-epics_3.jpg) | Återrapport och uppföljning. |
-| Roadmap | [Roadmap](del-b-roadmap.jpg) | Tidsplan och ärenden för Del B. |
-| Must | [Must – del 1](del-b-must.jpg) | Obligatoriska stories och missbruksberättelser. |
-| Must | [Must – del 2](del-b-must_2.jpg) | Återstående obligatoriska underärenden. |
-| Must | [Must – fristående ärenden](del-b-no-parent-issue.jpg) | Dokumentationsuppgifter, epics och leveranskrav. |
+| Board | [Board](del-b-board.png) | Fem statuskolumner och aktuell statusfördelning. |
+| Epics | [Epics – del 1](del-b-epics.png) | Epic-hierarki och ärendestatus. |
+| Epics | [Epics – del 2](del-b-epics_2.png) | User stories, prioriteringar och missbruksberättelser. |
+| Epics | [Epics – del 3](del-b-epics_3.png) | Återrapport och uppföljning. |
+| Roadmap | [Roadmap](del-b-roadmap.png) | Tidsplan och ärenden för Del B. |
+| Must | [Must – del 1](del-b-must.png) | Obligatoriska stories och missbruksberättelser. |
+| Must | [Must – del 2](del-b-must_2.png) | Återstående obligatoriska underärenden. |
+| Must | [Must – fristående ärenden](del-b-no-parent-issue.png) | Dokumentationsuppgifter, epics och leveranskrav. |
 
 ### Statusfördelning vid dokumentationstillfället
 
