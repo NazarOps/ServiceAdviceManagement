@@ -153,7 +153,7 @@ Ej genomförda funktioner ligger kvar i Backlog för eventuell framtida utveckli
 - [x] Must-stories och missbruksberättelser synliga i Must-vyn.
 - [x] Bilderna visar projektets verkliga läge vid dokumentationstillfället.
 - [x] Inga synliga hemligheter i skärmdumparna.
-- [ ] Slutlig uppdatering efter verifiering av återstående obligatoriska ärenden.
+- [x] Slutlig uppdatering efter verifiering av återstående obligatoriska ärenden.
 
 ### Historik och avgränsningar
 
@@ -162,3 +162,64 @@ Tidigare skärmdumpar från Del A bevaras separat och i repositoryts Git-histori
 Skärmdumparna från Del B visar projektläget under slutverifieringen den 13 december 2026 och ska inte tolkas som att samtliga leveransuppgifter redan är avslutade.
 
 Projektets aktuella status framgår av GitHub Project.
+
+## Slutverifiering av Del B – 13 december 2026
+
+Efter manuell verifiering av MB-2 (#17) och komplettering
+av integrationstesterna i PR #80 är samtliga obligatoriska
+user stories och missbruksberättelser markerade som Done.
+
+### Slutliga skärmdumpar
+
+| Epic | Sparad bild | Visuell kontroll |
+| --- | --- | --- |
+| E1 | [Must – E1](del-b-final-must-e1.jpg) | 6 av 6 obligatoriska ärenden avslutade. |
+| E2 | [Must – E2](del-b-final-must-e2.jpg) | 6 av 6 obligatoriska ärenden avslutade. |
+| E3 | [Must – E3](del-b-final-must-e3.jpg) | 7 av 7 obligatoriska ärenden avslutade. |
+
+### Slutlig uppföljning av obligatoriska krav
+
+| Kategori | Färdiga | Totalt | Progress |
+| --- | ---: | ---: | ---: |
+| Must-user stories | 14 | 14 | 100 % |
+| Must-missbruksberättelser | 5 | 5 | 100 % |
+| **Totalt** | **19** | **19** | **100 %** |
+
+### Slutlig epic-hierarki
+
+| Epic | Avslutade underärenden | Totalt | Progress enligt GitHub |
+| --- | ---: | ---: | ---: |
+| E1 – Skicka och skydda serviceråd | 6 | 9 | 66 % |
+| E2 – Fördela och utför kontroll | 6 | 7 | 85 % |
+| E3 – Återrapport och uppföljning | 7 | 12 | 58 % |
+| **Totalt** | **19** | **28** | |
+
+### Verifiering av MB-2
+
+- MB-2.1: Otillåten start och rapportering nekas.
+- MB-2.2: Skrivning med gammal version efter omtilldelning nekas.
+- MB-2.3: Otillåten åtkomst över återförsäljargränsen nekas.
+- Nekade operationer bevarar status, version och händelsehistorik.
+- Inga rapporter skapas vid nekad rapportering.
+
+### Automatiserade testresultat
+
+| Testsvit | Godkända | Misslyckade |
+| --- | ---: | ---: |
+| MB-2 integrationstester | 5 | 0 |
+| Fullständig integrationstestsvit | 26 | 0 |
+
+Samtliga integrationstester godkändes lokalt.
+MB-2-testerna ingår i den fullständiga integrationstestsviten.
+
+### Avgränsningar
+
+Samtliga 19 obligatoriska user stories och
+missbruksberättelser är avslutade.
+
+Detta innebär inte att samtliga administrativa uppgifter,
+leveransuppgifter eller Should- och Could-stories är avslutade.
+
+Tidigare skärmdumpar och statusfördelningar bevaras
+som historiska ögonblicksbilder av projektets utveckling.
+
