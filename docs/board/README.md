@@ -94,11 +94,71 @@ Uppföljning: [BUG-1, issue #37](https://github.com/NazarOps/ServiceAdviceManage
 
 ## Del B – 13 december 2026
 
-- [ ] `del-b-board.png`
-- [ ] `del-b-epics.png`
-- [ ] `del-b-roadmap.png`
-- [ ] `del-b-must.png`
+Skärmdumparna nedan dokumenterar projektets faktiska läge under slutverifieringen av Del B.
 
-Skärmdumpar ska visa projektets verkliga läge. Tidigare versioner bevaras i Git-historiken. Personliga uppgifter och hemligheter ska inte exponeras.
+### Skärmdumpar
 
-Del B-filnamnen ovan är förslag. Faktiska bildlänkar läggs till när bilderna finns.
+| Vy | Sparad bild | Visuell kontroll |
+| --- | --- | --- |
+| Board | [Board](del-b-board.jpg) | Fem statuskolumner och aktuell statusfördelning. |
+| Epics | [Epics – del 1](del-b-epics.jpg) | Epic-hierarki och ärendestatus. |
+| Epics | [Epics – del 2](del-b-epics_2.jpg) | User stories, prioriteringar och missbruksberättelser. |
+| Epics | [Epics – del 3](del-b-epics_3.jpg) | Återrapport och uppföljning. |
+| Roadmap | [Roadmap](del-b-roadmap.jpg) | Tidsplan och ärenden för Del B. |
+| Must | [Must – del 1](del-b-must.jpg) | Obligatoriska stories och missbruksberättelser. |
+| Must | [Must – del 2](del-b-must_2.jpg) | Återstående obligatoriska underärenden. |
+| Must | [Must – fristående ärenden](del-b-no-parent-issue.jpg) | Dokumentationsuppgifter, epics och leveranskrav. |
+
+### Statusfördelning vid dokumentationstillfället
+
+| Status | Antal |
+| --- | ---: |
+| Backlog | 23 |
+| Ready | 0 |
+| In progress | 2 |
+| In review | 0 |
+| Done | 26 |
+| **Totalt** | **51** |
+
+### Uppföljning av obligatoriska krav
+
+| Kategori | Färdiga | Totalt |
+| --- | ---: | ---: |
+| Must-user stories | 14 | 14 |
+| Must-missbruksberättelser | 4 | 5 |
+| **Totalt** | **18** | **19** |
+
+Samtliga obligatoriska user stories är markerade som Done. Missbruksberättelse MB-2 (#17) återstår att slutverifiera vid dokumentationstillfället.
+
+### Epic-hierarki
+
+| Epic | Avslutade underärenden | Totalt | Progress enligt GitHub |
+| --- | ---: | ---: | ---: |
+| E1 – Skicka och skydda serviceråd | 6 | 9 | 66 % |
+| E2 – Fördela och utför kontroll | 6 | 7 | 85 % |
+| E3 – Återrapport och uppföljning | 6 | 12 | 50 % |
+| **Totalt** | **18** | **28** | |
+
+Epics innehåller även Should- och Could-stories. Progress behöver därför inte uppgå till 100 procent för att samtliga obligatoriska user stories ska vara färdiga.
+
+Ej genomförda funktioner ligger kvar i Backlog för eventuell framtida utveckling.
+
+### Checklista
+
+- [x] Board-vyn dokumenterad.
+- [x] Epics-vyn dokumenterad.
+- [x] Roadmap-vyn dokumenterad.
+- [x] Must-vyn dokumenterad.
+- [x] Priority, Size, Role och Iteration synliga i Epics-vyn.
+- [x] Must-stories och missbruksberättelser synliga i Must-vyn.
+- [x] Bilderna visar projektets verkliga läge vid dokumentationstillfället.
+- [x] Inga synliga hemligheter i skärmdumparna.
+- [ ] Slutlig uppdatering efter verifiering av återstående obligatoriska ärenden.
+
+### Historik och avgränsningar
+
+Tidigare skärmdumpar från Del A bevaras separat och i repositoryts Git-historik.
+
+Skärmdumparna från Del B visar projektläget under slutverifieringen den 13 december 2026 och ska inte tolkas som att samtliga leveransuppgifter redan är avslutade.
+
+Projektets aktuella status framgår av GitHub Project.
