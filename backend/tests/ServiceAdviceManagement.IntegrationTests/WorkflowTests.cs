@@ -110,6 +110,70 @@ public sealed class WorkflowTests
         Assert.Equal(HttpStatusCode.Forbidden, (await foreign.GetAsync("/api/metrics")).StatusCode);
     }
 
+    [Fact, Trait("Abuse", "MB-2.3")]
+    public async Task Foreign_dealer_cannot_start_or_report_advice()
+    {
+        using var s = await Scenario.Create();
+        await s.Assign();
+
+        using var foreignTechnician = await ApiSession.Login(
+            s.Factory, "tech.south");
+
+        var assignedVersion = s.Version;
+
+        // Foreign technician cannot start the advice.
+        await s.Command(foreignTechnician, "start", new
+        {
+            version = assignedVersion
+        }, HttpStatusCode.NotFound);
+
+        var afterRejectedStart = await s.Detail();
+
+        Assert.Equal("Assigned",
+            afterRejectedStart.GetProperty("status").GetString());
+
+        Assert.Equal(assignedVersion,
+            afterRejectedStart.GetProperty("version").GetGuid());
+
+        Assert.Equal(JsonValueKind.Null,
+            afterRejectedStart.GetProperty("startedAtUtc").ValueKind);
+
+        // The assigned technician starts the advice.
+        await s.Start();
+
+        var startedVersion = s.Version;
+
+        // Foreign technician cannot report the advice.
+        await s.Command(
+            foreignTechnician,
+            "report",
+            s.ReportBody(),
+            HttpStatusCode.NotFound);
+
+        var afterRejectedReport = await s.Detail();
+
+        Assert.Equal("InProgress",
+            afterRejectedReport.GetProperty("status").GetString());
+
+        Assert.Equal(startedVersion,
+            afterRejectedReport.GetProperty("version").GetGuid());
+
+        Assert.Equal(JsonValueKind.Null,
+            afterRejectedReport.GetProperty("reportedAtUtc").ValueKind);
+
+        // Verify persisted data.
+        using var scope = s.Factory.Services.CreateScope();
+
+        var db = scope.ServiceProvider
+            .GetRequiredService<AppDbContext>();
+
+        Assert.Empty(db.ServiceReports);
+        Assert.Equal(3, db.AdviceEvents.Count());
+
+        Assert.Equal("InProgress", db.ServiceAdvices.Single().Status);
+        Assert.Equal(startedVersion, db.ServiceAdvices.Single().Version);
+    }
+
     [Theory, Trait("Abuse", "MB-4")]
     [InlineData("inactive.north")]
     [InlineData("tech.south")]
@@ -139,6 +203,103 @@ public sealed class WorkflowTests
         await s.Command(s.Technician, "report", s.ReportBody(), HttpStatusCode.Forbidden);
         await s.Command(s.Manager, "reassignment", new { technicianId = replacement, version = s.Version }, HttpStatusCode.Conflict);
         Assert.Equal(initial.GetProperty("dueDate").GetString(), (await s.Detail()).GetProperty("dueDate").GetString());
+    }
+
+    [Fact, Trait("Abuse", "MB-2.2")]
+    public async Task Previous_technician_cannot_write_with_stale_version_after_reassignment()
+    {
+        using var s = await Scenario.Create();
+        await s.Assign();
+
+        var staleVersion = s.Version;
+
+        var technicians = await s.Manager
+            .GetFromJsonAsync<JsonElement>("/api/technicians");
+
+        var replacement = technicians.EnumerateArray()
+            .Single(x => x.GetProperty("userName").GetString() == "tech2.north")
+            .GetProperty("id").GetGuid();
+
+        await s.Command(s.Manager, "reassignment", new
+        {
+            technicianId = replacement,
+            version = s.Version
+        });
+
+        var reassignedVersion = s.Version;
+
+        // Previous technician can still read the open advice.
+        Assert.Equal(HttpStatusCode.OK,
+            (await s.Technician.GetAsync($"/api/advice/{s.Id}")).StatusCode);
+
+        // Previous technician cannot start using the stale version.
+        await s.Command(s.Technician, "start", new
+        {
+            version = staleVersion
+        }, HttpStatusCode.Conflict);
+
+        var afterRejectedStart = await s.Detail();
+
+        Assert.Equal("Assigned",
+            afterRejectedStart.GetProperty("status").GetString());
+
+        Assert.Equal(reassignedVersion,
+            afterRejectedStart.GetProperty("version").GetGuid());
+
+        Assert.Equal(replacement,
+            afterRejectedStart.GetProperty("assignedTechnicianId").GetGuid());
+
+        Assert.Equal(JsonValueKind.Null,
+            afterRejectedStart.GetProperty("startedAtUtc").ValueKind);
+
+        // The newly assigned technician starts the advice.
+        using var newTechnician = await ApiSession.Login(
+            s.Factory, "tech2.north");
+
+        await s.Command(newTechnician, "start", new
+        {
+            version = s.Version
+        });
+
+        var startedVersion = s.Version;
+
+        // Previous technician cannot report using the stale version.
+        await s.Command(s.Technician, "report", new
+        {
+            version = staleVersion,
+            inspectionOutcome = "Confirmed",
+            resolutionOutcome = "Resolved",
+            findings = "Syntetisk avvikelse",
+            actionsTaken = "Påhittad åtgärd",
+            workDurationMinutes = 15,
+            explanation = (string?)null
+        }, HttpStatusCode.Conflict);
+
+        var afterRejectedReport = await s.Detail();
+
+        Assert.Equal("InProgress",
+            afterRejectedReport.GetProperty("status").GetString());
+
+        Assert.Equal(startedVersion,
+            afterRejectedReport.GetProperty("version").GetGuid());
+
+        Assert.Equal(replacement,
+            afterRejectedReport.GetProperty("assignedTechnicianId").GetGuid());
+
+        Assert.Equal(JsonValueKind.Null,
+            afterRejectedReport.GetProperty("reportedAtUtc").ValueKind);
+
+        // Verify persisted data.
+        using var scope = s.Factory.Services.CreateScope();
+
+        var db = scope.ServiceProvider
+            .GetRequiredService<AppDbContext>();
+
+        Assert.Empty(db.ServiceReports);
+        Assert.Equal(4, db.AdviceEvents.Count());
+
+        Assert.Equal("InProgress", db.ServiceAdvices.Single().Status);
+        Assert.Equal(startedVersion, db.ServiceAdvices.Single().Version);
     }
 
     [Fact, Trait("Krav", "AK-3.1.6"), Trait("Abuse", "MB-5")]
