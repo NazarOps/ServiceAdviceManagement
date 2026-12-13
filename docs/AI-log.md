@@ -210,3 +210,85 @@ Codex analyserade studentens faktiska 23502-fel, läste migreringsstatus och til
 Codex läste den faktiska GitHub Actions-felloggen och låste verify-jobbet till ubuntu-24.04 eftersom projektets Playwright 1.58.2 saknar Chromium-stöd för ubuntu26.04-x64. Lokala dry-run-kontroller av nedladdningsadresser för Chromium och headless-shell samt Prettier och git diff --check passerade. Ingen faktisk Linux-installation eller ny CI-körning har utförts. Ändringen finns på fix/27-playwright-ubuntu-runner och har inte committats eller pushats. Studentens granskning och egna ändringar är ännu inte dokumenterade.
 
 Studenten gav därefter uttryckligt klartecken att committa och pusha rättningen. Codex granskade diffen igen och kontrollerade git diff --check inför publiceringen. Klartecknet innebär inte att en egen kodgranskning eller egna ändringar från studenten har dokumenterats.
+
+## 2026-12-12 – AI-assisterad kravgranskning av Del A/Del B (#11, #14, #29, #30)
+- **Faktisk AI-användning:** Codex läste kursens tre lokala PDF-original, befintliga kundsvar, dokumentation, kod och tester; granskade GitHub via API och testloggar samt kontrollerade den egna Render-appen med syntetiska demokonton. Resultatet finns i [08-kravgranskning.md](08-kravgranskning.md).
+- **Verifierat av agenten:** grön CI på bdfb75f med 30 enhetstestfall, 24 integrationstestfall och fem klient-/webbläsartester enligt GitHub-loggen; faktisk HTTPS-drift, rollinloggning och utvalda nekanden; tom teknikerlista över öppna statusar; aktuella demomått 100 % och 60 %; Project-/PR-/taggluckor. Ingen lokal omkörning av testsviten gjordes i denna session och inga verksamhetsposter skapades eller ändrades.
+- **Agentens förslag:** prioritera teknikerns läsrätt, rätta README/körvägar, redovisa mätdata, färdigställa tagg/video/boardbilder och ärligt förklara PR-processens avvikelse. Verksamhetsbeslut och externa publiceringar har inte genomförts.
+- **Studentens egna ändringar och bedömning:** inte tillförda under denna granskning. Studenten behöver själv granska slutsatserna, bekräfta beslutsursprung för driftvärden och skriva sin reflektion/egna säkerhetsbedömning. Rapporten är ett AI-assisterat granskningsunderlag, inte studentens personliga erfarenhetsredovisning eller lärarens betyg.
+
+## 2026-12-12 – Administrativ stängning av uppfyllda issues
+
+- På studentens uttryckliga begäran bedömde Codex aktuella issue-kriterier mot kod och de verkliga CI-/driftbevisen från kravgranskningen. Följande 18 issues stängdes manuellt med verifieringsunderlag: #4, #5, #6, #7, #8, #9, #12, #13, #15, #16, #18, #19, #20, #47, #52, #68, #69, #70.
+- Agenten bockade verifierade AK-/MB-kriterier och normaliserade #7:s äldre HTML till befintlig Markdown-story med fungerande absoluta länkar. Ingen PR skapades eller ändrades; saknade story-PR:er är fortfarande en verklig processavvikelse under #30.
+- #10, #11, #17 och #14 samt övriga ofärdiga uppgifter lämnades öppna. #10 preciserades som berörd av samma oinställda läspolicy. Inga verksamhetsbeslut, egna studentreflektioner eller nya testresultat skrevs in. Ingen applikationskod ändrades eller pushades.
+
+## 2026-12-13 – Manuell verifiering, verksamhetsmått och egen reflektion (#10, #11, #14, #35)
+
+### Verktyg
+
+ChatGPT, Visual Studio, Visual Studio Code, webbläsarens utvecklarverktyg, GitHub och Render.
+
+### Faktisk AI-användning
+
+Jag har använt ChatGPT som stöd för att:
+
+- Felsöka konfigurationen i den driftsatta miljön.
+- Bryta ned acceptanskriterier i konkreta testfall.
+- Förstå API-svar och HTTP-statuskoder.
+- Förbereda manuella API-anrop för positiva och negativa testfall.
+- Kontrollera beräkningarna av svarsfrekvens och träffsäkerhet.
+- Strukturera dokumentationen av faktiska testresultat i README.
+- Strukturera och språkligt bearbeta min egen reflektion inför VG-redovisningen.
+
+### Mina egna aktiviteter och verifieringar
+
+Jag har själv genomfört manuella funktionstester i den driftsatta applikationen genom att logga in med olika demokonton, skapa serviceråd, tilldela och omtilldela tekniker, påbörja kontroller, återrapportera och avsluta ärenden.
+
+Jag har även genomfört manuella API-anrop via webbläsarens utvecklarverktyg för att kontrollera behörigheter, otillåtna statusövergångar och versionskonflikter.
+
+Vid felsökning av teknikerns läsrätt korrigerades konfigurationen för öppna statusar i Render. Därefter verifierades teknikerns åtkomst till egna och öppna serviceråd inom den egna återförsäljaren.
+
+Projektets 30 enhetstester kördes lokalt med 30 godkända resultat.
+
+### Verifiering av verksamhetsmått
+
+Det faktiska demounderlaget omfattade tio serviceråd, varav ett återkallat, fem återrapporterade och tre rapporter med bekräftade avvikelser.
+
+Följande resultat verifierades:
+
+- Svarsfrekvens: 55,6 % (5/9).
+- Träffsäkerhet: 60 % (3/5).
+- Målvärde för svarsfrekvens: 95 %.
+
+Jag kontrollerade de fem återrapporterna och jämförde de manuella beräkningarna med applikationens resultat.
+
+Två olika analytikerkonton visade samma statistik.
+
+Gränsfall för mätvärden verifierades genom simulerade API-svar med Local Overrides i webbläsarens utvecklarverktyg. Användargränssnittet visade korrekt skillnad mellan 0 % och Ej mätbart. Ingen databasändring genomfördes för dessa gränsfall.
+
+### Egen reflektion
+
+ChatGPT ställde frågor till mig inom följande områden:
+
+1. Viktigaste designbesluten.
+2. Kundens påverkan.
+3. Avvägningar och prioriteringar.
+4. Verifiering och problemlösning.
+5. Verksamhetsmått.
+6. Nästa version.
+7. Eget lärande och användning av AI.
+
+Jag besvarade frågorna med egna ord utifrån mina erfarenheter, motiveringar och observationer.
+
+ChatGPT bearbetade därefter mina svar språkligt, förtydligade tekniska begrepp och sammanställde dem i ett förslag till [reflektion.md](reflektion.md).
+
+AI har bland annat förtydligat definitionerna av CQRS, Repository Pattern, containerisering och skillnaden mellan svarsfrekvens och svarstid.
+
+Jag ansvarar för att granska den slutliga formuleringen och säkerställa att reflektionen överensstämmer med mina egna erfarenheter och tekniska kunskaper.
+
+### Begränsningar
+
+Demomätningarna bygger uteslutande på påhittad data och visar ingen verklig verksamhetseffekt hos Volvo Penta.
+
+De manuella testerna och automatiserade testerna innebär inte att applikationen är garanterat felfri eller att en fullständig säkerhetsrevision har genomförts.
